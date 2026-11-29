@@ -45,15 +45,18 @@ func _my_type() -> LEVEL_TYPES:
 	return LEVEL_TYPES.CINEMATIC
 
 func switch(to:CINEMATICS) -> void:
+	if _current == to:
+		return
 	_load_level(
 		_data[to][LEVEL_CONTENT.SCENE],
 		_data[to][LEVEL_CONTENT.ENVIRONMENT],
 	)
+	_set_current(to)
 		
 func get_current() -> CINEMATICS:
 	return _current
 
-func set_current(to:CINEMATICS) -> void:
+func _set_current(to:CINEMATICS) -> void:
 	_current = to
 	
 func get_skip_desirability() -> bool:

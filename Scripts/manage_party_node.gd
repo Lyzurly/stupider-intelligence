@@ -100,6 +100,30 @@ var _party_data: Dictionary[CHARACTERS,Dictionary] = {
 	},
 }
 
+func get_partymember_content_by_order(
+order:int, ## 1,2,3 or 5
+what:PARTY_CONTENT
+) -> Variant:
+	var content: Variant
+	var member_dictionary: Dictionary
+	var party_data: Dictionary[CHARACTERS,Dictionary] = \
+		ref.get_party_data()
+		
+	for character in party_data.keys():
+		var charorder: int = \
+			party_data[character][
+			PARTY_CONTENT.ORDER]
+			
+		if not charorder == order:
+			continue
+		
+		member_dictionary = party_data[character]
+	
+	content = \
+		member_dictionary[what]
+		
+	return content
+
 func get_class_data_content(
 which:CLASSES,
 what:CLASS_CONTENT,

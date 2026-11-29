@@ -15,12 +15,14 @@ signal a_create_party_property_was_set
 
 enum ROW_SCENES {
 	NONE,
+	HIDDEN,
 	GENERIC,
 	NEW_OR_LOAD_GAME,
 	CREATE_PARTY_TITLE,
 	CREATE_PARTY_ROW1,
 	CREATE_PARTY_ROW2,
 	CREATE_PARTY_SUBMIT,
+	DIALOGUE,
 	}
 
 const _ROW_SCENE_GENERIC: PackedScene = preload("uid://g61yy80letg6")
@@ -29,9 +31,11 @@ const _ROW_SCENE_CREATE_PARTY_TITLE: PackedScene = preload("uid://cdkpycrb43jjr"
 const _ROW_SCENE_CREATE_PARTY_ROW1: PackedScene = preload("uid://datdbl873yss3")
 const _ROW_SCENE_CREATE_PARTY_ROW2: PackedScene = preload("uid://bgoigumxme0pk")
 const _ROW_SCENE_CREATE_PARTY_SUBMIT: PackedScene = preload("uid://bc65ipkw17pjw")
+const _ROW_SCENE_DIALOGUE: PackedScene = preload("uid://bli5it2n6g023")
 	
 @onready var _canvas_layer: CanvasLayer = %Menus_CanvasLayer
 
+@onready var _main_container: PanelContainer = %Main_PanelContainer
 @onready var _row1_container: PanelContainer = %Row1_PanelContainer
 @onready var _row2_container: PanelContainer = %Row2_PanelContainer
 @onready var _row3_container: PanelContainer = %Row3_PanelContainer
@@ -45,6 +49,7 @@ var _row_scene_data: Dictionary[ROW_SCENES,PackedScene] = {
 	ROW_SCENES.CREATE_PARTY_ROW1: _ROW_SCENE_CREATE_PARTY_ROW1,
 	ROW_SCENES.CREATE_PARTY_ROW2: _ROW_SCENE_CREATE_PARTY_ROW2,
 	ROW_SCENES.CREATE_PARTY_SUBMIT: _ROW_SCENE_CREATE_PARTY_SUBMIT,
+	ROW_SCENES.DIALOGUE: _ROW_SCENE_DIALOGUE,
 	}
 
 var _current_row_nodes: Array[Control] = []
@@ -55,36 +60,57 @@ row2:ROW_SCENES=ROW_SCENES.NONE,
 row3:ROW_SCENES=ROW_SCENES.NONE,
 row4:ROW_SCENES=ROW_SCENES.NONE,
 ) -> void:
-	for row_node in _current_row_nodes:
-		row_node.queue_free()
+	destroy_menu()
 	
 	if not row1 == ROW_SCENES.NONE:
-		var row1_node: Control = \
-			Manage_Instantiation.ref.instantiate_something(
-				_row_scene_data[row1])
-		_row1_container.add_child(row1_node)
-		_current_row_nodes.append(row1_node)
+		if row1 == ROW_SCENES.HIDDEN:
+			_main_container.self_modulate.a = 0.
+			_row1_container.modulate.a = 0
+		else:
+			var row1_node: Control = \
+				Manage_Instantiation.ref.instantiate_something(
+					_row_scene_data[row1])
+			_row1_container.add_child(row1_node)
+			_current_row_nodes.append(row1_node)
 	
 	if not row2 == ROW_SCENES.NONE:
-		var row2_node: Control = \
-			Manage_Instantiation.ref.instantiate_something(
-				_row_scene_data[row2])
-		_row2_container.add_child(row2_node)
-		_current_row_nodes.append(row2_node)
+		if row2 == ROW_SCENES.HIDDEN:
+			_main_container.self_modulate.a = 0.
+			_row2_container.modulate.a = 0
+		else:
+			var row2_node: Control = \
+				Manage_Instantiation.ref.instantiate_something(
+					_row_scene_data[row2])
+			_row2_container.add_child(row2_node)
+			_current_row_nodes.append(row2_node)
 	
 	if not row3 == ROW_SCENES.NONE:
-		var row3_node: Control = \
-			Manage_Instantiation.ref.instantiate_something(
-				_row_scene_data[row3])
-		_row3_container.add_child(row3_node)
-		_current_row_nodes.append(row3_node)
+		if row3 == ROW_SCENES.HIDDEN:
+			_main_container.self_modulate.a = 0.
+			_row3_container.modulate.a = 0
+		else:
+			var row3_node: Control = \
+				Manage_Instantiation.ref.instantiate_something(
+					_row_scene_data[row3])
+			_row3_container.add_child(row3_node)
+			_current_row_nodes.append(row3_node)
 	
 	if not row4 == ROW_SCENES.NONE:
-		var row4_node: Control = \
-			Manage_Instantiation.ref.instantiate_something(
-				_row_scene_data[row4])
-		_row4_container.add_child(row4_node)
-		_current_row_nodes.append(row4_node)
+		if row4 == ROW_SCENES.HIDDEN:
+			_main_container.self_modulate.a = 0.
+			_row4_container.modulate.a = 0
+		else:
+			var row4_node: Control = \
+				Manage_Instantiation.ref.instantiate_something(
+					_row_scene_data[row4])
+			_row4_container.add_child(row4_node)
+			_current_row_nodes.append(row4_node)
+		
+func destroy_menu() -> void:
+	for row_node in _current_row_nodes:
+		if not row_node:
+			continue
+		row_node.queue_free()
 
 func show_if_needed() -> void:
 	if not _canvas_layer.visible:

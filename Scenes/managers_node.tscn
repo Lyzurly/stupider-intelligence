@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://wmganf5t80w0" path="res://Scripts/manage_abilities_node.gd" id="18_nthkh"]
 [ext_resource type="Script" uid="uid://c23svobgy2nm0" path="res://Scripts/manage_player_action_pawn_node.gd" id="19_lva0d"]
 [ext_resource type="Script" uid="uid://cand086xrxn8g" path="res://Scripts/manage_ability_programpath_node.gd" id="20_wyaxh"]
+[ext_resource type="Script" uid="uid://b6dt4diyxvmcr" path="res://Scripts/manage_events.gd" id="21_lkq5e"]
+[ext_resource type="Script" uid="uid://bxs3470qdqtu8" path="res://Scripts/manage_dialogue.gd" id="22_52316"]
 
 [node name="Managers" type="Node" unique_id=1105486308]
 
@@ -81,3 +83,9 @@ script = ExtResource("19_lva0d")
 
 [node name="Manage_Ability_ProgramPath" type="Node" parent="." unique_id=1928688848]
 script = ExtResource("20_wyaxh")
+
+[node name="Manage_Events" type="Node" parent="." unique_id=1510515226]
+script = ExtResource("21_lkq5e")
+
+[node name="Manage_Dialogue" type="Node" parent="." unique_id=917638097]
+script = ExtResource("22_52316")

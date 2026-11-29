@@ -27,6 +27,8 @@ func _my_type() -> LEVEL_TYPES:
 	return LEVEL_TYPES.UNDERWORLD
 	
 func switch(to:UNDERWORLDS) -> void:
+	if _current == to:
+		return
 	_load_level(
 		_data[to][LEVEL_CONTENT.SCENE],
 		_data[to][LEVEL_CONTENT.ENVIRONMENT],

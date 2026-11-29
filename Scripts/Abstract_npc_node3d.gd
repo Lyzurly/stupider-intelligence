@@ -1,0 +1,72 @@
+@abstract class_name NPC extends Node3D
+
+const _NAMETAG_SHOW_ALPHA: float = 1.
+const _NAMETAG_HIDE_ALPHA: float = .3
+
+@onready var _nametag: Label3D = %Nametag
+@onready var _mesh: Node3D = %npc_mesh
+@onready var _light1: DirectionalLight3D = %Light1_DirectionalLight3D
+@onready var _area: Area3D = %npc_area
+
+@abstract func _ready_instance() -> void
+@abstract func _my_name() -> String
+@abstract func _my_dialogue() -> Array[String]
+@abstract func _on_walking_action_pressed_instance() -> void
+@abstract func _on_body_entered_instance(body:PhysicsBody3D) -> void
+@abstract func _on_body_exited_instance(body:PhysicsBody3D) -> void
+
+var _dialogue_data: Dictionary[Manage_Overworld.OVERWORLDS,Dictionary] = {
+	Manage_Overworld.OVERWORLDS.OW1: {
+		Manage_Underworld.UNDERWORLDS.NONE: {
+			Manage_Events.EVENTS.OW1_TALKED_TO_MANAGER:{
+				true:"",
+				false:""
+			}
+		},
+		Manage_Underworld.UNDERWORLDS.OW1_UW1: {
+			
+		},
+		Manage_Underworld.UNDERWORLDS.OW1_UW2: {
+			
+		},
+	}
+}
+var _player_entered: bool = false
+
+func _ready() -> void:
+	_ready_connections()
+	_ready_name()
+	_ready_instance()
+	
+func _ready_connections() -> void:
+	Manage_Input.ref.walking_action_pressed.connect(_on_walking_action_pressed)
+	_area.body_entered.connect(_on_body_entered)
+	_area.body_exited.connect(_on_body_exited)
+	
+func _ready_name() -> void:
+	_nametag.text = _my_name()
+	_nametag.modulate.a = _NAMETAG_HIDE_ALPHA
+	
+func _on_walking_action_pressed() -> void:
+	if _player_entered:
+		print("dialogue started on ",self)
+		Manage_Dialogue.ref.start_dialogue(
+			_my_name(),_my_dialogue()
+		)
+	_on_walking_action_pressed_instance()
+	
+func _on_body_entered(body:PhysicsBody3D) -> void:
+	if body is Player:
+		print("player entered ",self)
+		_player_entered = true
+		_nametag.modulate.a = _NAMETAG_SHOW_ALPHA
+	_on_body_entered_instance(body)
+	
+func _on_body_exited(body:PhysicsBody3D) -> void:
+	if body is Player:
+		print("player exited ",self)
+		_player_entered = false
+		_nametag.modulate.a = _NAMETAG_HIDE_ALPHA
+	_on_body_exited_instance(body)
+		
+	

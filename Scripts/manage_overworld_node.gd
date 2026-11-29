@@ -25,13 +25,16 @@ func _my_type() -> LEVEL_TYPES:
 	return LEVEL_TYPES.OVERWORLD
 
 func switch(to:OVERWORLDS) -> void:
+	if _current == to:
+		return
 	_load_level(
 		_data[to][LEVEL_CONTENT.SCENE],
 		_data[to][LEVEL_CONTENT.ENVIRONMENT]
 	)
+	_set_current(to)
 	
 func get_current() -> OVERWORLDS:
 	return _current
 	
-func set_current(to:OVERWORLDS) -> void:
+func _set_current(to:OVERWORLDS) -> void:
 	_current = to

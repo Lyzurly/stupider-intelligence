@@ -106,6 +106,6 @@ func _after_underworld() -> void:
 func _check_cutscene() -> bool:
 	return true
 func _before_cutscene() -> void:
-	pass
+	Player.ref.lock_movement(true)
 func _after_cutscene() -> void:
 	pass

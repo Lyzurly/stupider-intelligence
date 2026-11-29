@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cw74gl6esrrrw"]
 
 [ext_resource type="Script" uid="uid://y6ma2sugbii7" path="res://Scripts/level_ow1_level.gd" id="1_d7wy6"]
+[ext_resource type="PackedScene" uid="uid://cbvosiqcpfncn" path="res://Scenes/dungeon_1_ow1.tscn" id="3_d7wy6"]
 [ext_resource type="Script" uid="uid://ctyulikix1k0c" path="res://Scenes/Levels/ow_underworld_area3d.gd" id="3_t4fuk"]
+[ext_resource type="PackedScene" uid="uid://bfrapfvcln4n7" path="res://Scenes/npc_brain_rotted-manager.tscn" id="4_pineu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_krwqu"]
-size = Vector3(12.023682, 3.480713, 3.5332031)
+size = Vector3(18.383911, 8.337891, 11.651794)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_kqjpo"]
 top_radius = 2.0
@@ -14,23 +16,36 @@ height = 12.509
 [sub_resource type="BoxMesh" id="BoxMesh_8624p"]
 size = Vector3(10, 10, 10)
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_sgp1o"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sgp1o"]
+size = Vector2(20, 200)
+
 [node name="Level_OW_1" type="Node3D" unique_id=1955742991]
 script = ExtResource("1_d7wy6")
 
-[node name="Town_UW_1" type="Node3D" parent="." unique_id=1152417249]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -22)
+[node name="Dungeon_UW_1" type="Node3D" parent="." unique_id=1152417249]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -54.20389, 0, 3.3834624)
 
-[node name="Area3D" type="Area3D" parent="Town_UW_1" unique_id=1716185829]
+[node name="Area3D" type="Area3D" parent="Dungeon_UW_1" unique_id=1716185829]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("3_t4fuk")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Town_UW_1/Area3D" unique_id=1434524031]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dungeon_UW_1/Area3D" unique_id=1434524031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0014038, 0, 0.6549988)
 shape = SubResource("BoxShape3D_krwqu")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Town_UW_1" unique_id=309482282]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Dungeon_UW_1" unique_id=309482282]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+visible = false
 mesh = SubResource("CylinderMesh_kqjpo")
+
+[node name="Node3D" parent="Dungeon_UW_1" unique_id=293351050 instance=ExtResource("3_d7wy6")]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 5.131503, 0.97080183, -0.5535164)
+
+[node name="NPC_Manager" parent="." unique_id=1628966797 instance=ExtResource("4_pineu")]
+transform = Transform3D(-0.99596816, 0, -0.08970758, 0, 1, 0, 0.08970758, 0, -0.99596816, -16.909, 0, 0)
 
 [node name="Town_UW_2" type="Node3D" parent="." unique_id=183893227]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 7.9289, 0, 11.0811)
@@ -44,3 +59,40 @@ collision_mask = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Town_UW_2" unique_id=1003352744]
 mesh = SubResource("BoxMesh_8624p")
+
+[node name="OuterWalls" type="StaticBody3D" parent="." unique_id=1496578984]
+collision_mask = 0
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="OuterWalls" unique_id=1636166103]
+transform = Transform3D(4.371139e-08, -1, -1.509958e-07, -1, -4.371139e-08, 0, -6.600236e-15, 1.509958e-07, -1, 15.295506, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_sgp1o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="OuterWalls/CollisionShape3D4" unique_id=1248420828]
+transform = Transform3D(1, -8.742277e-08, 8.742277e-08, -8.742278e-08, -0.99999994, 0, 8.742278e-08, -7.642741e-15, -0.99999994, 0, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_sgp1o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OuterWalls" unique_id=1580529990]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -91.13195, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_sgp1o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="OuterWalls/CollisionShape3D" unique_id=621407018]
+visible = false
+mesh = SubResource("PlaneMesh_sgp1o")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="OuterWalls" unique_id=115624042]
+transform = Transform3D(-8.881784e-16, 0, -1.0000001, -1, -4.371139e-08, 0, -4.371139e-08, 1.0000001, 0, -3, 0, -26.91336)
+shape = SubResource("WorldBoundaryShape3D_sgp1o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="OuterWalls/CollisionShape3D2" unique_id=1322470038]
+visible = false
+mesh = SubResource("PlaneMesh_sgp1o")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="OuterWalls" unique_id=167927440]
+transform = Transform3D(4.7095498e-15, -8.7422784e-08, 1.0000001, -1, -4.3711392e-08, 0, 4.3711392e-08, -1.0000001, -8.7422784e-08, -3, 0, 26)
+shape = SubResource("WorldBoundaryShape3D_sgp1o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="OuterWalls/CollisionShape3D3" unique_id=1135232385]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_sgp1o")

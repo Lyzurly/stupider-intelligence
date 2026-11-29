@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c3uwojk7je1nn" path="res://Scenes/Levels/Cinematics/cinematic_dramasubtitlepan_5_node3d.gd" id="1_0gv2d"]
 [ext_resource type="FontFile" uid="uid://jul0bknmmsm1" path="res://UI/Fonts/Lexend-VariableFont_wght.ttf" id="2_qmgf6"]
 [ext_resource type="PackedScene" uid="uid://oxmy4wk7so0f" path="res://Scenes/bug_big_node3d.tscn" id="3_3lxbi"]
+[ext_resource type="Material" uid="uid://dybuebfacgpsi" path="res://Materials/level_ow1_mat.tres" id="4_p4ems"]
 
 [sub_resource type="Gradient" id="Gradient_8ot3o"]
 offsets = PackedFloat32Array(0)
@@ -611,20 +612,7 @@ _data = {
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_3lxbi"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_p4ems"]
-size = Vector3(138.66504, 0.001, 130.77637)
-
-[sub_resource type="Gradient" id="Gradient_qmgf6"]
-offsets = PackedFloat32Array(0.6497175, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_4w43y"]
-frequency = 0.116
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0s4yl"]
-noise = SubResource("FastNoiseLite_4w43y")
-color_ramp = SubResource("Gradient_qmgf6")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ynjf"]
-albedo_texture = SubResource("NoiseTexture2D_0s4yl")
+size = Vector3(300, 0.001, 300)
 
 [node name="Cinematic_5" type="Node3D" unique_id=1677114923]
 script = ExtResource("1_0gv2d")
@@ -796,4 +784,4 @@ shape = SubResource("WorldBoundaryShape3D_3lxbi")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground_StaticBody3D" unique_id=505911543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4995, 0)
 mesh = SubResource("BoxMesh_p4ems")
-surface_material_override/0 = SubResource("StandardMaterial3D_4ynjf")
+surface_material_override/0 = ExtResource("4_p4ems")

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cbvosiqcpfncn"]
+
+[ext_resource type="PackedScene" uid="uid://oxmy4wk7so0f" path="res://Scenes/bug_big_node3d.tscn" id="1_b88q5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sfro4"]
+size = Vector3(8, 8, 12)
+
+[node name="Node3D" type="Node3D" unique_id=293351050]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1419198113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34908676, 0, -5.1422167)
+mesh = SubResource("BoxMesh_sfro4")
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="MeshInstance3D" unique_id=1947655792]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 11.412, 64.716, -0.79)
+light_color = Color(0.6118001, 0.103499986, 0.69, 1)
+light_energy = 12.541
+light_cull_mask = 4294967293
+spot_range = 68.641
+spot_attenuation = 0.12
+spot_angle = 111.47
+spot_angle_attenuation = 2.2973979
+
+[node name="BUGS" type="Node3D" parent="." unique_id=183980553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.252914, 0, 4.429784)
+
+[node name="Bug-Big_Node3D1" parent="BUGS" unique_id=904060464 instance=ExtResource("1_b88q5")]
+transform = Transform3D(-0.54676574, -0.20505114, 0.81178886, -0.05615389, 0.9763457, 0.20879546, -0.83540016, 0.068577126, -0.54534703, 75.57677, 4.612441, -13.904298)
+
+[node name="Bug-Big_Node3D2" parent="BUGS" unique_id=891257047 instance=ExtResource("1_b88q5")]
+transform = Transform3D(0.069784164, 0.9330126, 0.35301197, 0.5514163, 0.258819, -0.7930654, -0.83130634, 0.24999994, -0.49641705, 77.572, 1.922, -13.18)
+rotation_edit_mode = 1
+
+[node name="Bug-Big_Node3D3" parent="BUGS" unique_id=976023030 instance=ExtResource("1_b88q5")]
+transform = Transform3D(-0.1820343, -0.6042933, -0.13310973, -0.104806215, 0.16685574, -0.61416596, 0.6098395, -0.15170318, -0.1452824, 68.071884, 1.7872572, -14.8090105)
+
+[node name="Bug-Big_Node3D4" parent="BUGS" unique_id=1718736571 instance=ExtResource("1_b88q5")]
+transform = Transform3D(-0.7152364, -0.08482145, 0.08286818, -0.10939946, 0.6674779, -0.2610172, -0.045755617, -0.2700066, -0.67128825, 69.02224, -0.30430365, -17.653763)
+
+[node name="Bug-Big_Node3D5" parent="BUGS" unique_id=1747193608 instance=ExtResource("1_b88q5")]
+transform = Transform3D(-0.7427583, -0.01856812, 0.13412891, -0.1287484, 0.32849348, -0.66748863, -0.04194226, -0.6795385, -0.32633358, 72.015274, 2.5797818, -16.97384)
+
+[node name="Bug-Big_Node3D6" parent="BUGS" unique_id=1959640155 instance=ExtResource("1_b88q5")]
+transform = Transform3D(0.54031277, -0.3400355, -0.37421635, 0.13354814, 0.6241959, -0.37435848, 0.487675, 0.20580378, 0.51712453, 67.86027, 1.2888281, -2.8453665)
+
+[node name="Bug-Big_Node3D7" parent="BUGS" unique_id=85176656 instance=ExtResource("1_b88q5")]
+transform = Transform3D(0.4661835, -0.31945586, 0.8249974, 0.05942239, 0.9417302, 0.33107919, -0.8826902, -0.105320364, 0.45800194, 75.610794, 4.7470593, -6.701687)
+
+[node name="Bug-Big_Node3D8" parent="BUGS" unique_id=937659890 instance=ExtResource("1_b88q5")]
+transform = Transform3D(-3.5605392e-08, -0.58008444, -0.8145565, -2.5356295e-08, 0.8145565, -0.58008444, 1, 1.6298536e-15, -4.371139e-08, 65.769966, 0.59426403, -7.84)
+
+[node name="Bug-Big_Node3D9" parent="BUGS" unique_id=362442813 instance=ExtResource("1_b88q5")]
+transform = Transform3D(-0.3388091, -0.19222902, -0.7044724, -0.083315805, 0.7817115, -0.17323527, 0.72545975, 0, -0.34890276, 64.3599, 0, -12.843571)
+
+[node name="Bug-Big_Node3D10" parent="BUGS" unique_id=1522111055 instance=ExtResource("1_b88q5")]
+transform = Transform3D(-0.40307856, -0.20462957, -0.7840149, -0.13999112, 0.88008416, -0.15773147, 0.7980947, 0.05102428, -0.42363468, 68.76636, 4.276797, -12.276882)
+
+[node name="Bug-Big_Node3D11" parent="BUGS" unique_id=1222510422 instance=ExtResource("1_b88q5")]
+transform = Transform3D(0.2899254, -0.28153825, -0.71349806, 0.11005326, 0.7701423, -0.25916997, 0.7590992, -0.0041254116, 0.31008297, 68.986496, 4.1893377, -7.114825)

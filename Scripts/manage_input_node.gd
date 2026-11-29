@@ -2,7 +2,9 @@ class_name Manage_Input extends Node
 static var ref: Manage_Input
 func _init() -> void:
 	ref = self
-	
+
+signal walking_action_pressed	
+
 signal skip_begun
 signal skip_confirmed
 signal skip_cancelled
@@ -16,9 +18,10 @@ const _ROT_MAX: float = 315
 var _rot_amount: float = 0. # dir represented by lerp b/n -1 to 1
 #endregion -------------------------------------
 
+var _skip_confirmed: bool = false
 var _holding_skip: bool = false
 var _hold_skip_progress: float = 0.
-const _SKIP_HOLD_LENGTH: float = 4.
+const _SKIP_HOLD_LENGTH: float = 3.
 
 func _physics_process(delta: float) -> void:
 	if _holding_skip:
@@ -33,6 +36,7 @@ func _physics_process(delta: float) -> void:
 		if _hold_skip_progress >= _SKIP_HOLD_LENGTH:
 			print("Skip confirmed! (Text was on label ",_skip_label,")")
 			skip_confirmed.emit()
+			_skip_confirmed = true
 			_skip_label.text = "Skip in progress..."
 			_hold_skip_progress = 0.
 			_holding_skip = false
@@ -43,28 +47,37 @@ func _input(event: InputEvent) -> void:
 	
 	if Input.is_action_just_pressed("Clockwise") \
 	or Input.is_action_just_pressed("CounterClockwise"):
-		_set_new_level_rotation()
+		#_set_new_level_rotation()
+		pass
 	elif Input.is_action_just_pressed("Pause"):
 		_handle_pause()
 	
 	#print("Input is happening...", event)
 	if Input.is_action_just_pressed("Action"):
 		print("Action pressed...")
-		if _can_place_arrow():
-			_place_arrow()
+		if Manage_Walking.ref.is_state(
+		Manage_Walking.STATES.OVERWORLD) \
+		or Manage_Walking.ref.is_state(
+		Manage_Walking.STATES.UNDERWORLD):
+			walking_action_pressed.emit()
+		elif Manage_Game.ref.is_state(
+		Manage_Game.STATES.BATTLE):
+			if _can_place_arrow():
+				_place_arrow()
 			
 		#elif some other action action
 		#elif some other action action
 		
 	if Input.is_action_just_pressed("Skip") \
 	and Manage_Game.ref.is_state(
-	Manage_Game.STATES.CINEMATIC):
+	Manage_Game.STATES.CINEMATIC) \
+	and not _skip_confirmed:
 		print("Skip initiated!")
 		skip_begun.emit()
 		_holding_skip = true
 	
 	if Input.is_action_just_released("Skip") \
-	and _holding_skip:
+	and _holding_skip and not _skip_confirmed:
 		print("Skip cancelled! (Text was on label ",_skip_label,")")
 		skip_cancelled.emit()
 		_hold_skip_progress = 0.

@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bfrapfvcln4n7"]
+
+[ext_resource type="Script" uid="uid://d1380xoptt2a6" path="res://Scripts/npc_brain_rotted-manager.gd" id="1_xopsl"]
+[ext_resource type="FontFile" uid="uid://jul0bknmmsm1" path="res://UI/Fonts/Lexend-VariableFont_wght.ttf" id="2_r3dho"]
+[ext_resource type="PackedScene" uid="uid://b06vw2tqu7hdx" path="res://Scenes/brain_1.tscn" id="3_os3yh"]
+
+[sub_resource type="FontVariation" id="FontVariation_hukgw"]
+base_font = ExtResource("2_r3dho")
+variation_transform = Transform2D(1, 0, 0.055, 1.175, 0, 0)
+spacing_glyph = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pineu"]
+size = Vector3(7.4904175, 3.3289795, 5.288086)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6cbj8"]
+radius = 2.0002155
+
+[node name="NPC" type="Node3D" unique_id=1628966797]
+script = ExtResource("1_xopsl")
+
+[node name="Nametag" type="Label3D" parent="." unique_id=1269900862]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30021203, 3.3066878, 0)
+billboard = 2
+render_priority = 2
+outline_render_priority = 1
+modulate = Color(0.96, 0.87359995, 0.89663994, 0.47058824)
+outline_modulate = Color(0.0864, 0.18111998, 0.24, 0.47058824)
+text = "Generic NPC Name"
+font = SubResource("FontVariation_hukgw")
+font_size = 128
+outline_size = 38
+
+[node name="Light1_DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1359384037]
+unique_name_in_owner = true
+transform = Transform3D(0.955793, 0.29404032, 1.752617e-08, -0.21364224, 0.69445497, 0.68708754, 0.20203142, -0.6567135, 0.72657466, 0, 0, 0)
+top_level = true
+light_color = Color(0.86, 0.4386, 0.6773933, 1)
+light_energy = 0.784
+light_cull_mask = 4294966276
+
+[node name="npc_mesh" type="Node3D" parent="." unique_id=1809529005]
+unique_name_in_owner = true
+
+[node name="brain1" parent="npc_mesh" unique_id=1980096064 instance=ExtResource("3_os3yh")]
+transform = Transform3D(0.746, 0, 0, 0, 0.746, 0, 0, 0, 0.746, 0, 1.8965778, 0)
+
+[node name="Brain_3_base-n-bottom-n-stem1_002" parent="npc_mesh/brain1" index="2" unique_id=829031600]
+layers = 4
+
+[node name="npc_area" type="Area3D" parent="." unique_id=415392710]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="npc_area" unique_id=184338442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16510439, 1.1644897, 0)
+shape = SubResource("BoxShape3D_pineu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1370525832]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1422541272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2652557, -0.47001457, 0)
+shape = SubResource("SphereShape3D_6cbj8")
+
+[editable path="npc_mesh/brain1"]

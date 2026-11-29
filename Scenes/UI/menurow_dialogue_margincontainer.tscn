@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bli5it2n6g023"]
+
+[ext_resource type="Theme" uid="uid://l13dd6ib2ywk" path="res://UI/Themes/menu_theme.tres" id="1_056mo"]
+[ext_resource type="PackedScene" uid="uid://dm50xlyho7nsb" path="res://Scenes/ui_menus_box_margincontainer.tscn" id="2_056mo"]
+[ext_resource type="Script" uid="uid://bxxxnxfk70dda" path="res://Scripts/menurow_dialogue_margincontainer.gd" id="2_fbui0"]
+
+[node name="Menu_Control" type="MarginContainer" unique_id=534237236]
+offset_right = 894.0
+offset_bottom = 112.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_056mo")
+script = ExtResource("2_fbui0")
+
+[node name="CreateChar_Row_HSplitContainer" type="HSplitContainer" parent="." unique_id=1768808590]
+layout_mode = 2
+split_offsets = PackedInt32Array(544)
+split_offset = 544
+
+[node name="MenuBox_Title" parent="CreateChar_Row_HSplitContainer" unique_id=1379043253 instance=ExtResource("2_056mo")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" parent="CreateChar_Row_HSplitContainer/MenuBox_Title/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(1379043253, 110614071) index="0" unique_id=433706068]
+visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreateChar_Row_HSplitContainer/MenuBox_Title/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(1379043253, 110614071) index="1" unique_id=1636616368]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="CreateChar_Row_HSplitContainer/MenuBox_Title/PanelContainer/MarginContainer/VBoxContainer" unique_id=1529850921]
+layout_mode = 2
+theme_override_constants/margin_bottom = 9
+
+[node name="Label_Name" type="Label" parent="CreateChar_Row_HSplitContainer/MenuBox_Title/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2" unique_id=461976813]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_type_variation = &"Label_MenuText1"
+theme_override_font_sizes/font_size = 34
+text = "Character Name"
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="CreateChar_Row_HSplitContainer/MenuBox_Title/PanelContainer/MarginContainer/VBoxContainer" unique_id=1266738393]
+layout_mode = 2
+theme_type_variation = &"HSeparator_Menu"
+
+[node name="MarginContainer" type="MarginContainer" parent="CreateChar_Row_HSplitContainer/MenuBox_Title/PanelContainer/MarginContainer/VBoxContainer" unique_id=601595369]
+layout_mode = 2
+theme_override_constants/margin_top = 18
+
+[node name="Label_Dialogue" type="Label" parent="CreateChar_Row_HSplitContainer/MenuBox_Title/PanelContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=245594754]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_type_variation = &"Label_MenuText1"
+theme_override_font_sizes/font_size = 30
+text = "Dialogue of words and text and things that are said that could be quite long like this even tbh it depends haha."
+autowrap_mode = 2
+
+[node name="MenuBox_Info" type="MarginContainer" parent="CreateChar_Row_HSplitContainer" unique_id=1242890439]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="CreateChar_Row_HSplitContainer/MenuBox_Info" unique_id=1201823463]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_type_variation = &"PanelContainer_Menus1"
+
+[node name="MarginContainer" type="MarginContainer" parent="CreateChar_Row_HSplitContainer/MenuBox_Info/PanelContainer" unique_id=110614071]
+layout_mode = 2
+theme_override_constants/margin_left = 65
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 65
+theme_override_constants/margin_bottom = 29
+
+[node name="Label" type="Label" parent="CreateChar_Row_HSplitContainer/MenuBox_Info/PanelContainer/MarginContainer" unique_id=767977529]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_type_variation = &"Label_MenuText1"
+text = "TEXT"
+autowrap_mode = 2
+
+[node name="Continue_Button" type="Button" parent="CreateChar_Row_HSplitContainer/MenuBox_Info/PanelContainer/MarginContainer" unique_id=786487117]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"Button_Menus1"
+theme_override_font_sizes/font_size = 38
+text = "Continue"
+
+[editable path="CreateChar_Row_HSplitContainer/MenuBox_Title"]
