@@ -16,6 +16,10 @@ func get_my_direction() -> Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS:
 func _physics_process(_delta: float) -> void:
 	_physics_process_placing()
 	_physics_process_track_direction()
+	if Manage_Ability_ProgramPath.ref.get_current_arrow() == self \
+	and not _is_placed \
+	and not Manage_Ability_ProgramPath.ref.get_readiness():
+		Manage_Ability_ProgramPath.ref.set_readiness(true)
 	
 func _physics_process_placing() -> void:
 	if _is_placed:

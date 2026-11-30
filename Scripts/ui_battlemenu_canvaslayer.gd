@@ -126,6 +126,20 @@ func _on_lost(do_show:bool = true) -> void:
 	
 	if not do_show:
 		return
+		
+func on_last_attacker_finished() -> void:
+	Manage_Party.ref.set_party_data_content(
+		Manage_BattleParty.ref.get_current_attacker(),
+		Manage_Party.PARTY_CONTENT.ATTACKED_THIS_ROUND,
+		true
+		)
+	Manage_BattleParty.ref.set_current_attacker(
+		Manage_Party.CHARACTERS.NONE)
+		
+	prepare_next_player_attacker()
+	
+	_abilities_container.change_state(
+		AbilitiesContainer.STATES.CHOOSE)
 
 func prepare_next_player_attacker() -> void:
 	var next_attacker_name: String

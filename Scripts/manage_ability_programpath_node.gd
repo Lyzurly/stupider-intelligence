@@ -13,6 +13,7 @@ const _PROGRAM_ARROW: PackedScene = preload("uid://b3c4jeosh1njc")
 var _current_arrow: Programmed_Arrow
 
 var _is_programming: bool = false
+var _programming_ready: bool = false
 
 func _ready() -> void:
 	_ready_connections()
@@ -32,12 +33,18 @@ func change_state(indeed_programming:bool) -> void:
 
 func is_programming() -> bool:
 	return _is_programming
-	
-func _on_ability_chosen(ability:Manage_Abilities.ABILITIES) -> void:
-	if ability == Manage_Abilities.ABILITIES.Program_Path:
-		Manage_Ability_ProgramPath.ref.change_state(true)
 
-func _on_is_programming() -> void:
+func get_readiness() -> bool:
+	return _programming_ready
+func set_readiness(indeed:bool) -> void:
+	if indeed:
+		await get_tree().process_frame
+		_programming_ready = true
+	else:
+		_programming_ready = false
+	print("It is ",indeed," that programming is ready!")
+	
+func give_player_an_arrow() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	var arrow: Programmed_Arrow = \
 		_PROGRAM_ARROW.instantiate()
@@ -45,6 +52,13 @@ func _on_is_programming() -> void:
 	_current_arrow = arrow
 	
 	programming.emit(arrow)
+	
+func _on_ability_chosen(ability:Manage_Abilities.ABILITIES) -> void:
+	if ability == Manage_Abilities.ABILITIES.Program_Path:
+		Manage_Ability_ProgramPath.ref.change_state(true)
+
+func _on_is_programming() -> void:
+	give_player_an_arrow()
 	
 func _on_is_not_programming() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

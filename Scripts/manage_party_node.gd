@@ -62,7 +62,7 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 	CLASSES.Backend_Dev: {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Program_Path:{
-				ABILITY_CONTENT.LIMIT: 6,
+				ABILITY_CONTENT.LIMIT: 4,
 				ABILITY_CONTENT.TEXT: "arrows remaining"},
 			Manage_Abilities.ABILITIES.Fight_Bug:{
 				ABILITY_CONTENT.LIMIT: 6,
@@ -83,7 +83,7 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 	CLASSES.Full_Stack_Dev: {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Program_Path:{
-				ABILITY_CONTENT.LIMIT: 3,
+				ABILITY_CONTENT.LIMIT: 2,
 				ABILITY_CONTENT.TEXT: "arrows remaining"},
 			Manage_Abilities.ABILITIES.Navigate:{
 				ABILITY_CONTENT.LIMIT: 3,

@@ -136,16 +136,35 @@ func show_skip_info(on_what:Label) -> void:
 #region Ability: Programming =======================
 func _can_place_arrow() -> bool:
 	if Manage_Ability_ProgramPath.ref.is_programming() \
+	and Manage_Ability_ProgramPath.ref.get_readiness() \
 	and _is_battle_gameplay():
 		return true
 	return false
 	
 func _place_arrow() -> void:
+	Manage_Ability_ProgramPath.ref.set_readiness(false)
+	
 	var arrow: Programmed_Arrow = \
 		Manage_Ability_ProgramPath.ref.get_current_arrow()
 	arrow.place_me()
 	
-	Manage_Ability_ProgramPath.ref.change_state(false)
+	print("Placed arrow ",arrow,"!")
+	
+	Manage_Abilities.ref.set_current_limit(
+		Manage_Abilities.ref.get_current_limit() - 1
+		)
+	
+	print("Arrow count reduced to ",Manage_Abilities.ref.get_current_limit(),"...")
+		
+	if Manage_Abilities.ref.get_current_limit() \
+	<= 0:
+		print("Programming complete!")
+		Manage_Ability_ProgramPath.ref.change_state(false)
+		Manage_Abilities.ref.on_ability_ended(
+			Manage_Abilities.ABILITIES.Program_Path)
+	else:
+		print("Giving the player another arrow...")
+		Manage_Ability_ProgramPath.ref.give_player_an_arrow()
 	
 #endregion -----------------------------------------
 

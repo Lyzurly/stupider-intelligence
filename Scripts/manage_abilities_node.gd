@@ -5,8 +5,6 @@ func _init() -> void:
 
 signal ability_chosen(which:ABILITIES)
 
-signal ability_usage_begun(which:ABILITIES)
-
 var _current: ABILITIES = ABILITIES.NONE
 enum ABILITIES { ## Abilities party members can use
 	NONE,
@@ -20,16 +18,34 @@ enum ABILITIES { ## Abilities party members can use
 	Weaken_Bug,
 	Reveal_Path
 	}
+	
+var _current_limit: float = -1.
+var _last_limit_label: Label
 
 func get_current() -> ABILITIES:
 	return _current
 func set_current_by_enum(to: ABILITIES) -> void:
 	_current = to
 	ability_chosen.emit(_current)
+	
+func get_current_limit() -> float:
+	return _current_limit
+func set_current_limit(to:float) -> void:
+	if _current_limit <= 0:
+		_current_limit = 0
+	else:
+		_current_limit = to
+		
+	_last_limit_label.text = "%1.0f" % _current_limit
 
 func set_current_by_string(to: String) -> void:
-	var abil_enum_index: int = \
-		ABILITIES[to]
+	var abil_enum_index: int
+	
+	if to == "_":
+		abil_enum_index = 0
+	else:
+		abil_enum_index = ABILITIES[to]
+		
 	var abil_enum_entry: ABILITIES = \
 		abil_enum_index as ABILITIES
 	set_current_by_enum(abil_enum_entry)
@@ -37,24 +53,36 @@ func set_current_by_string(to: String) -> void:
 func update_execution_ui(
 ability_limit_count:Label,
 ability_limit_text:Label) -> void:
+	_last_limit_label = ability_limit_count
+	
 	var attacker_class: Manage_Party.CLASSES = \
 		Manage_Party.ref.get_party_data_content(
 			Manage_BattleParty.ref.get_current_attacker(),
 			Manage_Party.PARTY_CONTENT.CLASS)
-			
-	var count: String = \
-		str(
-			Manage_Party.ref.get_class_ability_data_content(
+	
+	var count: int = \
+		Manage_Party.ref.get_class_ability_data_content(
 			attacker_class,
 			_current,
-			Manage_Party.ABILITY_CONTENT.LIMIT)
-			)
+			Manage_Party.ABILITY_CONTENT.LIMIT
+		)
+	_current_limit = float(count)
+	
+	var count_string: String = str(count)
+	
 	var text: String = \
 			Manage_Party.ref.get_class_ability_data_content(
 			attacker_class,
 			_current,
 			Manage_Party.ABILITY_CONTENT.TEXT)
 	
-	ability_limit_count.text = count
+	ability_limit_count.text = count_string
 	ability_limit_text.text = text
 	
+
+func on_ability_ended(_which:ABILITIES) -> void:
+	_current = ABILITIES.NONE
+	_current_limit = -1
+	_last_limit_label = null
+	
+	Battle_Menu.ref.on_last_attacker_finished()
