@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ctyulikix1k0c" path="res://Scenes/Levels/ow_underworld_area3d.gd" id="3_t4fuk"]
 [ext_resource type="PackedScene" uid="uid://bfrapfvcln4n7" path="res://Scenes/npc_brain_rotted-manager.tscn" id="4_pineu"]
 [ext_resource type="PackedScene" uid="uid://dmv6aipcbf0gt" path="res://Scenes/area_gate_node3d.tscn" id="4_t4fuk"]
+[ext_resource type="PackedScene" uid="uid://bih2jgrvugnts" path="res://Scenes/npc_brain_rotted-junior-nate.tscn" id="6_1s04f"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_krwqu"]
 size = Vector3(11.071655, 8.337891, 9.1848755)
@@ -57,6 +58,9 @@ shape = SubResource("BoxShape3D_t4fuk")
 
 [node name="NPC_Manager" parent="." unique_id=1628966797 instance=ExtResource("4_pineu")]
 transform = Transform3D(-0.99596816, 0, -0.08970758, 0, 1, 0, 0.08970758, 0, -0.99596816, -16.909, 0, 0)
+
+[node name="NPC_Nate" parent="." unique_id=1684970578 instance=ExtResource("6_1s04f")]
+transform = Transform3D(0.934577, 0, 0.35576087, 0, 1, 0, -0.35576087, 0, 0.934577, -42.65615, 0, -2.77077)
 
 [node name="Town_UW_2" type="Node3D" parent="." unique_id=183893227]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 7.9289, 0, 11.0811)

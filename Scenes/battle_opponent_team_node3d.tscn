@@ -6,3 +6,14 @@
 
 [node name="Player_MeshContainer" parent="." unique_id=1898255909 instance=ExtResource("1_oirlo")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Char1Name_Label3D" type="Label3D" parent="." unique_id=1214334018]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3000001, 1.2, 0)
+billboard = 1
+no_depth_test = true
+render_priority = 2
+outline_render_priority = 1
+text = "Nate"
+font_size = 202
+outline_size = 127

@@ -13,12 +13,7 @@ func _init() -> void:
 @onready var _gameplay_menu_container: MarginContainer = %GameplayMenu_MarginContainer
 @onready var _opponent_menu_container: MarginContainer = %OpponentMenu_MarginContainer
 
-@onready var _char_name_label: Label = %CharName_Label
-
-@onready var _abil_1_button: Button = %Abil_1_Button
-@onready var _abil_2_button: Button = %Abil_2_Button
-@onready var _abil_3_button: Button = %Abil_3_Button
-@onready var _abil_4_button: Button = %Abil_4_Button
+@onready var _abilities_container: AbilitiesContainer = %Abilities_PanelContainer
 
 var _last_known_state: Manage_Battle.STATES = Manage_Battle.STATES.NONE	
 
@@ -26,28 +21,12 @@ func _ready() -> void:
 	print("BattleMenu CanvasLayer created")
 	_ready_visibilities()
 	_ready_connections()
-	
-func _ready_visibilities() -> void:
-	_on_any()
 
 func _ready_connections() -> void:
 	_menu_timer.timeout.connect(_on_menu_timer_timeout)
-	_abil_1_button.pressed.connect(
-		_on_abil_1_pressed.bind(
-			_abil_1_button)
-			)
-	_abil_2_button.pressed.connect(
-		_on_abil_2_pressed.bind(
-			_abil_2_button)
-			)
-	_abil_3_button.pressed.connect(
-		_on_abil_3_pressed.bind(
-			_abil_3_button)
-			)
-	_abil_4_button.pressed.connect(
-		_on_abil_4_pressed.bind(
-			_abil_4_button)
-			)
+	
+func _ready_visibilities() -> void:
+	_on_any()
 
 func show_menu(
 to_show:Manage_Battle.STATES,
@@ -64,7 +43,7 @@ to_show:Manage_Battle.STATES,
 			_on_won()
 		Manage_Battle.STATES.LOST:
 			_on_lost()
-
+			
 func _on_menu_timer_timeout() -> void:
 	print("MENU TIMER TIMEOUT")
 	_menu_timer.stop()
@@ -128,7 +107,8 @@ func _on_gameplay(do_show:bool = true) -> void:
 	]
 	
 	if do_show:
-		_prepare_next_player_attacker()
+		_abilities_container.change_state(
+			AbilitiesContainer.STATES.CHOOSE)
 	_handle_ui_visibility_if_needed(ui_array,do_show)
 
 func _on_won(do_show:bool = true) -> void:
@@ -146,70 +126,8 @@ func _on_lost(do_show:bool = true) -> void:
 	
 	if not do_show:
 		return
-	
-func _on_abil_pressed(button:Button) -> void:
-	var ability_button_text: String = \
-		button.text
-	if not ability_button_text:
-		return
-	print("Pressed ",ability_button_text)
-	var enumified_abil_name: String = \
-		button.text.replace(" ","_")
-	Manage_Abilities.ref.set_current_by_string(
-		enumified_abil_name)
-	
-func _on_abil_1_pressed(button:Button) -> void:
-	if button:
-		_on_abil_pressed(button)
-func _on_abil_2_pressed(button:Button) -> void:
-	if button:
-		_on_abil_pressed(button)
-func _on_abil_3_pressed(button:Button) -> void:
-	if button:
-		_on_abil_pressed(button)
-func _on_abil_4_pressed(button:Button) -> void:
-	if button:
-		_on_abil_pressed(button)
 
-#region Ability Menu Stuff ==========================
-func _update_current_attacker_name(to:String) -> void:
-	print("Next attacker name should be ",to)
-	_char_name_label.text = to
-	
-func _update_current_attacker_class(
-to:Manage_Party.CLASSES
-) -> void:
-	print("Next attacker class should be ",
-	Manage_Party.CLASSES.find_key(to))
-	var ability_array: Array[Manage_Abilities.ABILITIES] = []
-	var ability_dictionary: Dictionary = \
-		Manage_Party.ref.get_class_data_content(
-			to,
-			Manage_Party.CLASS_CONTENT.ABILITY_LIST)
-	
-	for ability: Manage_Abilities.ABILITIES in ability_dictionary:
-		ability_array.append(ability)
-	
-	var ability_count: int = ability_array.size()
-	
-	for count in ability_count:
-		var ability_enum_string: String = \
-			Manage_Abilities.ABILITIES.find_key(ability_array[count])
-		var ability_name_string: String = \
-			ability_enum_string.replace("_"," ")
-		
-		#push_error("HEY LYZ good job also can u make sure the ones that arent abilitizing are disabled tbh u shuold rewrite this whole for loop luv ya")
-		if count == 0:
-			_abil_1_button.text = ability_name_string
-		elif count == 1:
-			_abil_2_button.text = ability_name_string
-		elif count == 2:
-			_abil_3_button.text = ability_name_string
-		elif count == 3:
-			_abil_4_button.text = ability_name_string
-			
-	
-func _prepare_next_player_attacker() -> void:
+func prepare_next_player_attacker() -> void:
 	var next_attacker_name: String
 	var next_attacker_class: Manage_Party.CLASSES = \
 		Manage_Party.CLASSES.NONE
@@ -228,10 +146,14 @@ func _prepare_next_player_attacker() -> void:
 			var current_attacker_order: int = \
 				party_data[party_character][
 				Manage_Party.PARTY_CONTENT.ORDER]
+			var current_attacker_has_attacked: bool = \
+				party_data[party_character][
+				Manage_Party.PARTY_CONTENT.ATTACKED_THIS_ROUND]
 			var current_attacker_is_alive: bool = \
 				party_data[party_character][
 				Manage_Party.PARTY_CONTENT.ALIVE]
 			if current_attacker_order < next_attacker_order \
+			and not current_attacker_has_attacked \
 			and current_attacker_is_alive:
 				next_attacker_order = current_attacker_order
 			else:
@@ -250,8 +172,8 @@ func _prepare_next_player_attacker() -> void:
 				Manage_Party.CHARACTERS.find_key(next_attacker))
 		Manage_BattleParty.ref.set_current_attacker(next_attacker)
 		
-		_update_current_attacker_name(next_attacker_name)
-		_update_current_attacker_class(next_attacker_class)	
+		_abilities_container.update_current_attacker_name(next_attacker_name)
+		_abilities_container.update_current_attacker_class(next_attacker_class)	
 					
 		assert(not next_attacker_order == INF_ORDER,
 		"Uh oh you didn't find the order of the next attacker, is everyone dead lmao?")

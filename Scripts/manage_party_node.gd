@@ -21,54 +21,90 @@ enum CLASSES {
 	Quality_Assurer,
 	}
 
-enum CLASS_CONTENT { ## Contnet of _data
+enum CLASS_CONTENT { ## Content
 	ABILITY_LIST, ## Dictionary
 	}
 	
-enum PARTY_CONTENT { ## Contnet of _data
+enum PARTY_CONTENT { ## Content
 	ORDER, ## int
+	ATTACKED_THIS_ROUND, ## bool
 	ALIVE, ## bool
 	NAME, ## String
 	CLASS, ## CLASSES
 	}
 
+enum ABILITY_CONTENT { ## Content
+	LIMIT, ## float
+	TEXT, ## String
+	}
+
 const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 	CLASSES.Project_Manager: {
 		CLASS_CONTENT.ABILITY_LIST: {
-			Manage_Abilities.ABILITIES.Optimize:{},
-			Manage_Abilities.ABILITIES.Reveal_Path:{},
+			Manage_Abilities.ABILITIES.Optimize:{
+				ABILITY_CONTENT.LIMIT: +3,
+				ABILITY_CONTENT.TEXT: "to all abilities!"},
+			Manage_Abilities.ABILITIES.Reveal_Path:{
+				ABILITY_CONTENT.LIMIT: 1,
+				ABILITY_CONTENT.TEXT: "section revealed!"},
 		},
 	},
 	CLASSES.Automation_Dev: {
 		CLASS_CONTENT.ABILITY_LIST: {
-			Manage_Abilities.ABILITIES.Program_Path:{},
-			Manage_Abilities.ABILITIES.Auto_Navigate:{},
+			Manage_Abilities.ABILITIES.Program_Path:{
+				ABILITY_CONTENT.LIMIT: 6,
+				ABILITY_CONTENT.TEXT: "arrows remaining"},
+			Manage_Abilities.ABILITIES.Auto_Navigate:{
+				ABILITY_CONTENT.LIMIT: 6,
+				ABILITY_CONTENT.TEXT: "seconds remaining"},
 		},
 	},
 	CLASSES.Backend_Dev: {
 		CLASS_CONTENT.ABILITY_LIST: {
-			Manage_Abilities.ABILITIES.Program_Path:{},
-			Manage_Abilities.ABILITIES.Fight_Bug:{},
+			Manage_Abilities.ABILITIES.Program_Path:{
+				ABILITY_CONTENT.LIMIT: 6,
+				ABILITY_CONTENT.TEXT: "arrows remaining"},
+			Manage_Abilities.ABILITIES.Fight_Bug:{
+				ABILITY_CONTENT.LIMIT: 6,
+				ABILITY_CONTENT.TEXT: "seconds remaining"},
 		},
 	},
 	CLASSES.Frontend_Dev: {
 		CLASS_CONTENT.ABILITY_LIST: {
-			Manage_Abilities.ABILITIES.Navigate:{},
-			Manage_Abilities.ABILITIES.Fight_Bug:{},
+			Manage_Abilities.ABILITIES.Navigate:{
+				ABILITY_CONTENT.LIMIT: 6,
+				ABILITY_CONTENT.TEXT: "meters remaining"
+			},
+			Manage_Abilities.ABILITIES.Fight_Bug:{
+				ABILITY_CONTENT.LIMIT: 6,
+				ABILITY_CONTENT.TEXT: "seconds remaining"},
 		},
 	},
 	CLASSES.Full_Stack_Dev: {
 		CLASS_CONTENT.ABILITY_LIST: {
-			Manage_Abilities.ABILITIES.Program_Path:{},
-			Manage_Abilities.ABILITIES.Navigate:{},
-			Manage_Abilities.ABILITIES.Auto_Navigate:{},
-			Manage_Abilities.ABILITIES.Fight_Bug:{},
+			Manage_Abilities.ABILITIES.Program_Path:{
+				ABILITY_CONTENT.LIMIT: 3,
+				ABILITY_CONTENT.TEXT: "arrows remaining"},
+			Manage_Abilities.ABILITIES.Navigate:{
+				ABILITY_CONTENT.LIMIT: 3,
+				ABILITY_CONTENT.TEXT: "meters remaining"
+				},
+			Manage_Abilities.ABILITIES.Auto_Navigate:{
+				ABILITY_CONTENT.LIMIT: 3,
+				ABILITY_CONTENT.TEXT: "seconds remaining"},
+			Manage_Abilities.ABILITIES.Fight_Bug:{
+				ABILITY_CONTENT.LIMIT: 6,
+				ABILITY_CONTENT.TEXT: "seconds remaining"},
 		},
 	},
 	CLASSES.Quality_Assurer: {
 		CLASS_CONTENT.ABILITY_LIST: {
-			Manage_Abilities.ABILITIES.Optimize:{},
-			Manage_Abilities.ABILITIES.Weaken_Bug:{},
+			Manage_Abilities.ABILITIES.Optimize:{
+				ABILITY_CONTENT.LIMIT: +3,
+				ABILITY_CONTENT.TEXT: "to all abilities!"},
+			Manage_Abilities.ABILITIES.Weaken_Bug:{
+				ABILITY_CONTENT.LIMIT: 1,
+				ABILITY_CONTENT.TEXT: "weaken remaining"},
 		},
 	},
 	}
@@ -76,24 +112,28 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 var _party_data: Dictionary[CHARACTERS,Dictionary] = {
 	CHARACTERS.CHARACTER1:{
 		PARTY_CONTENT.ORDER: 1,
+		PARTY_CONTENT.ATTACKED_THIS_ROUND: false,
 		PARTY_CONTENT.ALIVE: true,
 		PARTY_CONTENT.NAME: "",
 		PARTY_CONTENT.CLASS: CLASSES.NONE,
 	},
 	CHARACTERS.CHARACTER2:{
 		PARTY_CONTENT.ORDER: 2,
+		PARTY_CONTENT.ATTACKED_THIS_ROUND: false,
 		PARTY_CONTENT.ALIVE: true,
 		PARTY_CONTENT.NAME: "",
 		PARTY_CONTENT.CLASS: CLASSES.NONE,
 	},
 	CHARACTERS.CHARACTER3:{
 		PARTY_CONTENT.ORDER: 3,
+		PARTY_CONTENT.ATTACKED_THIS_ROUND: false,
 		PARTY_CONTENT.ALIVE: true,
 		PARTY_CONTENT.NAME: "",
 		PARTY_CONTENT.CLASS: CLASSES.NONE,
 	},
 	CHARACTERS.CHARACTER4:{
 		PARTY_CONTENT.ORDER: 4,
+		PARTY_CONTENT.ATTACKED_THIS_ROUND: false,
 		PARTY_CONTENT.ALIVE: true,
 		PARTY_CONTENT.NAME: "",
 		PARTY_CONTENT.CLASS: CLASSES.NONE,
@@ -144,6 +184,29 @@ who:CHARACTERS,
 what:PARTY_CONTENT,
 ) -> Variant:
 	return _party_data[who][what]
+	
+
+#func set_character_ability_data_content(
+#who:CHARACTERS,
+#what:ABILITY_CONTENT,
+#to:Variant) -> void:
+	#pass
+#
+#func get_character_ability_data_content(
+#who:CHARACTERS,
+#what:ABILITY_CONTENT,
+#) -> Variant:
+	#pass
+
+func get_class_ability_data_content(
+which_class:CLASSES,
+which_ability:Manage_Abilities.ABILITIES,
+what_content:ABILITY_CONTENT,
+) -> Variant:
+	return _CLASS_DATA[which_class
+						][CLASS_CONTENT.ABILITY_LIST
+						][which_ability
+						][what_content]
  
 func get_class_from_int(from:int) -> CLASSES:
 	var class_to_return: CLASSES = \

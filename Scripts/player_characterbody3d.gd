@@ -117,6 +117,8 @@ func _on_area_entered(area:Area3D) -> void:
 	if area is OW_Underworld \
 	and Manage_Events.ref.is_event_completed(
 	Manage_Events.EVENTS.OW1_TALKED_TO_MANAGER):
-		Manage_Walking.ref.change_state(
-			Manage_Walking.STATES.UNDERWORLD)
+		Manage_Battle.ref.change_state(
+			Manage_Battle.STATES.INTRO)
+		#Manage_Walking.ref.change_state(
+			#Manage_Walking.STATES.UNDERWORLD)
 		

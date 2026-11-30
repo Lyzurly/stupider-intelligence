@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://dlm44dld6jpn6" path="res://UI/Themes/menu_panelcontainer.tres" id="2_dky7s"]
 [ext_resource type="PackedScene" uid="uid://g61yy80letg6" path="res://Scenes/UI/menurow_generic_hsplitcontainer.tscn" id="3_7qtqs"]
 [ext_resource type="PackedScene" uid="uid://dm50xlyho7nsb" path="res://Scenes/ui_menus_box_margincontainer.tscn" id="5_vxsy1"]
+[ext_resource type="Script" uid="uid://coaj26wuhr5yh" path="res://Scripts/abilities_panelcontainer.gd" id="6_754h8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_076je"]
 bg_color = Color(0.12, 0.026400004, 0.057600014, 0)
@@ -102,8 +103,8 @@ theme_override_styles/panel = ExtResource("2_dky7s")
 layout_mode = 2
 theme = ExtResource("1_s5ul2")
 theme_override_constants/separation = 37
-split_offsets = PackedInt32Array(915)
-split_offset = 915
+split_offsets = PackedInt32Array(618)
+split_offset = 618
 
 [node name="IntroText_MenuBox_MarginContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer" unique_id=724700207 instance=ExtResource("5_vxsy1")]
 unique_name_in_owner = true
@@ -111,7 +112,7 @@ visible = false
 layout_mode = 2
 
 [node name="Label" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/IntroText_MenuBox_MarginContainer/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(724700207, 110614071) index="0" unique_id=433706068]
-text = "Rotted Junior Dev tries vibecoding the client's app!"
+text = "Rotted Junior Dev Nate tries vibecoding the broken website!"
 
 [node name="OpponentMenu_MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer" unique_id=330971687]
 unique_name_in_owner = true
@@ -219,33 +220,68 @@ theme_type_variation = &"Label_MenuText1"
 theme_override_font_sizes/font_size = 30
 text = "Matilda"
 
-[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer" unique_id=347823460]
+[node name="Abilities_PanelContainer" type="PanelContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer" unique_id=347823460]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PanelContainer_Menus1"
+script = ExtResource("6_754h8")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/PanelContainer2" unique_id=1107644606]
+[node name="ExecuteAbility_MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer" unique_id=1742128865]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_bottom = 53
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/ExecuteAbility_MarginContainer" unique_id=258599845]
+layout_mode = 2
+theme_override_constants/separation = -12
+alignment = 1
+
+[node name="AbilityLimitCount_Label" type="Label" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/ExecuteAbility_MarginContainer/VBoxContainer" unique_id=23030003]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_type_variation = &"Label_MenuText1"
+theme_override_font_sizes/font_size = 82
+text = "6"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="AbilityLimitText_Label" type="Label" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/ExecuteAbility_MarginContainer/VBoxContainer" unique_id=1559323323]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_type_variation = &"Label_MenuText1"
+theme_override_font_sizes/font_size = 51
+text = "steps left"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="AbilityList_MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer" unique_id=1107644606]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 11
 theme_override_constants/margin_top = 11
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/PanelContainer2/MarginContainer" unique_id=988130168]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/AbilityList_MarginContainer" unique_id=988130168]
 layout_mode = 2
 
-[node name="CharAbility_Label" type="Label" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/PanelContainer2/MarginContainer/VBoxContainer2" unique_id=1216615285]
+[node name="CharAbility_Label" type="Label" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/AbilityList_MarginContainer/VBoxContainer2" unique_id=1216615285]
 layout_mode = 2
 theme_type_variation = &"Label_MenuText1"
 theme_override_font_sizes/font_size = 30
 text = "Abilities"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/PanelContainer2/MarginContainer/VBoxContainer2" unique_id=2105088377]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/AbilityList_MarginContainer/VBoxContainer2" unique_id=2105088377]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/PanelContainer2/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=1870742058]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/AbilityList_MarginContainer/VBoxContainer2/HBoxContainer" unique_id=1870742058]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 13
 
-[node name="Abil_1_Button" type="Button" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/PanelContainer2/MarginContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1895272986]
+[node name="Abil_1_Button" type="Button" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/AbilityList_MarginContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1895272986]
 unique_name_in_owner = true
 z_index = 4096
 layout_mode = 2
@@ -255,7 +291,7 @@ theme_override_font_sizes/font_size = 36
 text = " -->  Navigate"
 alignment = 0
 
-[node name="Abil_2_Button" type="Button" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/PanelContainer2/MarginContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1042729739]
+[node name="Abil_2_Button" type="Button" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/AbilityList_MarginContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1042729739]
 unique_name_in_owner = true
 z_index = 4096
 layout_mode = 2
@@ -264,7 +300,7 @@ theme_override_font_sizes/font_size = 36
 text = " -->  Fight Bug"
 alignment = 0
 
-[node name="Abil_3_Button" type="Button" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/PanelContainer2/MarginContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=795666456]
+[node name="Abil_3_Button" type="Button" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/AbilityList_MarginContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=795666456]
 unique_name_in_owner = true
 z_index = 4096
 layout_mode = 2
@@ -273,7 +309,7 @@ theme_override_font_sizes/font_size = 36
 text = " "
 alignment = 0
 
-[node name="Abil_4_Button" type="Button" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/PanelContainer2/MarginContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=2043392654]
+[node name="Abil_4_Button" type="Button" parent="MarginContainer/PanelContainer/Menu_VSplitContainer/Title_MarginContainer/PanelContainer/Menu_HSplitContainer/GameplayMenu_MarginContainer/VSplitContainer/Abilities_PanelContainer/AbilityList_MarginContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=2043392654]
 unique_name_in_owner = true
 z_index = 4096
 layout_mode = 2
