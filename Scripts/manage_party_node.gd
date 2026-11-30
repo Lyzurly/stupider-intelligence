@@ -55,8 +55,8 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 				ABILITY_CONTENT.LIMIT: 6,
 				ABILITY_CONTENT.TEXT: "arrows remaining"},
 			Manage_Abilities.ABILITIES.Auto_Navigate:{
-				ABILITY_CONTENT.LIMIT: 6,
-				ABILITY_CONTENT.TEXT: "seconds remaining"},
+				ABILITY_CONTENT.LIMIT: -1,
+				ABILITY_CONTENT.TEXT: "Navigating..."},
 		},
 	},
 	CLASSES.Backend_Dev: {

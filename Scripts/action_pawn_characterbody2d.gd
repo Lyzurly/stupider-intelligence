@@ -33,8 +33,12 @@ func _ready() -> void:
 
 func _ready_who_controls() -> void:
 	var owner_node: Node = get_owner()
+	
 	if owner_node is Battle_Maze_Container:
 		_who_controls_me = owner_node.get_who_controls_me()
+		if _who_controls_me == Battle_Maze_Container.WHO_CONTROLS.PLAYER:
+			Manage_Ability_AutoNavigate.ref.set_current_action_pawn(
+				self)
 
 func _ready_timers() -> void:
 	_boost_timer.one_shot = true
@@ -132,12 +136,18 @@ func _physics_process_player_nav(delta: float) -> void:
 		velocity.y = move_toward(velocity.y, 0, _speed)
 
 	move_and_slide()
+
+func get_current_velocity() -> Vector2:
+	return velocity
 	
 func _on_area_entered(area:Area2D) -> void:
 	if not area.get_parent() is Programmed_Arrow:
 		return
 	
 	var arrow: Programmed_Arrow = area.get_parent()
+	
+	if not arrow.is_placed():
+		return
 	
 	if Manage_PlayerActionPawn.ref.is_state(
 	Manage_PlayerActionPawn.STATES.Navigate):

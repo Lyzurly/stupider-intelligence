@@ -7,6 +7,9 @@ const _DIR_SWITCH_SENSITIVTY: bool = 6.
 var _is_placed: bool = false
 var _my_direction: Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS
 
+func is_placed() -> bool:
+	return _is_placed
+
 func place_me() -> void:
 	_is_placed = true
 	
@@ -17,12 +20,12 @@ func _physics_process(_delta: float) -> void:
 	_physics_process_placing()
 	_physics_process_track_direction()
 	if Manage_Ability_ProgramPath.ref.get_current_arrow() == self \
-	and not _is_placed \
+	and not is_placed() \
 	and not Manage_Ability_ProgramPath.ref.get_readiness():
 		Manage_Ability_ProgramPath.ref.set_readiness(true)
 	
 func _physics_process_placing() -> void:
-	if _is_placed:
+	if is_placed():
 		return
 		
 	var mouse_pos: Vector2 = \
@@ -31,7 +34,7 @@ func _physics_process_placing() -> void:
 	global_position = mouse_pos 
 
 func _physics_process_track_direction() -> void:
-	if _is_placed:
+	if is_placed():
 		return
 	var mouse_velocity: Vector2 = Input.get_last_mouse_velocity()
 	

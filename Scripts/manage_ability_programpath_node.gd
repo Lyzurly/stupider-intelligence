@@ -55,7 +55,7 @@ func give_player_an_arrow() -> void:
 	
 func _on_ability_chosen(ability:Manage_Abilities.ABILITIES) -> void:
 	if ability == Manage_Abilities.ABILITIES.Program_Path:
-		Manage_Ability_ProgramPath.ref.change_state(true)
+		change_state(true)
 
 func _on_is_programming() -> void:
 	give_player_an_arrow()

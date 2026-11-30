@@ -68,7 +68,8 @@ ability_limit_text:Label) -> void:
 		)
 	_current_limit = float(count)
 	
-	var count_string: String = str(count)
+	var count_string: String = \
+		str(count) if _current_limit > 0 else ""
 	
 	var text: String = \
 			Manage_Party.ref.get_class_ability_data_content(
