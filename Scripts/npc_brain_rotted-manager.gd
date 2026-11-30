@@ -17,7 +17,7 @@ func _my_dialogue() -> Array[String]:
 			"Nate said Clod automatically deployed the website.",
 			"Sounds like a load of crap to me. Why would they even make it able to do that?"
 		]
-	else:
+	else: # The Manager has been talked to...
 		return [
 			"But don't tell me you're NOT going to use Clod to fix it... You're already at the bottom of the leaderboard!"
 		]
@@ -28,7 +28,7 @@ func _ready_instance() -> void:
 func _on_walking_action_pressed_instance() -> void:
 	pass
 
-func _on_body_entered_instance(body:PhysicsBody3D) -> void:
+func _on_body_entered_instance(_body:PhysicsBody3D) -> void:
 	pass
-func _on_body_exited_instance(body:PhysicsBody3D) -> void:
+func _on_body_exited_instance(_body:PhysicsBody3D) -> void:
 	pass

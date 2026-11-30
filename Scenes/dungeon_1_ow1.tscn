@@ -5,7 +5,7 @@
 [sub_resource type="BoxMesh" id="BoxMesh_sfro4"]
 size = Vector3(8, 8, 12)
 
-[node name="Node3D" type="Node3D" unique_id=293351050]
+[node name="Dungeon-1_OW1" type="Node3D" unique_id=293351050]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1419198113]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34908676, 0, -5.1422167)

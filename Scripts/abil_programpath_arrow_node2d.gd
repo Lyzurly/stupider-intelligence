@@ -2,7 +2,7 @@ class_name Programmed_Arrow extends Node2D
 
 const _DIR_SWITCH_SENSITIVTY: bool = 6.
 
-@onready var _pawn_seeker_area: Area2D = %PawnSeeker_Area2D
+#@onready var _pawn_seeker_area: Area2D = %PawnSeeker_Area2D
 
 var _is_placed: bool = false
 var _my_direction: Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS

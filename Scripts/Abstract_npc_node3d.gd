@@ -4,8 +4,8 @@ const _NAMETAG_SHOW_ALPHA: float = 1.
 const _NAMETAG_HIDE_ALPHA: float = .3
 
 @onready var _nametag: Label3D = %Nametag
-@onready var _mesh: Node3D = %npc_mesh
-@onready var _light1: DirectionalLight3D = %Light1_DirectionalLight3D
+#@onready var _mesh: Node3D = %npc_mesh
+#@onready var _light1: DirectionalLight3D = %Light1_DirectionalLight3D
 @onready var _area: Area3D = %npc_area
 
 @abstract func _ready_instance() -> void
@@ -15,22 +15,22 @@ const _NAMETAG_HIDE_ALPHA: float = .3
 @abstract func _on_body_entered_instance(body:PhysicsBody3D) -> void
 @abstract func _on_body_exited_instance(body:PhysicsBody3D) -> void
 
-var _dialogue_data: Dictionary[Manage_Overworld.OVERWORLDS,Dictionary] = {
-	Manage_Overworld.OVERWORLDS.OW1: {
-		Manage_Underworld.UNDERWORLDS.NONE: {
-			Manage_Events.EVENTS.OW1_TALKED_TO_MANAGER:{
-				true:"",
-				false:""
-			}
-		},
-		Manage_Underworld.UNDERWORLDS.OW1_UW1: {
-			
-		},
-		Manage_Underworld.UNDERWORLDS.OW1_UW2: {
-			
-		},
-	}
-}
+#var _dialogue_data: Dictionary[Manage_Overworld.OVERWORLDS,Dictionary] = {
+	#Manage_Overworld.OVERWORLDS.OW1: {
+		#Manage_Underworld.UNDERWORLDS.NONE: {
+			#Manage_Events.EVENTS.OW1_TALKED_TO_MANAGER:{
+				#true:"",
+				#false:""
+			#}
+		#},
+		#Manage_Underworld.UNDERWORLDS.OW1_UW1: {
+			#
+		#},
+		#Manage_Underworld.UNDERWORLDS.OW1_UW2: {
+			#
+		#},
+	#}
+#}
 var _player_entered: bool = false
 
 func _ready() -> void:

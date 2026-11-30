@@ -4,14 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://cbvosiqcpfncn" path="res://Scenes/dungeon_1_ow1.tscn" id="3_d7wy6"]
 [ext_resource type="Script" uid="uid://ctyulikix1k0c" path="res://Scenes/Levels/ow_underworld_area3d.gd" id="3_t4fuk"]
 [ext_resource type="PackedScene" uid="uid://bfrapfvcln4n7" path="res://Scenes/npc_brain_rotted-manager.tscn" id="4_pineu"]
+[ext_resource type="PackedScene" uid="uid://dmv6aipcbf0gt" path="res://Scenes/area_gate_node3d.tscn" id="4_t4fuk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_krwqu"]
-size = Vector3(18.383911, 8.337891, 11.651794)
+size = Vector3(11.071655, 8.337891, 9.1848755)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_kqjpo"]
 top_radius = 2.0
 bottom_radius = 2.0
 height = 12.509
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t4fuk"]
+size = Vector3(12.964844, 16.47754, 9.636475)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8624p"]
 size = Vector3(10, 10, 10)
@@ -33,7 +37,7 @@ collision_mask = 0
 script = ExtResource("3_t4fuk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dungeon_UW_1/Area3D" unique_id=1434524031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0014038, 0, 0.6549988)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09893799, 0, -1.5585175)
 shape = SubResource("BoxShape3D_krwqu")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Dungeon_UW_1" unique_id=309482282]
@@ -41,8 +45,15 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0
 visible = false
 mesh = SubResource("CylinderMesh_kqjpo")
 
-[node name="Node3D" parent="Dungeon_UW_1" unique_id=293351050 instance=ExtResource("3_d7wy6")]
+[node name="Dungeon-1_OW1" parent="Dungeon_UW_1" unique_id=293351050 instance=ExtResource("3_d7wy6")]
 transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 5.131503, 0.97080183, -0.5535164)
+
+[node name="AreaGate_Node3D" parent="Dungeon_UW_1" unique_id=626100294 instance=ExtResource("4_t4fuk")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.38346, 0, 54.20389)
+
+[node name="CollisionShape3D" parent="Dungeon_UW_1/AreaGate_Node3D/Gate_StaticBody3D" parent_id_path=PackedInt32Array(626100294, 1796342561) index="0" unique_id=1364888617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3736725, 0, -1.1948051)
+shape = SubResource("BoxShape3D_t4fuk")
 
 [node name="NPC_Manager" parent="." unique_id=1628966797 instance=ExtResource("4_pineu")]
 transform = Transform3D(-0.99596816, 0, -0.08970758, 0, 1, 0, 0.08970758, 0, -0.99596816, -16.909, 0, 0)
@@ -96,3 +107,5 @@ shape = SubResource("WorldBoundaryShape3D_sgp1o")
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
 visible = false
 mesh = SubResource("PlaneMesh_sgp1o")
+
+[editable path="Dungeon_UW_1/AreaGate_Node3D"]

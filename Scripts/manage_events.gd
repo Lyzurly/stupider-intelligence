@@ -3,6 +3,8 @@ static var ref: Manage_Events
 func _init() -> void:
 	ref = self
 	
+signal any_event_completed(which:EVENTS)
+	
 enum EVENTS {
 	
 	OW1_TALKED_TO_MANAGER,
@@ -17,3 +19,4 @@ func is_event_completed(which:EVENTS) -> bool:
 	return _data[which]
 func event_completed(which:EVENTS) -> void:
 	_data[which] = true
+	any_event_completed.emit(which)
