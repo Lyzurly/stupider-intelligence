@@ -1,5 +1,8 @@
 class_name MenuRow_CreateParty_Inputs_Row2 extends MenuRow_CreateParty_Inputs
 
+func _ready_instance() -> void:
+	pass
+
 func _name1_textbox() -> LineEdit:
 	return $CreateChar_Row_HSplitContainer/MenuBox_Title/PanelContainer/MarginContainer/VBoxContainer/CharName1_LineEdit
 func _name2_textbox() -> LineEdit:

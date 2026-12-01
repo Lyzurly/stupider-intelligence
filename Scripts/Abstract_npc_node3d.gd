@@ -3,7 +3,12 @@
 const _NAMETAG_SHOW_ALPHA: float = 1.
 const _NAMETAG_HIDE_ALPHA: float = .3
 
-@onready var _nametag: Label3D = %Nametag
+const _CONTROLS_SHOW_ALPHA: float = .7
+const _CONTROLS_HIDE_ALPHA: float = .0
+
+@onready var _controls: Label3D = $NPC_Package/Controls
+@onready var _nametag: Label3D = $NPC_Package/Nametag
+
 #@onready var _mesh: Node3D = %npc_mesh
 #@onready var _light1: DirectionalLight3D = %Light1_DirectionalLight3D
 @onready var _area: Area3D = %npc_area
@@ -53,20 +58,27 @@ func _on_walking_action_pressed() -> void:
 		Manage_Dialogue.ref.start_dialogue(
 			_my_name(),_my_dialogue()
 		)
+		_show_controls(false)
 	_on_walking_action_pressed_instance()
 	
 func _on_body_entered(body:PhysicsBody3D) -> void:
 	if body is Player:
 		print("player entered ",self)
 		_player_entered = true
-		_nametag.modulate.a = _NAMETAG_SHOW_ALPHA
-	_on_body_entered_instance(body)
+		_show_nametag(true)
+		_show_controls(true)
+		_on_body_entered_instance(body)
 	
 func _on_body_exited(body:PhysicsBody3D) -> void:
 	if body is Player:
 		print("player exited ",self)
 		_player_entered = false
-		_nametag.modulate.a = _NAMETAG_HIDE_ALPHA
-	_on_body_exited_instance(body)
-		
+		_show_nametag(false)
+		_show_controls(false)
+		_on_body_exited_instance(body)
+
+func _show_controls(indeed:bool) -> void:
+	_controls.modulate.a = _CONTROLS_SHOW_ALPHA if indeed else _CONTROLS_HIDE_ALPHA
 	
+func _show_nametag(indeed:bool) -> void:
+	_nametag.modulate.a = _NAMETAG_SHOW_ALPHA if indeed else _NAMETAG_HIDE_ALPHA

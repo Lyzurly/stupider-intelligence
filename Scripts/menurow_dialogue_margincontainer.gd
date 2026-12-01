@@ -8,13 +8,15 @@ extends MarginContainer
 var tween: Tween
 
 func _ready() -> void:
-	_ready_continue()
+	_ready_buttons()
 	_ready_connections()
 	_ready_dialogue()
 	_animate_dialogue()
 
-func _ready_continue() -> void:
-	_continue_button.disabled = true	
+func _ready_buttons() -> void:
+	_continue_button.disabled = true
+	_continue_button.text =  "Continue " \
+	+ Manage_InputDisplay.ref.get_input_text_from_action("Action")
 
 func _ready_connections() -> void:
 	_continue_button.pressed.connect(_on_continue_pressed)

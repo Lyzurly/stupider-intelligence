@@ -1,13 +1,8 @@
 [gd_scene format=3 uid="uid://bih2jgrvugnts"]
 
 [ext_resource type="Script" uid="uid://bquiafvi16008" path="res://Scripts/npc_brain_rotted-junior-nate.gd" id="1_fuidy"]
-[ext_resource type="FontFile" uid="uid://jul0bknmmsm1" path="res://UI/Fonts/Lexend-VariableFont_wght.ttf" id="2_4ygaq"]
+[ext_resource type="PackedScene" uid="uid://dsx8rqrihoxmb" path="res://Scenes/npc_package.tscn" id="2_fuidy"]
 [ext_resource type="PackedScene" uid="uid://b06vw2tqu7hdx" path="res://Scenes/brain_1.tscn" id="3_254ih"]
-
-[sub_resource type="FontVariation" id="FontVariation_hukgw"]
-base_font = ExtResource("2_4ygaq")
-variation_transform = Transform2D(1, 0, 0.055, 1.175, 0, 0)
-spacing_glyph = 5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pineu"]
 size = Vector3(7.4904175, 3.3289795, 5.288086)
@@ -18,18 +13,7 @@ radius = 2.0002155
 [node name="NPC" type="Node3D" unique_id=1628966797]
 script = ExtResource("1_fuidy")
 
-[node name="Nametag" type="Label3D" parent="." unique_id=1269900862]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30021203, 3.3066878, 0)
-billboard = 2
-render_priority = 2
-outline_render_priority = 1
-modulate = Color(0.96, 0.87359995, 0.89663994, 0.47058824)
-outline_modulate = Color(0.0864, 0.18111998, 0.24, 0.47058824)
-text = "Generic NPC Name"
-font = SubResource("FontVariation_hukgw")
-font_size = 128
-outline_size = 38
+[node name="NPC_Package" parent="." unique_id=1815412197 instance=ExtResource("2_fuidy")]
 
 [node name="Light1_DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1359384037]
 unique_name_in_owner = true
@@ -63,4 +47,5 @@ shape = SubResource("BoxShape3D_pineu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2652557, -0.47001457, 0)
 shape = SubResource("SphereShape3D_6cbj8")
 
+[editable path="NPC_Package"]
 [editable path="npc_mesh/brain1"]

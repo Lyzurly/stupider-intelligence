@@ -1,5 +1,6 @@
 @abstract class_name MenuRow_CreateParty_Inputs extends Control
 
+@abstract func _ready_instance() -> void
 
 @abstract func _name1_textbox() -> LineEdit
 @abstract func _name2_textbox() -> LineEdit
@@ -8,16 +9,15 @@
 @abstract func _class2_dropdown() -> OptionButton
 
 @abstract func _on_name1_changed(to:String) -> void
-		
 @abstract func _on_name2_changed(to:String) -> void
 
 @abstract func _on_class1_chosen(id:int) -> void
-
 @abstract func _on_class2_chosen(id:int) -> void
 
 func _ready() -> void:
 	_ready_class_lists()
 	_ready_connections()
+	_ready_instance()
 
 func _ready_connections() -> void:
 	_name1_textbox().text_changed.connect(_on_name1_changed)
@@ -44,7 +44,6 @@ func _ready_class_lists() -> void:
 			
 		_class1_dropdown().add_item(string_to_add)
 		_class2_dropdown().add_item(string_to_add)
-		
 	
 func _on_any_input_used(_doesnt_matter:Variant) -> void:
 	Manage_MenuBehavior.ref.a_create_party_property_was_set.emit()

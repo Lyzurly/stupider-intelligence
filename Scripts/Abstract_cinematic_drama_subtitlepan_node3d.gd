@@ -49,7 +49,13 @@ func _ready_subtitles() -> void:
 	_subtitle_top.modulate.a = 0.
 	_subtitle_bottom.modulate.a = 0.
 	
-func _ready_timers() -> void:
+func _ready_timers(init:bool=true) -> void:
+	if not init:
+		_timer_overall_length.stop()
+		_timer_beginning_of_end.stop()
+		_timer_blackout_start.stop()
+		return
+		
 	_overall_length = _my_length()
 	
 	_beginning_of_end_length = _my_length() * _BEGINNING_OF_END_DESCALAR

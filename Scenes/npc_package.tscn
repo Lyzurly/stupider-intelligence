@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dsx8rqrihoxmb"]
+
+[ext_resource type="FontFile" uid="uid://jul0bknmmsm1" path="res://UI/Fonts/Lexend-VariableFont_wght.ttf" id="1_2eeh0"]
+[ext_resource type="Script" uid="uid://ban2wkqwnonm1" path="res://Scripts/npc_package.gd" id="1_bv61g"]
+
+[sub_resource type="FontVariation" id="FontVariation_bv61g"]
+base_font = ExtResource("1_2eeh0")
+variation_transform = Transform2D(1, 0, 0.055, 1.175, 0, 0)
+spacing_glyph = -4
+
+[sub_resource type="FontVariation" id="FontVariation_hukgw"]
+base_font = ExtResource("1_2eeh0")
+variation_transform = Transform2D(1, 0, 0.055, 1.175, 0, 0)
+spacing_glyph = 5
+
+[node name="NPC_Package" type="Node3D" unique_id=1815412197]
+script = ExtResource("1_bv61g")
+
+[node name="Controls" type="Label3D" parent="." unique_id=2081101947]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30021203, 4.306688, 0)
+billboard = 2
+render_priority = 2
+outline_render_priority = 1
+modulate = Color(0.96, 0.87359995, 0.89663994, 0)
+outline_modulate = Color(0.0864, 0.18111998, 0.24, 0)
+text = "( E )"
+font = SubResource("FontVariation_bv61g")
+font_size = 128
+outline_size = 38
+
+[node name="Nametag" type="Label3D" parent="." unique_id=183374909]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30021203, 3.3066878, 0)
+billboard = 2
+render_priority = 2
+outline_render_priority = 1
+modulate = Color(0.96, 0.87359995, 0.89663994, 0.47058824)
+outline_modulate = Color(0.0864, 0.18111998, 0.24, 0.47058824)
+text = "Generic NPC Name"
+font = SubResource("FontVariation_hukgw")
+font_size = 128
+outline_size = 38

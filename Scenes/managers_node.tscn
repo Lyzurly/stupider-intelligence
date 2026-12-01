@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://bxs3470qdqtu8" path="res://Scripts/manage_dialogue.gd" id="22_52316"]
 [ext_resource type="Script" uid="uid://c4r5gtyayitg7" path="res://Scripts/manage_ability_navigate.gd" id="22_euk55"]
 [ext_resource type="Script" uid="uid://b34i6y8avspug" path="res://Scripts/manage_ability_fightbug.gd" id="25_kwimu"]
+[ext_resource type="Script" uid="uid://cp1g3fattptu4" path="res://Scripts/manage_input_display.gd" id="26_gnynh"]
 
 [node name="Managers" type="Node" unique_id=1105486308]
 
@@ -101,3 +102,6 @@ script = ExtResource("21_lkq5e")
 
 [node name="Manage_Dialogue" type="Node" parent="." unique_id=917638097]
 script = ExtResource("22_52316")
+
+[node name="Manage_InputDisplay" type="Node" parent="." unique_id=166950022]
+script = ExtResource("26_gnynh")
