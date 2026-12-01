@@ -8,6 +8,8 @@ signal walking_action_pressed
 signal skip_begun
 signal skip_confirmed
 signal skip_cancelled
+
+signal advance_cutscene_stage
 	
 var _input_dir: Vector2
 var _skip_label: Label
@@ -66,7 +68,9 @@ func _input(event: InputEvent) -> void:
 				_place_arrow()
 			elif Manage_Ability_FightBug.ref.is_hovering_a_bug():
 				_fight_a_bug()
-			
+		elif Manage_Walking.ref.is_state(
+		Manage_Walking.STATES.CUTSCENE):
+			_advance_stage_if_ready()
 		#elif some other action action
 		#elif some other action action
 		
@@ -132,6 +136,12 @@ func _handle_pause() -> void:
 func show_skip_info(on_what:Label) -> void:
 	print("Skip info will show on ",_skip_label)
 	_skip_label = on_what
+	
+#endregion --------------------------------
+
+#region Cutscenes ========================
+func _advance_stage_if_ready() -> void:
+	advance_cutscene_stage.emit()
 	
 #endregion --------------------------------
 
