@@ -1,3 +1,10 @@
+- KNOWN BUGS:
+	- Overlapped arrow on autonav start doesnt seem to consistently go in the dir?
+		- Maybe the right direction often doesnt seem to happen on start?!
+	- Placing overlapping arrows can cause an infinite navigation loop when 2+ arrows are constantly checked
+		- Proposed fix: Don't allow overlapping arrow placement :)
+			- This probably requires you get the centered arrow placement thing working too 
+
 - Important but only if u have time
 	- Ensure programmed arrows can be changed if wrong
 		- Post-stamp dialog confirmation?

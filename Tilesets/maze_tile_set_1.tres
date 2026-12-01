@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bg36h1moibve8" path="res://Scenes/battle_maze_wall_l_node2d.tscn" id="3_emsu7"]
 [ext_resource type="PackedScene" uid="uid://celasoy5w5pbv" path="res://Scenes/battle_maze_wall_t_node2d.tscn" id="4_dak2e"]
 [ext_resource type="PackedScene" uid="uid://cawtysgbmnisc" path="res://Scenes/battle_maze_wall_i_node2d.tscn" id="5_i82hl"]
+[ext_resource type="PackedScene" uid="uid://cevx82gkebuhn" path="res://Scenes/battle_maze_bug_node2d.tscn" id="6_emsu7"]
+[ext_resource type="Texture2D" uid="uid://hy8kafyialon" path="res://Images/bug-small.png" id="7_dak2e"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_xn5wa"]
 resource_name = "Wall_Tiles"
@@ -13,8 +15,24 @@ scenes/2/scene = ExtResource("2_i82hl")
 scenes/3/scene = ExtResource("3_emsu7")
 scenes/4/scene = ExtResource("4_dak2e")
 scenes/5/scene = ExtResource("5_i82hl")
+scenes/6/scene = ExtResource("6_emsu7")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_emsu7"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7qc7v"]
+texture = ExtResource("7_dak2e")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
 
 [resource]
 tile_size = Vector2i(48, 48)
+physics_layer_0/collision_layer = 1
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.712855, 0, 0.3083703, 1)
 navigation_layer_0/layers = 1
+custom_data_layer_0/name = "Bug"
+custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetScenesCollectionSource_xn5wa")
+sources/1 = SubResource("TileSetScenesCollectionSource_emsu7")
+sources/2 = SubResource("TileSetAtlasSource_7qc7v")

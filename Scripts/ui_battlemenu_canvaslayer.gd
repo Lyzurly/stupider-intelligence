@@ -12,6 +12,11 @@ func _init() -> void:
 @onready var _intro_text_container: MarginContainer = %IntroText_MenuBox_MarginContainer
 @onready var _gameplay_menu_container: MarginContainer = %GameplayMenu_MarginContainer
 @onready var _opponent_menu_container: MarginContainer = %OpponentMenu_MarginContainer
+@onready var _win_container: MarginContainer = %Win_Container
+@onready var _lose_container: MarginContainer = %Lose_Container
+@onready var _ai_chat_container: MarginContainer = %AI_Chat_MarginContainer
+@onready var _ai_output_label: Label = %AI_Output_Label
+@onready var _ai_intro_container: MarginContainer = %AI_Intro_MarginContainer
 
 @onready var _abilities_container: AbilitiesContainer = %Abilities_PanelContainer
 
@@ -113,19 +118,32 @@ func _on_gameplay(do_show:bool = true) -> void:
 
 func _on_won(do_show:bool = true) -> void:
 	var ui_array: Array[Control] = [
+		_win_container
 	]
 	_handle_ui_visibility_if_needed(ui_array,do_show)
 	
 	if not do_show:
 		return
+		
+func ai_chat_begins(says:String) -> void:
+	_ai_chat_container.visible = true
+	_ai_intro_container.visible = false
+	_ai_output_label.text = "Let's try going " + says + "..."
 
 func _on_lost(do_show:bool = true) -> void:
 	var ui_array: Array[Control] = [
+		_lose_container
 	]
 	_handle_ui_visibility_if_needed(ui_array,do_show)
 	
 	if not do_show:
 		return
+		
+	print("you lost")
+	print_stack()
+		
+	await get_tree().create_timer(10.).timeout
+	get_tree().reload_current_scene()
 		
 func on_last_attacker_finished() -> void:
 	Manage_Party.ref.set_party_data_content(
@@ -133,10 +151,14 @@ func on_last_attacker_finished() -> void:
 		Manage_Party.PARTY_CONTENT.ATTACKED_THIS_ROUND,
 		true
 		)
+
 	Manage_BattleParty.ref.set_current_attacker(
 		Manage_Party.CHARACTERS.NONE)
 		
+	_abilities_container.clear_current_attacker_abilities()
+	
 	prepare_next_player_attacker()
+	
 	
 	_abilities_container.change_state(
 		AbilitiesContainer.STATES.CHOOSE)

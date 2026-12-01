@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://b282gssxm8rkx" path="res://Scripts/manage_ability_autonavigate.gd" id="21_rw1yv"]
 [ext_resource type="Script" uid="uid://bxs3470qdqtu8" path="res://Scripts/manage_dialogue.gd" id="22_52316"]
 [ext_resource type="Script" uid="uid://c4r5gtyayitg7" path="res://Scripts/manage_ability_navigate.gd" id="22_euk55"]
+[ext_resource type="Script" uid="uid://b34i6y8avspug" path="res://Scripts/manage_ability_fightbug.gd" id="25_kwimu"]
 
 [node name="Managers" type="Node" unique_id=1105486308]
 
@@ -91,6 +92,9 @@ script = ExtResource("21_rw1yv")
 
 [node name="Manage_Ability_Navigate" type="Node" parent="." unique_id=746703142]
 script = ExtResource("22_euk55")
+
+[node name="Manage_Ability_FightBug" type="Node" parent="." unique_id=2138475712]
+script = ExtResource("25_kwimu")
 
 [node name="Manage_Events" type="Node" parent="." unique_id=1510515226]
 script = ExtResource("21_lkq5e")

@@ -13,12 +13,12 @@ enum CHARACTERS {
 
 enum CLASSES {
 	NONE,
-	Project_Manager,
+	#Project_Manager,
 	Automation_Dev,
 	Backend_Dev,
 	Frontend_Dev,
 	Full_Stack_Dev,
-	Quality_Assurer,
+	#Quality_Assurer,
 	}
 
 enum CLASS_CONTENT { ## Content
@@ -39,16 +39,16 @@ enum ABILITY_CONTENT { ## Content
 	}
 
 const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
-	CLASSES.Project_Manager: {
-		CLASS_CONTENT.ABILITY_LIST: {
-			Manage_Abilities.ABILITIES.Optimize:{
-				ABILITY_CONTENT.LIMIT: 3,
-				ABILITY_CONTENT.TEXT: "extra boosts to all abilities!"},
-			Manage_Abilities.ABILITIES.Reveal_Path:{
-				ABILITY_CONTENT.LIMIT: 1,
-				ABILITY_CONTENT.TEXT: "section revealed!"},
-		},
-	},
+	#CLASSES.Project_Manager: {
+		#CLASS_CONTENT.ABILITY_LIST: {
+			#Manage_Abilities.ABILITIES.Optimize:{
+				#ABILITY_CONTENT.LIMIT: 3,
+				#ABILITY_CONTENT.TEXT: "extra boosts to all abilities!"},
+			#Manage_Abilities.ABILITIES.Reveal_Path:{
+				#ABILITY_CONTENT.LIMIT: 1,
+				#ABILITY_CONTENT.TEXT: "section revealed!"},
+		#},
+	#},
 	CLASSES.Automation_Dev: {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Program_Path:{
@@ -65,8 +65,8 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 				ABILITY_CONTENT.LIMIT: 4,
 				ABILITY_CONTENT.TEXT: "arrows remaining"},
 			Manage_Abilities.ABILITIES.Fight_Bug:{
-				ABILITY_CONTENT.LIMIT: 6,
-				ABILITY_CONTENT.TEXT: "seconds remaining"},
+				ABILITY_CONTENT.LIMIT: 1,
+				ABILITY_CONTENT.TEXT: "attack point let"},
 		},
 	},
 	CLASSES.Frontend_Dev: {
@@ -76,8 +76,8 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 				ABILITY_CONTENT.TEXT: "meters remaining"
 			},
 			Manage_Abilities.ABILITIES.Fight_Bug:{
-				ABILITY_CONTENT.LIMIT: 6,
-				ABILITY_CONTENT.TEXT: "seconds remaining"},
+				ABILITY_CONTENT.LIMIT: 1,
+				ABILITY_CONTENT.TEXT: "attack point left"},
 		},
 	},
 	CLASSES.Full_Stack_Dev: {
@@ -90,23 +90,23 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 				ABILITY_CONTENT.TEXT: "meters remaining"
 				},
 			Manage_Abilities.ABILITIES.Auto_Navigate:{
-				ABILITY_CONTENT.LIMIT: 3,
-				ABILITY_CONTENT.TEXT: "seconds remaining"},
+				ABILITY_CONTENT.LIMIT: -1,
+				ABILITY_CONTENT.TEXT: "Navigating..."},
 			Manage_Abilities.ABILITIES.Fight_Bug:{
-				ABILITY_CONTENT.LIMIT: 6,
-				ABILITY_CONTENT.TEXT: "seconds remaining"},
-		},
-	},
-	CLASSES.Quality_Assurer: {
-		CLASS_CONTENT.ABILITY_LIST: {
-			Manage_Abilities.ABILITIES.Optimize:{
-				ABILITY_CONTENT.LIMIT: 3,
-				ABILITY_CONTENT.TEXT: "extra boosts to all abilities!"},
-			Manage_Abilities.ABILITIES.Weaken_Bug:{
 				ABILITY_CONTENT.LIMIT: 1,
-				ABILITY_CONTENT.TEXT: "weaken remaining"},
+				ABILITY_CONTENT.TEXT: "attack point left"},
 		},
 	},
+	#CLASSES.Quality_Assurer: {
+		#CLASS_CONTENT.ABILITY_LIST: {
+			#Manage_Abilities.ABILITIES.Optimize:{
+				#ABILITY_CONTENT.LIMIT: 3,
+				#ABILITY_CONTENT.TEXT: "extra boosts to all abilities!"},
+			#Manage_Abilities.ABILITIES.Weaken_Bug:{
+				#ABILITY_CONTENT.LIMIT: 1,
+				#ABILITY_CONTENT.TEXT: "weaken remaining"},
+		#},
+	#},
 	}
 
 var _party_data: Dictionary[CHARACTERS,Dictionary] = {
@@ -178,6 +178,7 @@ who:CHARACTERS,
 what:PARTY_CONTENT,
 to:Variant) -> void:
 	_party_data[who][what] = to
+	_check_if_attacking_needs_reset()
 
 func get_party_data_content(
 who:CHARACTERS,
@@ -212,12 +213,16 @@ func get_class_from_int(from:int) -> CLASSES:
 	var class_to_return: CLASSES = \
 		CLASSES.NONE
 	match from:
-		1: class_to_return = CLASSES.Project_Manager
-		2: class_to_return = CLASSES.Automation_Dev
-		3: class_to_return = CLASSES.Backend_Dev
-		4: class_to_return = CLASSES.Frontend_Dev
-		5: class_to_return = CLASSES.Full_Stack_Dev
-		6: class_to_return = CLASSES.Quality_Assurer
+		#1: class_to_return = CLASSES.Project_Manager
+		#2: class_to_return = CLASSES.Automation_Dev
+		#3: class_to_return = CLASSES.Backend_Dev
+		#4: class_to_return = CLASSES.Frontend_Dev
+		#5: class_to_return = CLASSES.Full_Stack_Dev
+		#6: class_to_return = CLASSES.Quality_Assurer
+		1: class_to_return = CLASSES.Automation_Dev
+		2: class_to_return = CLASSES.Backend_Dev
+		3: class_to_return = CLASSES.Frontend_Dev
+		4: class_to_return = CLASSES.Full_Stack_Dev
 	return class_to_return
 	
 func all_names_set() -> bool:
@@ -259,3 +264,25 @@ func all_classes_chosen() -> bool:
 			return false
 	
 	return chosen
+
+func _check_if_attacking_needs_reset() -> void:
+	var has_attacked_count: int = 0
+	for party_character: CHARACTERS in _party_data:
+		var current_attacker_has_attacked: bool = \
+			_party_data[
+				party_character][PARTY_CONTENT.ATTACKED_THIS_ROUND]
+		
+		if current_attacker_has_attacked:
+			has_attacked_count += 1
+	
+	# Minus one to account for "NONE"
+	if has_attacked_count >= CHARACTERS.size() - 1:
+		for party_character: CHARACTERS in _party_data:
+			set_party_data_content(
+				party_character,
+				PARTY_CONTENT.ATTACKED_THIS_ROUND,
+				false
+				)
+				
+		print("Reset all attackers this round!")
+	

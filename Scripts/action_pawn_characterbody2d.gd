@@ -5,6 +5,7 @@ class_name ActionPawn extends CharacterBody2D
 
 @onready var _sprite: Node2D = %STRETCHED_Sprite_Node2D
 
+@onready var _nav_agent: NavigationAgent2D = %NavigationAgent2D
 enum DIRECTIONS {
 	UP,DOWN,LEFT,RIGHT
 }
@@ -14,6 +15,8 @@ const _speed_boost_duration: float = 1.
 const _SPEED_BOOSTED = 170.
 const _SPEED = 50.0
 var _speed = _SPEED
+
+var _opponent_ai_timer: Timer
 
 var _current_direction: DIRECTIONS = DIRECTIONS.UP
 
@@ -47,6 +50,11 @@ func _ready_who_controls() -> void:
 
 func _ready_timers() -> void:
 	_boost_timer.one_shot = true
+	if _who_controls_me == Battle_Maze_Container.WHO_CONTROLS.OPPONENT:
+		_opponent_ai_timer = Timer.new() 
+		add_child(_opponent_ai_timer)
+		_opponent_ai_timer.start(7)
+		_opponent_ai_timer.timeout.connect(_on_ai_timer_timeout)
 		
 func _ready_connections() -> void:
 	if _who_controls_me == Battle_Maze_Container.WHO_CONTROLS.OPPONENT:
@@ -66,7 +74,8 @@ func _ready_start_pos() -> void:
 		
 	global_position = start_pos
 
-@onready var _nav_agent: NavigationAgent2D = %NavigationAgent2D
+func get_who_controls_me() -> Battle_Maze_Container.WHO_CONTROLS:
+	return _who_controls_me
 
 func _set_current_direction(to:DIRECTIONS) -> void:
 	_current_direction = to
@@ -81,8 +90,8 @@ func _boost_speed(indeed:bool) -> void:
 		_speed = _SPEED
 
 func _physics_process(delta: float) -> void:
-	if _who_controls_me == Battle_Maze_Container.WHO_CONTROLS.OPPONENT:
-		return
+	#if _who_controls_me == Battle_Maze_Container.WHO_CONTROLS.OPPONENT:
+		#return
 		
 	_physics_process_player_nav(delta)
 	
@@ -110,7 +119,8 @@ func _physics_process_player_nav(delta: float) -> void:
 	
 	if _who_controls_me == \
 	Battle_Maze_Container.WHO_CONTROLS.OPPONENT:
-		pass
+		direction = _get_ai_direction() 
+		#print("ai direction is ",direction)
 	elif _who_controls_me == \
 	Battle_Maze_Container.WHO_CONTROLS.PLAYER:
 		#print("player pawn in control")
@@ -130,6 +140,8 @@ func _physics_process_player_nav(delta: float) -> void:
 				direction = Vector2(-1,0)
 			elif _get_current_direction() == DIRECTIONS.RIGHT:
 				direction = Vector2(1,0)
+			else:
+				_move_if_atop_an_arrow()
 		
 		#print("PlayerActionPawn moving: ",direction)
 	if direction:
@@ -138,18 +150,35 @@ func _physics_process_player_nav(delta: float) -> void:
 		
 		if velocity.x < 0:
 			_sprite.global_rotation = deg_to_rad(-90.)
+			_set_current_direction(DIRECTIONS.LEFT)
 		elif velocity.x > 0:
 			_sprite.global_rotation = deg_to_rad(90.)
+			_set_current_direction(DIRECTIONS.RIGHT)
 		elif velocity.y < 0:
 			_sprite.global_rotation = deg_to_rad(0.)
+			_set_current_direction(DIRECTIONS.UP)
 		elif velocity.y > 0:
 			_sprite.global_rotation = deg_to_rad(180.)
-
+			_set_current_direction(DIRECTIONS.DOWN)
+		
 	else:
 		velocity.x = move_toward(velocity.x, 0, _speed)
 		velocity.y = move_toward(velocity.y, 0, _speed)
 
 	move_and_slide()
+	
+func _move_if_atop_an_arrow() -> void:
+	var arrow_area: Area2D = null
+	for arrow in Manage_Ability_ProgramPath.ref.get_arrows():
+		arrow_area = arrow.get_my_area()
+		if _center_overlap_area.overlaps_area(
+		arrow_area):
+			break
+		else:
+			continue
+	if arrow_area:
+		_on_area_entered(arrow_area)
+		
 
 func get_current_velocity() -> Vector2:
 	return velocity
@@ -283,3 +312,33 @@ func _follow_next_point() -> void:
 func _on_boost_timeout() -> void:
 	_boost_speed(false)
 	
+func _on_ai_timer_timeout() -> void:
+	var rand5: int = randi_range(0,4)
+	match rand5:
+		0:
+			_ai_direction_string = "...wait a minute, no..."
+			_ai_direction = Vector2.ZERO
+		1:
+			_ai_direction_string = "forward"
+			_ai_direction = Vector2(0.,-1)
+		2:
+			_ai_direction_string = "back"
+			_ai_direction = Vector2(0.,1.)
+		3:
+			_ai_direction_string = "left"
+			_ai_direction = Vector2(-1.,0.)
+		4:
+			_ai_direction_string = "right"
+			_ai_direction = Vector2(1.,0)
+			
+	_opponent_ai_timer.start(randf_range(1.,8.))
+	Battle_Menu.ref.ai_chat_begins(_ai_direction_string)
+			
+
+var _ai_direction_string: String = "forward"
+var _ai_direction: Vector2 = Vector2(0.,-1)
+	
+func _get_ai_direction() -> Vector2:
+	return _ai_direction
+func _set_ai_direction(to:Vector2) -> void:
+	_ai_direction = to

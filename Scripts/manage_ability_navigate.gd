@@ -3,7 +3,7 @@ static var ref: Manage_Ability_Navigate
 func _init() -> void:
 	ref = self
 
-const _DELTA_DESCALAR: float = .006
+const _DELTA_DESCALAR: float = .0035
 	
 var _is_navigating: bool = false
 

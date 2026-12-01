@@ -2,7 +2,7 @@ class_name Programmed_Arrow extends Node2D
 
 const _DIR_SWITCH_SENSITIVTY: bool = 6.
 
-#@onready var _pawn_seeker_area: Area2D = %PawnSeeker_Area2D
+@onready var _pawn_seeker_area: Area2D = %PawnSeeker_Area2D
 
 var _is_placed: bool = false
 var _my_direction: ActionPawn.DIRECTIONS
@@ -13,8 +13,15 @@ func is_placed() -> bool:
 func place_me() -> void:
 	_is_placed = true
 	
+func get_my_area() -> Area2D:
+	return _pawn_seeker_area
+	
 func get_my_direction() -> ActionPawn.DIRECTIONS:
 	return _my_direction
+	
+func _ready() -> void:
+	Manage_Ability_ProgramPath.ref.log_arrow(
+		true,self)
 	
 func _physics_process(_delta: float) -> void:
 	_physics_process_placing()

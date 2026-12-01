@@ -64,6 +64,8 @@ func _input(event: InputEvent) -> void:
 		Manage_Game.STATES.BATTLE):
 			if _can_place_arrow():
 				_place_arrow()
+			elif Manage_Ability_FightBug.ref.is_hovering_a_bug():
+				_fight_a_bug()
 			
 		#elif some other action action
 		#elif some other action action
@@ -167,6 +169,10 @@ func _place_arrow() -> void:
 		Manage_Ability_ProgramPath.ref.give_player_an_arrow()
 	
 #endregion -----------------------------------------
+
+func _fight_a_bug() -> void:
+	print("Input manager is allowing a bug fight...")
+	Manage_Ability_FightBug.ref.fight_bug()
 
 #region Walking Over/Underworld inputs ==============
 func walk(input_dir:Vector2) -> void:

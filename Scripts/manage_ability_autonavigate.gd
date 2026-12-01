@@ -30,14 +30,15 @@ func _on_ability_chosen(ability:Manage_Abilities.ABILITIES) -> void:
 		change_state(true)
 
 func _check_velocity() -> void:
-	print("Checking velocity...")
+	#print("Checking velocity...")
 	var pawn: ActionPawn = Manage_Abilities.ref.get_current_action_pawn()
 	var pawn_velocity: Vector2 = pawn.get_current_velocity()
 	if pawn_velocity.is_equal_approx(Vector2.ZERO):
 		print("AutoNavigate complete!")
 		change_state(false)
 	else:
-		print("AutoNavigating with velocity of ",pawn_velocity,"...")
+		pass
+		#print("AutoNavigating with velocity of ",pawn_velocity,"...")
 
 func _on_is_navigating() -> void:
 	pass

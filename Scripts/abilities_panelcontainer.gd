@@ -91,6 +91,13 @@ func _show_abilities_list(indeed:bool) -> void:
 
 func _show_execute_ability_container(indeed:bool) -> void:
 	_execute_ability_container.visible = indeed
+	
+func clear_current_attacker_abilities() -> void:
+	_abil_1_button.text = ""
+	_abil_2_button.text = ""
+	_abil_3_button.text = ""
+	_abil_4_button.text = ""
+	
 
 func update_current_attacker_name(to:String) -> void:
 	print("Next attacker name should be ",to)

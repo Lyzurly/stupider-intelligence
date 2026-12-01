@@ -3,6 +3,8 @@ static var ref: Manage_Battle
 func _init() -> void:
 	ref = self
 	
+signal battle_ended
+	
 var _state: STATES = STATES.NONE
 enum STATES{
 	NONE,
@@ -86,9 +88,13 @@ func _check_won() -> bool:
 func _on_won() -> void:
 	Manage_BattleParty.ref.set_current_attacker(
 		Manage_Party.CHARACTERS.NONE)
+	battle_ended.emit()
+	Battle_Menu.ref.show_menu(STATES.WON)
 
 func _check_lost() -> bool:
 	return true
 func _on_lost() -> void:
 	Manage_BattleParty.ref.set_current_attacker(
 		Manage_Party.CHARACTERS.NONE)
+	battle_ended.emit()
+	Battle_Menu.ref.show_menu(STATES.LOST)

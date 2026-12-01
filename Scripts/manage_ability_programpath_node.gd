@@ -11,11 +11,14 @@ var _current_arrow: Programmed_Arrow
 var _is_programming: bool = false
 var _programming_ready: bool = false
 
+var _all_arrows: Array[Programmed_Arrow] = []
+
 func _ready() -> void:
 	_ready_connections()
 
 func _ready_connections() -> void:
 	Manage_Abilities.ref.ability_chosen.connect(_on_ability_chosen)
+	Manage_Battle.ref.battle_ended.connect(_on_battle_ended)
 	
 func get_current_arrow() -> Programmed_Arrow:
 	return _current_arrow
@@ -29,6 +32,17 @@ func change_state(indeed_programming:bool) -> void:
 
 func is_programming() -> bool:
 	return _is_programming
+	
+func get_arrows() -> Array[Programmed_Arrow]:
+	return _all_arrows
+func log_arrow(indeed:bool,arrow:Programmed_Arrow) -> void:
+	if indeed:
+		_all_arrows.append(arrow)
+	else:
+		_all_arrows.erase(arrow)
+		
+func _reset_arrows_log() -> void:
+	_all_arrows.clear()
 
 func get_readiness() -> bool:
 	return _programming_ready
@@ -60,3 +74,6 @@ func _on_is_not_programming() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 	_current_arrow = null
+
+func _on_battle_ended() -> void:
+	_reset_arrows_log()
