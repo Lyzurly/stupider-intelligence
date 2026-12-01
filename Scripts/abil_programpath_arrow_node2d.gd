@@ -5,7 +5,7 @@ const _DIR_SWITCH_SENSITIVTY: bool = 6.
 #@onready var _pawn_seeker_area: Area2D = %PawnSeeker_Area2D
 
 var _is_placed: bool = false
-var _my_direction: Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS
+var _my_direction: ActionPawn.DIRECTIONS
 
 func is_placed() -> bool:
 	return _is_placed
@@ -13,7 +13,7 @@ func is_placed() -> bool:
 func place_me() -> void:
 	_is_placed = true
 	
-func get_my_direction() -> Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS:
+func get_my_direction() -> ActionPawn.DIRECTIONS:
 	return _my_direction
 	
 func _physics_process(_delta: float) -> void:
@@ -45,18 +45,18 @@ func _physics_process_track_direction() -> void:
 	if abs(mouse_velocity.x) > abs(mouse_velocity.y):
 		if mouse_velocity.x > 0:
 			_my_direction = \
-				Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS.RIGHT
+				ActionPawn.DIRECTIONS.RIGHT
 			rotation = deg_to_rad(90.)
 		elif mouse_velocity.x < 0:
 			_my_direction = \
-				Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS.LEFT
+				ActionPawn.DIRECTIONS.LEFT
 			rotation = deg_to_rad(-90.)
 	else:
 		if mouse_velocity.y < 0:
 			_my_direction = \
-				Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS.UP
+				ActionPawn.DIRECTIONS.UP
 			rotation = deg_to_rad(0.)
 		elif mouse_velocity.y > 0:
 			_my_direction = \
-				Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS.DOWN
+				ActionPawn.DIRECTIONS.DOWN
 			rotation = deg_to_rad(180.)

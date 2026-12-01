@@ -42,8 +42,8 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 	CLASSES.Project_Manager: {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Optimize:{
-				ABILITY_CONTENT.LIMIT: +3,
-				ABILITY_CONTENT.TEXT: "to all abilities!"},
+				ABILITY_CONTENT.LIMIT: 3,
+				ABILITY_CONTENT.TEXT: "extra boosts to all abilities!"},
 			Manage_Abilities.ABILITIES.Reveal_Path:{
 				ABILITY_CONTENT.LIMIT: 1,
 				ABILITY_CONTENT.TEXT: "section revealed!"},
@@ -100,8 +100,8 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 	CLASSES.Quality_Assurer: {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Optimize:{
-				ABILITY_CONTENT.LIMIT: +3,
-				ABILITY_CONTENT.TEXT: "to all abilities!"},
+				ABILITY_CONTENT.LIMIT: 3,
+				ABILITY_CONTENT.TEXT: "extra boosts to all abilities!"},
 			Manage_Abilities.ABILITIES.Weaken_Bug:{
 				ABILITY_CONTENT.LIMIT: 1,
 				ABILITY_CONTENT.TEXT: "weaken remaining"},

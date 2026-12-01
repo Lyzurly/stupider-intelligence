@@ -5,6 +5,10 @@ func _init() -> void:
 
 signal ability_chosen(which:ABILITIES)
 
+@warning_ignore_start("unused_signal")
+signal ability_ended(which:ABILITIES)
+@warning_ignore_restore("unused_signal")
+
 var _current: ABILITIES = ABILITIES.NONE
 enum ABILITIES { ## Abilities party members can use
 	NONE,
@@ -21,6 +25,13 @@ enum ABILITIES { ## Abilities party members can use
 	
 var _current_limit: float = -1.
 var _last_limit_label: Label
+var _current_action_pawn: ActionPawn
+
+func _ready() -> void:
+	_ready_connections()
+	
+func _ready_connections() -> void:
+	ability_ended.connect(_on_ability_ended)
 
 func get_current() -> ABILITIES:
 	return _current
@@ -31,7 +42,7 @@ func set_current_by_enum(to: ABILITIES) -> void:
 func get_current_limit() -> float:
 	return _current_limit
 func set_current_limit(to:float) -> void:
-	if _current_limit <= 0:
+	if _current_limit <= 0.1:
 		_current_limit = 0
 	else:
 		_current_limit = to
@@ -49,6 +60,11 @@ func set_current_by_string(to: String) -> void:
 	var abil_enum_entry: ABILITIES = \
 		abil_enum_index as ABILITIES
 	set_current_by_enum(abil_enum_entry)
+
+func set_current_action_pawn(pawn:ActionPawn) -> void:
+	_current_action_pawn = pawn
+func get_current_action_pawn() -> ActionPawn:
+	return _current_action_pawn
 	
 func update_execution_ui(
 ability_limit_count:Label,
@@ -81,7 +97,7 @@ ability_limit_text:Label) -> void:
 	ability_limit_text.text = text
 	
 
-func on_ability_ended(_which:ABILITIES) -> void:
+func _on_ability_ended(_which:ABILITIES) -> void:
 	_current = ABILITIES.NONE
 	_current_limit = -1
 	_last_limit_label = null

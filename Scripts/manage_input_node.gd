@@ -160,7 +160,7 @@ func _place_arrow() -> void:
 	<= 0:
 		print("Programming complete!")
 		Manage_Ability_ProgramPath.ref.change_state(false)
-		Manage_Abilities.ref.on_ability_ended(
+		Manage_Abilities.ref.ability_ended.emit(
 			Manage_Abilities.ABILITIES.Program_Path)
 	else:
 		print("Giving the player another arrow...")

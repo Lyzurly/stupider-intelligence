@@ -3,14 +3,19 @@ class_name ActionPawn extends CharacterBody2D
 @onready var _boost_timer: Timer = %Boost_Timer
 @onready var _center_overlap_area: Area2D = %Center_Overlap_Area2D
 
+@onready var _sprite: Node2D = %STRETCHED_Sprite_Node2D
+
+enum DIRECTIONS {
+	UP,DOWN,LEFT,RIGHT
+}
+
 const _speed_boost_duration: float = 1.
 
 const _SPEED_BOOSTED = 170.
 const _SPEED = 50.0
 var _speed = _SPEED
 
-var _current_auto_direction: Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS = \
-	Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS.UP
+var _current_direction: DIRECTIONS = DIRECTIONS.UP
 
 const _JUMP_VELOCITY = -400.0
 
@@ -37,7 +42,7 @@ func _ready_who_controls() -> void:
 	if owner_node is Battle_Maze_Container:
 		_who_controls_me = owner_node.get_who_controls_me()
 		if _who_controls_me == Battle_Maze_Container.WHO_CONTROLS.PLAYER:
-			Manage_Ability_AutoNavigate.ref.set_current_action_pawn(
+			Manage_Abilities.ref.set_current_action_pawn(
 				self)
 
 func _ready_timers() -> void:
@@ -48,6 +53,8 @@ func _ready_connections() -> void:
 		return
 	Manage_Abilities.ref.ability_chosen.connect(
 		_on_ability_chosen)
+	Manage_Abilities.ref.ability_ended.connect(
+		_on_ability_ended)
 		
 	_boost_timer.timeout.connect(_on_boost_timeout)
 	_center_overlap_area.area_entered.connect(
@@ -61,17 +68,17 @@ func _ready_start_pos() -> void:
 
 @onready var _nav_agent: NavigationAgent2D = %NavigationAgent2D
 
+func _set_current_direction(to:DIRECTIONS) -> void:
+	_current_direction = to
+func _get_current_direction() -> DIRECTIONS:
+	return _current_direction
+
 func _boost_speed(indeed:bool) -> void:
 	if indeed:
 		_speed = _SPEED_BOOSTED
 		_boost_timer.start(_speed_boost_duration)
 	else:
 		_speed = _SPEED
-
-func change_auto_direction(
-direction:Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS
-) -> void:
-	_current_auto_direction = direction
 
 func _physics_process(delta: float) -> void:
 	if _who_controls_me == Battle_Maze_Container.WHO_CONTROLS.OPPONENT:
@@ -111,26 +118,33 @@ func _physics_process_player_nav(delta: float) -> void:
 		Manage_PlayerActionPawn.STATES.Navigate):
 			#print("manual navving")
 			direction = Input.get_vector("Left", "Right", "Forward", "Backward").normalized()
+			
 		elif Manage_PlayerActionPawn.ref.is_state(
 		Manage_PlayerActionPawn.STATES.Auto_Navigate):
 			#print("autonavving")
-			if _current_auto_direction == \
-			Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS.UP:
+			if _get_current_direction() == DIRECTIONS.UP:
 				direction = Vector2(0,-1)
-			elif _current_auto_direction == \
-			Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS.DOWN:
+			elif _get_current_direction() == DIRECTIONS.DOWN:
 				direction = Vector2(0,1)
-			elif _current_auto_direction == \
-			Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS.LEFT:
+			elif _get_current_direction() == DIRECTIONS.LEFT:
 				direction = Vector2(-1,0)
-			elif _current_auto_direction == \
-			Manage_Ability_ProgramPath.PROGRAM_DIRECTIONS.RIGHT:
+			elif _get_current_direction() == DIRECTIONS.RIGHT:
 				direction = Vector2(1,0)
 		
 		#print("PlayerActionPawn moving: ",direction)
 	if direction:
 		velocity.x = direction.x * _speed
 		velocity.y = direction.y * _speed
+		
+		if velocity.x < 0:
+			_sprite.global_rotation = deg_to_rad(-90.)
+		elif velocity.x > 0:
+			_sprite.global_rotation = deg_to_rad(90.)
+		elif velocity.y < 0:
+			_sprite.global_rotation = deg_to_rad(0.)
+		elif velocity.y > 0:
+			_sprite.global_rotation = deg_to_rad(180.)
+
 	else:
 		velocity.x = move_toward(velocity.x, 0, _speed)
 		velocity.y = move_toward(velocity.y, 0, _speed)
@@ -154,7 +168,7 @@ func _on_area_entered(area:Area2D) -> void:
 		_boost_speed(true)
 	elif Manage_PlayerActionPawn.ref.is_state(
 	Manage_PlayerActionPawn.STATES.Auto_Navigate):
-		change_auto_direction(
+		_set_current_direction(
 		arrow.get_my_direction())
 
 func _on_ability_chosen(which: Manage_Abilities.ABILITIES) -> void:
@@ -171,6 +185,10 @@ func _on_ability_chosen(which: Manage_Abilities.ABILITIES) -> void:
 		#Manage_Abilities.ABILITIES.A_Star_Solver:
 			#Manage_PlayerActionPawn.ref.change_state(
 			#Manage_PlayerActionPawn.STATES.A_Star_Solver)
+			
+func _on_ability_ended(_which:Manage_Abilities.ABILITIES) -> void:
+		Manage_PlayerActionPawn.ref.change_state(
+			Manage_PlayerActionPawn.STATES.NONE)
 
 func _physics_process_auto_nav(_delta:float) -> void:
 	_follow_next_point()

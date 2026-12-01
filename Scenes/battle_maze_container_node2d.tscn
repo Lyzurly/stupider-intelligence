@@ -53,6 +53,7 @@ shape = SubResource("RectangleShape2D_gc2jq")
 shape = SubResource("RectangleShape2D_f3u0v")
 
 [node name="STRETCHED_Sprite_Node2D" type="Node2D" parent="ActionPawn/ActionPawn_CharacterBody2D" unique_id=267273842]
+unique_name_in_owner = true
 z_index = 50
 position = Vector2(0, 0.72)
 scale = Vector2(0.55, 0.726)
