@@ -1,27 +1,13 @@
-class_name Bug extends Node2D
+class_name Bug extends Maze_Interactable
 
-@onready var _sprite: Sprite2D = %Bug_Sprite2D
-
-var _is_hovered: bool = false
-
-func _ready() -> void:
-	print("Bug ",self.name," is at ",
-	global_position," globally, and ",position," locally. It's sprite rectangle is ",_sprite.get_rect())
+func _ready_instance() -> void:
+	pass
 	
-	
-	Manage_Ability_FightBug.ref.log_bug(true,self)
+func _my_log_type() -> Manage_Maze_Interactables.LOGS:
+	return Manage_Maze_Interactables.LOGS.BUGS
 
-func _physics_process(_delta: float) -> void:
-	if _is_hovered:
-		var mouse_pos: Vector2 = \
-			get_local_mouse_position()
-		if not _sprite.get_rect().has_point(mouse_pos):
-			_is_hovered = false
-			Manage_Ability_FightBug.ref.set_hovered_bug(false,self)
-			print("Bug ",self.name," is no longer hovered!")
+func _my_sprite() -> Sprite2D:
+	return %Bug_Sprite2D
 
-func get_sprite() -> Sprite2D:
-	return _sprite
-	
-func set_as_hovered(indeed:bool) -> void:
-	_is_hovered = indeed
+func _on_instance_hovered(_indeed:bool) -> void:
+	pass

@@ -1,3 +1,10 @@
+- Next:
+	- Arrows lock to center
+		- Prevent pawn from ever drifting from middle?
+	- Cancellable abilities (ie forfeit remaining limit)
+	- Defend (why?)
+	- Run (fails in boss fights)
+
 - KNOWN BUGS:
 	- Overlapped arrow on autonav start doesnt seem to consistently go in the dir?
 		- Maybe the right direction often doesnt seem to happen on start?!

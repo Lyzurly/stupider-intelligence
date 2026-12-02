@@ -1,0 +1,65 @@
+class_name Manage_Maze_Interactables extends Node
+static var ref: Manage_Maze_Interactables
+func _init() -> void:
+	ref = self
+
+enum LOGS {
+	BUGS,
+	ACTION_AREAS,
+	ARROWS
+	}
+
+var _all_bugs: Array[Maze_Interactable] = []
+var _all_action_areas: Array[Maze_Interactable] = []
+var _all_arrows: Array[Maze_Interactable] = []
+
+var _hovered_interactable: Maze_Interactable
+var _mouse_pos: Vector2
+	
+func update_interactable_hover_state(of_type:LOGS) -> void:
+	var the_log: Array[Maze_Interactable] = get_log(of_type)
+	for interactable:Maze_Interactable in the_log:
+		if not interactable:
+			the_log.erase(interactable)
+			continue
+		_mouse_pos = interactable.get_local_mouse_position()
+
+		if interactable.get_sprite().get_rect().has_point(_mouse_pos):
+			print("INTERACTABLE ",interactable.name," FOUND BY MOUSE")
+			set_hovered_interactable(true,interactable)
+			interactable.set_as_hovered(true)
+
+func get_log(which:LOGS) -> Array[Maze_Interactable]:
+	match which:
+		LOGS.BUGS:
+			return _all_bugs
+		LOGS.ACTION_AREAS:
+			return _all_action_areas
+		LOGS.ARROWS:
+			return _all_arrows
+	return []
+
+func log_interactable(
+indeed:bool,
+which:Maze_Interactable,
+to:LOGS,
+) -> void:
+	if indeed:
+		get_log(to).append(which)
+	else:
+		get_log(to).erase(which)
+
+func reset_log(which:LOGS) -> void:	
+	get_log(which).clear()
+
+func set_hovered_interactable(indeed:bool, to:Maze_Interactable) -> void:
+	if indeed:
+		_hovered_interactable = to
+	else:
+		if _hovered_interactable == to:
+			_hovered_interactable = null
+		else:
+			push_error("Whoa how'd interactable ",to.name, " get unset if it isn't real??")
+
+func is_hovering_an_interactable() -> bool:
+	return not _hovered_interactable == null
