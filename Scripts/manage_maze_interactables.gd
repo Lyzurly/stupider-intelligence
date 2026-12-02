@@ -20,7 +20,6 @@ func update_interactable_hover_state(of_type:LOGS) -> void:
 	var the_log: Array[Maze_Interactable] = get_log(of_type)
 	for interactable:Maze_Interactable in the_log:
 		if not interactable:
-			the_log.erase(interactable)
 			continue
 		_mouse_pos = interactable.get_local_mouse_position()
 
@@ -59,7 +58,8 @@ func set_hovered_interactable(indeed:bool, to:Maze_Interactable) -> void:
 		if _hovered_interactable == to:
 			_hovered_interactable = null
 		else:
-			push_error("Whoa how'd interactable ",to.name, " get unset if it isn't real??")
+			pass
+			#push_error("Whoa how'd interactable get unset if it isn't real??")
 
-func is_hovering_an_interactable() -> bool:
-	return not _hovered_interactable == null
+func get_hovered_interactable() -> Maze_Interactable:
+	return _hovered_interactable

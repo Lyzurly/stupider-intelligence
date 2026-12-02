@@ -3,7 +3,6 @@ static var ref: Manage_Ability_FightBug
 func _init() -> void:
 	ref = self
 	
-var _hovered_bug: Bug
 var _is_fighting: bool = false
 
 func _ready() -> void:
@@ -16,12 +15,20 @@ func _physics_process(_delta: float) -> void:
 	if is_fighting():
 		Manage_Maze_Interactables.ref.update_interactable_hover_state(
 			Manage_Maze_Interactables.LOGS.BUGS)
+
+func is_hovering_a_bug() -> bool:
+	var hovered_interactable: Maze_Interactable = \
+		Manage_Maze_Interactables.ref.get_hovered_interactable()
+		
+	return true if hovered_interactable is Bug else false
 	
 func fight_bug() -> void:
-	print("FIGHTING A BUG (",_hovered_bug,")")
-	var hovered_bug: Bug = _hovered_bug
+	var hovered_bug: Bug = \
+		Manage_Maze_Interactables.ref.get_hovered_interactable()
+	print("FIGHTING A BUG (",hovered_bug,")")
 	Manage_Maze_Interactables.ref.set_hovered_interactable(false,hovered_bug)
-	Manage_Maze_Interactables.ref.log_bug(false,hovered_bug)
+	Manage_Maze_Interactables.ref.log_interactable(
+		false,hovered_bug,Manage_Maze_Interactables.LOGS.BUGS)
 	hovered_bug.queue_free()
 	Manage_Abilities.ref.set_current_limit(
 		Manage_Abilities.ref.get_current_limit() - 1)
