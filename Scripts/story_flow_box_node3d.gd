@@ -32,6 +32,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	_ready_connections()
+	_ready_ingame_labels()
 	
 func _ready_labels() -> void:
 	_label_id.text = \
@@ -48,6 +49,7 @@ func _ready_labels() -> void:
 		_label_ow.outline_render_priority = 1
 		
 		_label_uw.visible = false
+		_label_uw.text = ""
 		_label_uw.render_priority = -1
 		_label_uw.outline_render_priority = -2
 		
@@ -84,16 +86,45 @@ func _ready_visibility() -> void:
 
 func _ready_connections() -> void:
 	_player_seeker_area.body_entered.connect(_on_player_seeker_body_entered)
+	_player_seeker_area.body_exited.connect(_on_player_seeker_body_exited)
+
+func _ready_ingame_labels() -> void:
+	_label_enviro.visible = false
+	_label_id.visible = false
+	_label_ow.visible = false
+	_label_uw.visible = false
+
+func is_child_of_storyflow_canvas() -> bool:
+	var it_is: bool = true
+	it_is = true if get_node_or_null(get_parent().get_path()) else false
+	it_is = get_parent() is StoryFlow_Canvas
+	return it_is
 
 func _on_player_seeker_body_entered(body:PhysicsBody3D) -> void:
-	if not body is Player: return
-	if not get_node_or_null(get_parent().get_path()): return
-	if not get_parent() is StoryFlow_Canvas: return
-				
+	if not body is Player:
+		return
+	if not is_child_of_storyflow_canvas():
+		return
 	var canvas: StoryFlow_Canvas = get_parent()
 	
 	if _uw == Manage_Underworld.UNDERWORLDS.NONE:
 		canvas.load_overworld(_ow)
+		canvas.update_hud_base_labels(
+			_label_id.text,_label_enviro.text,
+			_label_ow.text,_label_uw.text)
 	else:
 		canvas.load_underworld(_uw)
-		
+		canvas.update_hud_base_labels(
+			_label_id.text,_label_enviro.text,
+			_label_ow.text,_label_uw.text)
+
+func _on_player_seeker_body_exited(body:PhysicsBody3D) -> void:
+	if not body is Player:
+		return
+	if not is_child_of_storyflow_canvas():
+		return
+	var canvas: StoryFlow_Canvas = get_parent()
+	
+	canvas.unload_worlds()
+	canvas.update_hud_base_labels("","","","")
+	

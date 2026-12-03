@@ -10,7 +10,10 @@ signal skip_confirmed
 signal skip_cancelled
 
 signal advance_cutscene_stage
-	
+
+const _CUTSCENE_END_DELAY_LENGTH: float = 1.3
+var _delaying_for_cutscene:bool = false
+
 var _input_dir: Vector2
 var _skip_label: Label
 
@@ -46,6 +49,10 @@ func _physics_process(delta: float) -> void:
 			_skip_label = null
 			
 func _input(event: InputEvent) -> void:
+	if is_delaying_for_cutscene() \
+	or is_walking():
+		return
+		
 	_input_pressed_key(event)
 	
 	if Input.is_action_just_pressed("Clockwise") \
@@ -143,6 +150,20 @@ func show_skip_info(on_what:Label) -> void:
 #region Cutscenes ========================
 func _advance_stage_if_ready() -> void:
 	advance_cutscene_stage.emit()
+func is_delaying_for_cutscene() -> bool:
+	return _delaying_for_cutscene
+func cutscene_end_delay() -> void:
+	_delaying_for_cutscene = true
+	var timer: Timer = Timer.new()
+	add_child(timer)
+	timer.one_shot = true
+	timer.start(_CUTSCENE_END_DELAY_LENGTH)
+	if not timer.timeout.is_connected(_on_cutscene_end_delay_timeout.bind(timer)):
+		timer.timeout.connect(_on_cutscene_end_delay_timeout.bind(timer))
+func _on_cutscene_end_delay_timeout(timer:Timer) -> void:
+	_delaying_for_cutscene = false
+	timer.queue_free()
+	
 	
 #endregion --------------------------------
 
@@ -186,6 +207,11 @@ func _fight_a_bug() -> void:
 	Manage_Ability_FightBug.ref.fight_bug()
 
 #region Walking Over/Underworld inputs ==============
+func is_walking() -> bool:
+	return \
+	_is_walking_overworld_underworld() \
+	and not _input_dir == Vector2.ZERO
+	
 func walk(input_dir:Vector2) -> void:
 	if not _is_walking_overworld_underworld():
 		return

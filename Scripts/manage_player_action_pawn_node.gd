@@ -36,10 +36,10 @@ func is_state(which:STATES) -> bool:
 	return which == _state
 
 func change_state(to:STATES) -> bool:
-	var change_approved: bool = false
+	var change_approved: bool = true
 	
 	if _state == to:
-		return false
+		change_approved = false
 		
 	match to:
 		STATES.NONE:

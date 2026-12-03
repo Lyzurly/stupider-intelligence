@@ -56,6 +56,23 @@ func _ready_name() -> void:
 	_nametag.text = _my_name()
 	_nametag.modulate.a = _NAMETAG_HIDE_ALPHA
 	
+func _physics_process(_delta: float) -> void:
+	if _player_is_overlapping():
+		if Manage_Input.ref.is_walking():
+			_show_controls(false)
+		elif Manage_Input.ref.is_delaying_for_cutscene():
+			_show_controls(false)
+		else:
+			_show_controls(true)
+			
+func _player_is_overlapping() -> bool:
+	var indeed:bool = false
+	for node3d in _area.get_overlapping_bodies():
+		if node3d is Player:
+			indeed = true
+			break
+	return indeed
+	
 func _on_walking_action_pressed() -> void:
 	if _player_entered:
 		print("dialogue started on ",self)
@@ -70,7 +87,6 @@ func _on_body_entered(body:PhysicsBody3D) -> void:
 		print("player entered ",self)
 		_player_entered = true
 		_show_nametag(true)
-		_show_controls(true)
 		_on_body_entered_instance(body)
 	
 func _on_body_exited(body:PhysicsBody3D) -> void:
@@ -78,7 +94,6 @@ func _on_body_exited(body:PhysicsBody3D) -> void:
 		print("player exited ",self)
 		_player_entered = false
 		_show_nametag(false)
-		_show_controls(false)
 		_on_body_exited_instance(body)
 
 func _show_controls(indeed:bool) -> void:

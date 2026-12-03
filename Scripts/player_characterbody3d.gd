@@ -33,6 +33,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	if _movement_locked:
+		velocity = Vector3.ZERO
 		return
 
 	var input_dir: Vector2 = Input.get_vector("Left", "Right", "Forward", "Backward")

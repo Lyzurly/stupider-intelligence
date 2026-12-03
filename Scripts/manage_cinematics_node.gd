@@ -2,6 +2,8 @@ class_name Manage_Cinematics extends Manage_Level
 static var ref: Manage_Cinematics
 func _init() -> void:
 	ref = self
+	
+@onready var _label_skip: Label = %Label_Skip
 
 enum CINEMATICS {
 	NONE,
@@ -49,6 +51,9 @@ func switch(to:CINEMATICS) -> void:
 		_data[to][LEVEL_CONTENT.ENVIRONMENT],
 	)
 	_set_current(to)
+	
+func get_skip_label() -> Label:
+	return _label_skip
 		
 func get_current() -> CINEMATICS:
 	return _current
@@ -62,3 +67,4 @@ func set_skip_desirability() -> void:
 	_skip_desired = true
 func reset_skip_desirability() -> void:
 	_skip_desired = false
+	_label_skip.visible = false

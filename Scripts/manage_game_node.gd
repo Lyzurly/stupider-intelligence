@@ -23,13 +23,13 @@ func is_previous_state(which:STATES) -> bool:
 	return which == _previous_state
 
 func change_state(to:STATES) -> bool:
-	var change_approved: bool = false
+	var change_approved: bool = true
 	
 	#NOTE This is commented out,
 	#NOTE because it should be handled
 	#NOTE on the child-state-machines themselves.
 	#if _state == to:
-		#return change_approved
+		#change_approved = false
 			
 	match to:
 		STATES.NONE:
@@ -120,7 +120,7 @@ func _after_cinematic() -> void:
 		Manage_Cinematics.CINEMATICS.CINEMATIC_1)
 	Level_Container.ref.show_if_needed()
 func _on_previously_cinematic() -> void:
-	pass
+	Manage_Cinematics.ref.reset_skip_desirability()
 	
 func _check_walking() -> bool:
 	return true

@@ -21,10 +21,10 @@ func is_state(which:STATES) -> bool:
 	return which == _state
 
 func change_state(to:STATES) -> bool:
-	var change_approved: bool = false
+	var change_approved: bool = true
 	
 	if _state == to:
-		return false
+		change_approved = false
 		
 	match to:
 		STATES.NONE:
@@ -37,10 +37,13 @@ func change_state(to:STATES) -> bool:
 			change_approved = _check_won()
 		STATES.LOST:
 			change_approved = _check_lost()
-	
-	# As long as we're not switching to NONE...
+			
+	# If so far so good...
+	# and we're not switching to NONE...
 	# and we're not already in the parent state...
-	if not to == STATES.NONE \
+		# then we still good
+	if change_approved \
+	and not to == STATES.NONE \
 	and not Manage_Game.ref.is_state(
 	Manage_Game.STATES.BATTLE
 	):

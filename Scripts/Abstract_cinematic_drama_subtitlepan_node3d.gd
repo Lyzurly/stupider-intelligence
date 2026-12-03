@@ -21,7 +21,6 @@ var _blackout_start_time: float
 @onready var _subtitle_top: Label = %Label_Subtitle_Top
 @onready var _subtitle_bottom: Label = %Label_Subtitle_Bottom
 @onready var _blackout_texture: TextureRect = %Blackout_TextureRect
-@onready var _label_skip: Label = %Label_Skip
 
 @abstract func _my_length() -> float
 @abstract func _my_top_subtitle_text() -> String
@@ -30,10 +29,15 @@ var _blackout_start_time: float
 @abstract func _ready_instance() -> void
 
 func _ready() -> void:
+	_ready_skip()
 	_ready_connections()
 	_ready_subtitles()
 	_ready_timers()
 	_ready_instance()
+	
+func _ready_skip() -> void:
+	if Manage_Cinematics.ref.get_skip_desirability():
+		_on_skip_confirmed()
 
 func _ready_connections() -> void:
 	_timer_overall_length.timeout.connect(_on_length_timeout)
@@ -66,8 +70,10 @@ func _ready_timers(init:bool=true) -> void:
 	
 func _on_skip_begun() -> void:
 	print("Skip begun during ", self)
-	Manage_Input.ref.show_skip_info(_label_skip)
-	_label_skip.visible = true
+	Manage_Input.ref.show_skip_info(
+		Manage_Cinematics.ref.get_skip_label())
+	Manage_Cinematics.ref.get_skip_label(
+		).visible = true
 
 func _on_skip_confirmed() -> void:
 	print("Skip confirmed during ", self)
@@ -78,11 +84,11 @@ func _on_skip_confirmed() -> void:
 	add_child(_blackout_skip_timer)
 	_blackout_visibility(true)
 	_blackout_skip_timer.start(_BLACKOUT_FADE_SPEED)
-	Manage_Cinematics.ref.reset_skip_desirability()
 
 func _on_skip_cancelled() -> void:
 	print("Skip cancelled during ", self)
-	_label_skip.visible = false
+	Manage_Cinematics.ref.get_skip_label(
+		).visible = false
 	
 func _on_blackout_skip_timeout() -> void:
 	_stop(true)

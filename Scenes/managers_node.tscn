@@ -28,6 +28,17 @@
 [ext_resource type="Script" uid="uid://b34i6y8avspug" path="res://Scripts/manage_ability_fightbug.gd" id="25_kwimu"]
 [ext_resource type="Script" uid="uid://cp1g3fattptu4" path="res://Scripts/manage_input_display.gd" id="26_gnynh"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feik5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
 [node name="Managers" type="Node" unique_id=1105486308]
 
 [node name="Manage_MenuBehavior" parent="." unique_id=1034232471 instance=ExtResource("4_2ishb")]
@@ -46,6 +57,27 @@ script = ExtResource("2_j70b7")
 
 [node name="Manage_Cinematics" type="Node" parent="." unique_id=2121628224]
 script = ExtResource("6_oaooj")
+
+[node name="Manage_CinematicSkip_CanvasLayer" type="CanvasLayer" parent="Manage_Cinematics" unique_id=1312938065]
+
+[node name="MarginContainer2" type="MarginContainer" parent="Manage_Cinematics/Manage_CinematicSkip_CanvasLayer" unique_id=1004187148]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_right = 130.0
+offset_bottom = 65.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 47
+
+[node name="Label_Skip" type="Label" parent="Manage_Cinematics/Manage_CinematicSkip_CanvasLayer/MarginContainer2" unique_id=279512924]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 44
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxFlat_feik5")
+text = "Hold to skip in ... "
 
 [node name="Manage_Walking" type="Node" parent="." unique_id=1232480868]
 script = ExtResource("8_88c7l")
