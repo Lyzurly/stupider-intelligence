@@ -14,5 +14,5 @@ func _my_bottom_subtitle_text() -> String:
 	return "that we have accomplished..."
 
 func _on_cinematic_end() -> void:
-	Manage_Walking.ref.change_state(
-		Manage_Walking.STATES.OVERWORLD)
+	Manage_Overworld.ref.try_switch(
+		Manage_Overworld.ref.OVERWORLDS.OW1)

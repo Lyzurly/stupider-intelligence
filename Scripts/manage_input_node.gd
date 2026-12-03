@@ -37,6 +37,7 @@ func _physics_process(delta: float) -> void:
 			
 		if _hold_skip_progress >= _SKIP_HOLD_LENGTH:
 			print("Skip confirmed! (Text was on label ",_skip_label,")")
+			Manage_Cinematics.ref.set_skip_desirability()
 			skip_confirmed.emit()
 			_skip_confirmed = true
 			_skip_label.text = "Skip in progress..."

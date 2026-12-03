@@ -1,4 +1,4 @@
-extends NPC
+@tool extends NPC; func _make_it_a_tool_script() -> void: pass
 
 func _my_name() -> String:
 	return "Rotted Manager"

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfrapfvcln4n7"]
 
-[ext_resource type="Script" uid="uid://d1380xoptt2a6" path="res://Scripts/npc_brain_rotted-manager.gd" id="1_xopsl"]
+[ext_resource type="Script" uid="uid://d1380xoptt2a6" path="res://Scenes/npc_brain_rotted-manager.gd" id="1_xopsl"]
 [ext_resource type="PackedScene" uid="uid://dsx8rqrihoxmb" path="res://Scenes/npc_package.tscn" id="2_xopsl"]
 [ext_resource type="PackedScene" uid="uid://b06vw2tqu7hdx" path="res://Scenes/brain_1.tscn" id="3_os3yh"]
 
@@ -14,6 +14,10 @@ radius = 2.0002155
 script = ExtResource("1_xopsl")
 
 [node name="NPC_Package" parent="." unique_id=1815412197 instance=ExtResource("2_xopsl")]
+
+[node name="Nametag" parent="NPC_Package" index="1" unique_id=183374909]
+modulate = Color(0.96, 0.87359995, 0.89663994, 0.3)
+text = "Rotted Manager"
 
 [node name="Light1_DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1359384037]
 unique_name_in_owner = true

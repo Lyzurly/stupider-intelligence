@@ -12,6 +12,9 @@ func _ready_connections() -> void:
 	Manage_Input.ref.pressed_key.connect(_on_pressed_key)
 
 func _on_pressed_key(pressed: Key) -> void:
-	if pressed == KEY_B:
-		Manage_Battle.ref.change_state(
-			Manage_Battle.STATES.INTRO)
+	#if pressed == KEY_B:
+		#Manage_Battle.ref.change_state(
+			#Manage_Battle.STATES.INTRO)
+	if pressed == KEY_BACKSLASH:
+		Manage_Overworld.ref.try_switch(
+			Manage_Overworld.OVERWORLDS.STORYFLOW)

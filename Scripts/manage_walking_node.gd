@@ -24,8 +24,10 @@ func change_to_previous() -> void:
 func change_state(to:STATES) -> bool:
 	var change_approved: bool = false
 	
-	if _state == to:
-		return false
+	## Currently this blocks over/underworld swaps. Don't know what consequences leaving this out might have yet. Maybe none if this message is still here :)
+	## If it's an issue, move this guard to individual match statements below!
+	#if _state == to:
+		#return false
 		
 	match to:
 		STATES.NONE:
@@ -90,9 +92,8 @@ func _before_overworld() -> void:
 	Player.ref.lock_movement(false)
 	Level_Container.ref.show_if_needed()
 func _after_overworld() -> void:
-	Manage_Overworld.ref.switch(
-		Manage_Overworld.OVERWORLDS.OW1)
-		
+	Manage_Overworld.ref.do_switch()
+
 func _check_underworld() -> bool:
 	return true
 func _before_underworld() -> void:
@@ -100,8 +101,7 @@ func _before_underworld() -> void:
 	Player.ref.lock_movement(false)
 	Level_Container.ref.show_if_needed()
 func _after_underworld() -> void:
-	Manage_Underworld.ref.switch(
-		Manage_Underworld.UNDERWORLDS.OW1_UW1)
+	Manage_Underworld.ref.do_switch()
 		
 func _check_cutscene() -> bool:
 	return true

@@ -119,6 +119,6 @@ func _on_area_entered(area:Area3D) -> void:
 	Manage_Events.EVENTS.OW1_TALKED_TO_MANAGER):
 		Manage_Battle.ref.change_state(
 			Manage_Battle.STATES.INTRO)
-		#Manage_Walking.ref.change_state(
-			#Manage_Walking.STATES.UNDERWORLD)
+		#Manage_Underworld.ref.try_switch(
+			#Manage_Underworld.ref.UNDERWORLDS.OW1_UW1)
 		

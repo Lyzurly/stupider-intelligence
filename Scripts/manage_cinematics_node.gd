@@ -36,10 +36,7 @@ var _data: Dictionary[CINEMATICS,Dictionary] = {
 }
 
 func _ready_instance() -> void:
-	_ready_connections()
-
-func _ready_connections() -> void:
-	Manage_Input.ref.skip_begun.connect(_on_skip_pressed)
+	pass
 
 func _my_type() -> LEVEL_TYPES:
 	return LEVEL_TYPES.CINEMATIC
@@ -61,8 +58,7 @@ func _set_current(to:CINEMATICS) -> void:
 	
 func get_skip_desirability() -> bool:
 	return _skip_desired
+func set_skip_desirability() -> void:
+	_skip_desired = true
 func reset_skip_desirability() -> void:
 	_skip_desired = false
-
-func _on_skip_pressed() -> void:
-	_skip_desired = true

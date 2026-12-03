@@ -6,6 +6,7 @@ func _init() -> void:
 enum UNDERWORLDS {
 	NONE,OW1_UW1,OW1_UW2
 }
+var _next: UNDERWORLDS = UNDERWORLDS.NONE
 var _current: UNDERWORLDS = UNDERWORLDS.NONE
 
 var _data: Dictionary[UNDERWORLDS,Dictionary] = {
@@ -26,17 +27,30 @@ func _ready_instance() -> void:
 func _my_type() -> LEVEL_TYPES:
 	return LEVEL_TYPES.UNDERWORLD
 	
-func switch(to:UNDERWORLDS) -> void:
+func try_switch(to:UNDERWORLDS) -> void:
+	if not _next == UNDERWORLDS.NONE:
+		return
 	if _current == to:
 		return
+	_set_next(to)
+	Manage_Walking.ref.change_state(
+		Manage_Walking.STATES.UNDERWORLD)
+func do_switch() -> void:
 	_load_level(
-		_data[to][LEVEL_CONTENT.SCENE],
-		_data[to][LEVEL_CONTENT.ENVIRONMENT],
+		_data[_next][LEVEL_CONTENT.SCENE],
+		_data[_next][LEVEL_CONTENT.ENVIRONMENT]
 	)
-	_set_current(to)
+	_set_current(_next)
+	
+func _set_next(to:UNDERWORLDS) -> void:
+	_next = to
 
 func get_current() -> UNDERWORLDS:
 	return _current
 
 func _set_current(to:UNDERWORLDS) -> void:
+	_next = UNDERWORLDS.NONE
 	_current = to
+	
+func get_environment(of:UNDERWORLDS) -> PackedScene:
+	return _data[of][LEVEL_CONTENT.ENVIRONMENT]

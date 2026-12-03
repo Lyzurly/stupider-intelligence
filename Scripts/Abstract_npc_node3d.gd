@@ -1,4 +1,4 @@
-@abstract class_name NPC extends Node3D
+@tool @abstract class_name NPC extends Node3D
 
 const _NAMETAG_SHOW_ALPHA: float = 1.
 const _NAMETAG_HIDE_ALPHA: float = .3
@@ -14,6 +14,7 @@ const _CONTROLS_HIDE_ALPHA: float = .0
 @onready var _area: Area3D = %npc_area
 
 @abstract func _ready_instance() -> void
+@abstract func _make_it_a_tool_script() -> void
 @abstract func _my_name() -> String
 @abstract func _my_dialogue() -> Array[String]
 @abstract func _on_walking_action_pressed_instance() -> void
@@ -39,9 +40,12 @@ const _CONTROLS_HIDE_ALPHA: float = .0
 var _player_entered: bool = false
 
 func _ready() -> void:
-	_ready_connections()
-	_ready_name()
-	_ready_instance()
+	if Engine.is_editor_hint():
+		_ready_name()
+	else:
+		_ready_connections()
+		_ready_name()
+		_ready_instance()
 	
 func _ready_connections() -> void:
 	Manage_Input.ref.walking_action_pressed.connect(_on_walking_action_pressed)

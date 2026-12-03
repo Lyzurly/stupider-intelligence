@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bfcsm034nifrl"]
+
+[ext_resource type="Texture2D" uid="uid://ddvmj6fs70dqk" path="res://Materials/Gradients/storyflowcanvas_wall-gradient.tres" id="1_2bsg6"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_2bsg6")
+uv1_scale = Vector3(1, -0.0491, 0)
+uv1_offset = Vector3(0, 0.4986, -0.0102)
+uv1_triplanar = true

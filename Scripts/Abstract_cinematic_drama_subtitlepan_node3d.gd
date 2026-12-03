@@ -169,8 +169,8 @@ func _stop(is_skip:bool = false) -> void:
 		_on_cinematic_end()
 	
 func _on_skip() -> void:
-	Manage_Walking.ref.change_state(
-		Manage_Walking.STATES.OVERWORLD)
+	Manage_Overworld.ref.try_switch(
+		Manage_Overworld.ref.OVERWORLDS.OW1)
 	
 func _on_length_timeout() -> void:
 	if _overall_length > 0:
