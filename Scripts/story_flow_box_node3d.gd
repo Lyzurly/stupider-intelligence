@@ -1,4 +1,4 @@
-@tool extends Node3D
+@tool class_name StoryFlow_Box extends Node3D
 
 @export var _ow: Manage_Overworld.OVERWORLDS
 @export var _uw: Manage_Underworld.UNDERWORLDS
@@ -63,7 +63,8 @@ func _ready_labels() -> void:
 		_label_uw.outline_render_priority = 1
 	
 func _ready_materials() -> void:
-	var gradient_texture: GradientTexture2D = _WALL_GRADIENT.duplicate()
+	var gradient_texture: GradientTexture2D = \
+		_WALL_GRADIENT.duplicate()
 	var gradient_itself: Gradient = gradient_texture.gradient.duplicate()
 	gradient_itself.set_color(0,_fade_color)
 	gradient_itself.set_offset(0,.0)

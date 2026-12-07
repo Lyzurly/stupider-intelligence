@@ -3,7 +3,9 @@ static var ref: Manage_Overworld
 func _init() -> void:
 	ref = self
 
-enum OVERWORLDS {NONE,STORYFLOW,OW1,OW2}
+enum OVERWORLDS {
+	NONE,STORYFLOW,
+	OW1,OW2,OW3,OW4,OW5}
 var _next: OVERWORLDS = OVERWORLDS.NONE
 var _current: OVERWORLDS = OVERWORLDS.NONE
 
@@ -19,7 +21,19 @@ var _data: Dictionary[OVERWORLDS,Dictionary] = {
 	},
 	OVERWORLDS.OW2:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
-		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://c2ifkl0ktxr37")
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://d1jwibgil1eeh")
+	},
+	OVERWORLDS.OW3:{
+		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://7wq1ynucwryt")
+	},
+	OVERWORLDS.OW4:{
+		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://cnm5yt6strlkn")
+	},
+	OVERWORLDS.OW5:{
+		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://dsvi7knyt542x")
 	},
 }
 
