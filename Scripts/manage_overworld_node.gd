@@ -13,27 +13,33 @@ var _data: Dictionary[OVERWORLDS,Dictionary] = {
 	OVERWORLDS.NONE:{},
 	OVERWORLDS.STORYFLOW:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://dojhser75oygt"),
-		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://db746e1lj0nha")
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://db746e1lj0nha"),
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x364445ff)
 		},
 	OVERWORLDS.OW1:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
-		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://c2ifkl0ktxr37")
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://c2ifkl0ktxr37"),
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff)
 	},
 	OVERWORLDS.OW2:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
-		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://d1jwibgil1eeh")
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://d1jwibgil1eeh"),
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x364445ff)
 	},
 	OVERWORLDS.OW3:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
-		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://7wq1ynucwryt")
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://7wq1ynucwryt"),
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff)
 	},
 	OVERWORLDS.OW4:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
-		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://cnm5yt6strlkn")
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://cnm5yt6strlkn"),
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff)
 	},
 	OVERWORLDS.OW5:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
-		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://dsvi7knyt542x")
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://dsvi7knyt542x"),
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff)
 	},
 }
 
@@ -70,3 +76,6 @@ func _set_current(to:OVERWORLDS) -> void:
 	
 func get_environment(of:OVERWORLDS) -> PackedScene:
 	return _data[of][LEVEL_CONTENT.ENVIRONMENT]
+
+func get_player_main_spot_color(of:OVERWORLDS) -> Color:
+	return _data[of][LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR]

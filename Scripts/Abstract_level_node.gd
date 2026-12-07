@@ -14,6 +14,7 @@ enum LEVEL_TYPES {
 enum LEVEL_CONTENT {
 	SCENE, # PackedScene
 	ENVIRONMENT, # PackedScene
+	PLAYER_MAIN_SPOT_COLOR, # Color
 	}
 	
 func _ready() -> void:

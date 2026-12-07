@@ -1,9 +1,89 @@
 [gd_scene format=3 uid="uid://dojhser75oygt"]
 
 [ext_resource type="Script" uid="uid://c7lwmae0dlran" path="res://Scripts/story_flow_canvas_node3d.gd" id="1_34eut"]
+[ext_resource type="PackedScene" uid="uid://bfrapfvcln4n7" path="res://Scenes/npc_brain_rotted-manager.tscn" id="1_sprge"]
 [ext_resource type="PackedScene" uid="uid://mciparqko2sw" path="res://Scenes/story_flow_box_node3d.tscn" id="2_cu0w7"]
+[ext_resource type="PackedScene" uid="uid://bih2jgrvugnts" path="res://Scenes/npc_brain_rotted-junior-nate.tscn" id="3_hji70"]
 [ext_resource type="FontFile" uid="uid://bpydx5x7j4icm" path="res://UI/Fonts/Lexend-Bold.ttf" id="5_qeysu"]
 [ext_resource type="Script" uid="uid://d2ny6nefmaoqv" path="res://Scripts/story_flow_hud_canvaslayer.gd" id="7_34eut"]
+
+[sub_resource type="Gradient" id="Gradient_hji70"]
+colors = PackedColorArray(0.30960003, 0.6490133, 0.86, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_34eut"]
+gradient = SubResource("Gradient_hji70")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3kw6u"]
+transparency = 1
+albedo_texture = SubResource("GradientTexture2D_34eut")
+uv1_scale = Vector3(1, -0.049, 0)
+uv1_offset = Vector3(0, 0.4986, -0.01)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_134k3"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(304, 501)
+material = SubResource("StandardMaterial3D_3kw6u")
+size = Vector3(1, 20, 59)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yt0km"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(304, 501)
+material = SubResource("StandardMaterial3D_3kw6u")
+size = Vector3(1, 20, 59)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sogvc"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(304, 501)
+material = SubResource("StandardMaterial3D_3kw6u")
+size = Vector3(1, 20, 59)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f8dux"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(304, 501)
+material = SubResource("StandardMaterial3D_3kw6u")
+size = Vector3(1, 20, 59)
+
+[sub_resource type="Gradient" id="Gradient_np7v2"]
+colors = PackedColorArray(0.82, 0.82, 0.82, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5ebds"]
+gradient = SubResource("Gradient_np7v2")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yaafv"]
+transparency = 1
+albedo_texture = SubResource("GradientTexture2D_5ebds")
+uv1_scale = Vector3(1, -0.049, 0)
+uv1_offset = Vector3(0, 0.4986, -0.01)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_8j606"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(304, 501)
+material = SubResource("StandardMaterial3D_yaafv")
+size = Vector3(1, 20, 59)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nv1qr"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(304, 501)
+material = SubResource("StandardMaterial3D_yaafv")
+size = Vector3(1, 20, 59)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0p87u"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(304, 501)
+material = SubResource("StandardMaterial3D_yaafv")
+size = Vector3(1, 20, 59)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qvmxc"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(304, 501)
+material = SubResource("StandardMaterial3D_yaafv")
+size = Vector3(1, 20, 59)
 
 [sub_resource type="FontVariation" id="FontVariation_hji70"]
 base_font = ExtResource("5_qeysu")
@@ -52,11 +132,53 @@ stacked_outline_0/color = Color(0.58429605, 0.67898107, 0.7374123, 1)
 script = ExtResource("1_34eut")
 
 [node name="StoryFlow_Box_Node3D" parent="." unique_id=1857868693 instance=ExtResource("2_cu0w7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="NPC_Nate" parent="StoryFlow_Box_Node3D/level_ow1" parent_id_path=PackedInt32Array(1857868693, 2035330045) index="0" unique_id=1628966797 instance=ExtResource("3_hji70")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="NPC_Manager" parent="StoryFlow_Box_Node3D/level_ow1" parent_id_path=PackedInt32Array(1857868693, 2035330045) index="1" unique_id=1854603176 instance=ExtResource("1_sprge")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10, 0, 0)
+
+[node name="West-Wall_MeshInstance3D" parent="StoryFlow_Box_Node3D/WallSpace" parent_id_path=PackedInt32Array(1857868693, 1753188034) index="0" unique_id=1616924919]
+mesh = SubResource("BoxMesh_134k3")
+
+[node name="North-Wall_MeshInstance3D" parent="StoryFlow_Box_Node3D/WallSpace" parent_id_path=PackedInt32Array(1857868693, 1753188034) index="1" unique_id=747307349]
+mesh = SubResource("BoxMesh_yt0km")
+
+[node name="East-Wall_MeshInstance3D" parent="StoryFlow_Box_Node3D/WallSpace" parent_id_path=PackedInt32Array(1857868693, 1753188034) index="2" unique_id=956738641]
+mesh = SubResource("BoxMesh_sogvc")
+
+[node name="South-Wall_MeshInstance3D" parent="StoryFlow_Box_Node3D/WallSpace" parent_id_path=PackedInt32Array(1857868693, 1753188034) index="3" unique_id=133722697]
+mesh = SubResource("BoxMesh_f8dux")
 
 [node name="StoryFlow_Box_Node3D2" parent="." unique_id=590929890 instance=ExtResource("2_cu0w7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 0, 0)
 _ow = 3
+_enviro_name = "Office"
+_ow_name = "Creative Solutions Office"
 _fade_color = Color(0.82, 0.82, 0.82, 1)
+
+[node name="West-Wall_MeshInstance3D" parent="StoryFlow_Box_Node3D2/WallSpace" parent_id_path=PackedInt32Array(590929890, 1753188034) index="0" unique_id=1616924919]
+mesh = SubResource("BoxMesh_8j606")
+
+[node name="North-Wall_MeshInstance3D" parent="StoryFlow_Box_Node3D2/WallSpace" parent_id_path=PackedInt32Array(590929890, 1753188034) index="1" unique_id=747307349]
+mesh = SubResource("BoxMesh_nv1qr")
+
+[node name="Level-ID_Label3D" parent="StoryFlow_Box_Node3D2/WallSpace/North-Wall_MeshInstance3D" index="0" unique_id=569833641]
+text = "OW2"
+
+[node name="Enviro_Name_Label3D" parent="StoryFlow_Box_Node3D2/WallSpace/North-Wall_MeshInstance3D" index="1" unique_id=1715022153]
+text = "Office"
+
+[node name="OW_Name_Label3D" parent="StoryFlow_Box_Node3D2/WallSpace/North-Wall_MeshInstance3D" index="2" unique_id=847499328]
+text = "Creative Solutions Office"
+
+[node name="East-Wall_MeshInstance3D" parent="StoryFlow_Box_Node3D2/WallSpace" parent_id_path=PackedInt32Array(590929890, 1753188034) index="2" unique_id=956738641]
+mesh = SubResource("BoxMesh_0p87u")
+
+[node name="South-Wall_MeshInstance3D" parent="StoryFlow_Box_Node3D2/WallSpace" parent_id_path=PackedInt32Array(590929890, 1753188034) index="3" unique_id=133722697]
+mesh = SubResource("BoxMesh_qvmxc")
 
 [node name="StoryFlow_HUD_CanvasLayer" type="CanvasLayer" parent="." unique_id=1065566513]
 unique_name_in_owner = true
@@ -104,3 +226,6 @@ layout_mode = 2
 text = "Runtime Underworld (Optional)"
 label_settings = SubResource("LabelSettings_hji70")
 horizontal_alignment = 2
+
+[editable path="StoryFlow_Box_Node3D"]
+[editable path="StoryFlow_Box_Node3D2"]

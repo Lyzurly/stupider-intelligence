@@ -109,12 +109,12 @@ func _on_player_seeker_body_entered(body:PhysicsBody3D) -> void:
 	var canvas: StoryFlow_Canvas = get_parent()
 	
 	if _uw == Manage_Underworld.UNDERWORLDS.NONE:
-		canvas.load_overworld(_ow)
+		canvas.load_overworld(_ow,self)
 		canvas.update_hud_base_labels(
 			_label_id.text,_label_enviro.text,
 			_label_ow.text,_label_uw.text)
 	else:
-		canvas.load_underworld(_uw)
+		canvas.load_underworld(_uw,self)
 		canvas.update_hud_base_labels(
 			_label_id.text,_label_enviro.text,
 			_label_ow.text,_label_uw.text)

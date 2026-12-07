@@ -95,11 +95,11 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="Level_Positioner" type="Node3D" parent="." unique_id=624015852]
-transform = Transform3D(5.024, 0, 0, 0, 5.024, 0, 0, 0, 5.024, 29.258, 14.078, -9.39)
+transform = Transform3D(5.024, 0, 0, 0, 5.024, 0, 0, 0, 5.024, 6.616, -0.254, -21.358)
 
 [node name="Alarm_SpotLight3D" type="SpotLight3D" parent="Level_Positioner" unique_id=1217570418]
 unique_name_in_owner = true
-transform = Transform3D(0.3469356, 0.5094374, -0.7874701, 1.4680379e-07, -0.8396198, -0.5431745, -0.937889, 0.18844646, -0.29129407, -0.6974, -11.9336, 7.5902)
+transform = Transform3D(0.34693557, 0.5094374, -0.78747004, 1.2677907e-07, -0.83961976, -0.5431745, -0.9378889, 0.18844646, -0.29129404, -0.6974, -11.9336, 7.5902)
 visible = false
 light_color = Color(0.13, 0.031200001, 0.06907331, 1)
 light_energy = 16.0
@@ -120,7 +120,7 @@ light_color = Color(0.76095, 0.7565, 0.89, 1)
 light_energy = 0.005
 light_specular = 0.605
 light_cull_mask = 4294967293
-omni_range = 65.718
+omni_range = 68.758
 omni_attenuation = -1.09
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Level_Positioner" unique_id=1951496880]
@@ -136,6 +136,19 @@ shadow_opacity = 0.66
 distance_fade_enabled = true
 omni_range = 47.242
 omni_attenuation = -1.066
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Level_Positioner" unique_id=1758658034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2436, 1.326, 0.582)
+visible = false
+light_color = Color(0.76095, 0.7565, 0.89, 1)
+light_energy = 14.725
+light_specular = 0.605
+light_cull_mask = 4294967293
+shadow_bias = 1.08
+shadow_normal_bias = 0.0
+shadow_opacity = 0.66
+omni_range = 2377.668
+omni_attenuation = 6.8
 
 [node name="Plants" type="Node3D" parent="Level_Positioner" unique_id=1456917262]
 
@@ -181,12 +194,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.574, 0, 1.186)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.574, 0, 1.186)
 
 [node name="wall" type="MeshInstance3D" parent="Level_Positioner" unique_id=575438586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.5, -1.512)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.842, -2.456)
 mesh = SubResource("BoxMesh_kqjpo")
 surface_material_override/0 = SubResource("StandardMaterial3D_pf3u5")
 
 [node name="wall2" type="MeshInstance3D" parent="Level_Positioner" unique_id=417569041]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.5, 2.5, 3.9499998)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.5, 0.842, 3.9499998)
 mesh = SubResource("BoxMesh_kqjpo")
 surface_material_override/0 = SubResource("StandardMaterial3D_pf3u5")
 

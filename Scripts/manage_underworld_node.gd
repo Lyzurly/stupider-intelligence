@@ -13,11 +13,13 @@ var _data: Dictionary[UNDERWORLDS,Dictionary] = {
 	UNDERWORLDS.NONE:{},
 	UNDERWORLDS.OW1_UW1:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://wwln17hfavdv"),
-		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://c2ifkl0ktxr37")
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://c2ifkl0ktxr37"),
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff)
 	},
 	UNDERWORLDS.OW1_UW2:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
-		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://c2ifkl0ktxr37")
+		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://c2ifkl0ktxr37"),
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff)
 	},
 }
 
@@ -54,3 +56,7 @@ func _set_current(to:UNDERWORLDS) -> void:
 	
 func get_environment(of:UNDERWORLDS) -> PackedScene:
 	return _data[of][LEVEL_CONTENT.ENVIRONMENT]
+
+func get_player_main_spot_color(of:UNDERWORLDS) -> Color:
+	return _data[of][LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR]
+	

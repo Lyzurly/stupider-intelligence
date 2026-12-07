@@ -11,24 +11,44 @@ func unload_worlds() -> void:
 	_current_ow = Manage_Overworld.OVERWORLDS.NONE
 	_current_uw = Manage_Underworld.UNDERWORLDS.NONE
 	
-func load_overworld(ow:Manage_Overworld.OVERWORLDS) -> void:
+func load_overworld(
+ow:Manage_Overworld.OVERWORLDS,
+my_box:StoryFlow_Box
+) -> void:
 	if _current_ow == ow:
 		return
 	_current_ow = ow
 	var enviro_scene: PackedScene = Manage_Overworld.ref.get_environment(ow)
-	_add_environment(enviro_scene)
-func load_underworld(uw:Manage_Underworld.UNDERWORLDS) -> void:
+	var player_main_spot_color: Color = \
+		Manage_Overworld.ref.get_player_main_spot_color(ow)
+	_add_environment(enviro_scene,my_box)
+	Player_Lighting.ref.change_light_color(
+		Player_Lighting.LIGHTS.MAIN_SPOT,
+		player_main_spot_color)
+func load_underworld(
+uw:Manage_Underworld.UNDERWORLDS,
+my_box:StoryFlow_Box
+) -> void:
 	if _current_uw == uw:
 		return
 	_current_uw = uw
 	var enviro_scene: PackedScene = Manage_Underworld.ref.get_environment(uw)
-	_add_environment(enviro_scene)
+	var player_main_spot_color: Color = \
+		Manage_Underworld.ref.get_player_main_spot_color(uw)
+	_add_environment(enviro_scene,my_box)
+	Player_Lighting.ref.change_light_color(
+		Player_Lighting.LIGHTS.MAIN_SPOT,
+		player_main_spot_color)
 
-func _add_environment(enviro_scene:PackedScene) -> void:
+func _add_environment(
+enviro_scene:PackedScene,
+my_box:StoryFlow_Box
+) -> void:
 	var enviro: Level_Environment = enviro_scene.instantiate()
 	_remove_environment_if_needed()
 	_current_enviro = enviro
 	add_child(enviro)
+	enviro.global_position = my_box.global_position
 	
 func _remove_environment_if_needed() -> void:
 	if _current_enviro:
