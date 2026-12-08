@@ -15,13 +15,17 @@ enum LEVEL_CONTENT {
 	SCENE, # PackedScene
 	ENVIRONMENT, # PackedScene
 	PLAYER_MAIN_SPOT_COLOR, # Color
+	PLAYER_BRAIN_LIGHT_COLOR, # Color
 	}
 	
 func _ready() -> void:
 	_ready_instance()
 
 func _load_level(
-level_scene:PackedScene,enviro_scene:PackedScene
+level_scene:PackedScene,
+enviro_scene:PackedScene,
+player_main_spot_color:Color=Color(),
+player_brain_light_color:Color=Color(),
 ) -> void:
 	var approved: bool = false
 	match _my_type():
@@ -48,7 +52,10 @@ level_scene:PackedScene,enviro_scene:PackedScene
 		)
 		
 	Level_Container.ref.load_level(
-		_my_type(),level_scene,enviro_scene)
+		_my_type(),
+		level_scene,enviro_scene,
+		player_main_spot_color,
+		player_brain_light_color)
 
 			
 				

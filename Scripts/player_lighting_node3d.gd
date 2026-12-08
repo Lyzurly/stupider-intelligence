@@ -2,26 +2,20 @@ class_name Player_Lighting extends Node3D
 static var ref: Player_Lighting
 func _init() -> void:
 	ref = self
-	
-enum LIGHTS {
-	BRAIN_COLOR,MAIN_SPOT,
-}
 
-@onready var _brain_color: DirectionalLight3D = %BrainColor_DirectionalLight3D
-
+@onready var _brain_color_light: DirectionalLight3D = %BrainColor_DirectionalLight3D
 @onready var _main_spotlight: SpotLight3D = %MainSpot_SpotLight3D
 
-func change_light_color(
-which: LIGHTS,
-to:Color
-) -> void:
-	var light_to_change: Light3D
+func _ready() -> void:
+	_ready_lighting()
 	
-	match which:
-		LIGHTS.BRAIN_COLOR:
-			light_to_change = _brain_color
-		LIGHTS.MAIN_SPOT:
-			light_to_change = _main_spotlight
-	
-	light_to_change.light_color = to
-			
+func _ready_lighting() -> void:
+	_brain_color_light.light_color = \
+		Manage_PlayerLighting.ref.get_light_color(
+			Manage_PlayerLighting.LIGHTS.BRAIN_COLOR)
+	_main_spotlight.light_color = \
+		Manage_PlayerLighting.ref.get_light_color(
+			Manage_PlayerLighting.LIGHTS.MAIN_SPOT)
+
+func refresh_lighting() -> void:
+	_ready_lighting()

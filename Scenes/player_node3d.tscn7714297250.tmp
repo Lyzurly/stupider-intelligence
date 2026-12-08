@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ddj6t6pm1wpst"]
+
+[ext_resource type="Script" uid="uid://vrj0bdkpyvjd" path="res://Scripts/player_characterbody3d.gd" id="1_4awja"]
+[ext_resource type="Script" uid="uid://cbwcypwk6iq1w" path="res://Scripts/player_lighting_node3d.gd" id="1_736di"]
+[ext_resource type="PackedScene" uid="uid://dqk76mpfrchuu" path="res://Scenes/player_mesh_container.tscn" id="2_vfbp4"]
+[ext_resource type="Script" uid="uid://c3ol45qkmwusi" path="res://Scripts/player_mesh_container.gd" id="3_736di"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqjpo"]
+radius = 0.35
+height = 3.12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kqjpo"]
+
+[node name="Player" type="Node3D" unique_id=294953092]
+
+[node name="Player_CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1104665286]
+collision_layer = 4
+script = ExtResource("1_4awja")
+
+[node name="PlayerLighting" type="Node3D" parent="Player_CharacterBody3D" unique_id=1243550505]
+script = ExtResource("1_736di")
+
+[node name="BrainColor_DirectionalLight3D" type="DirectionalLight3D" parent="Player_CharacterBody3D/PlayerLighting" unique_id=963866506]
+unique_name_in_owner = true
+transform = Transform3D(0.955793, 0.29404032, 1.752617e-08, -0.21364224, 0.69445497, 0.68708754, 0.20203142, -0.6567135, 0.72657466, 0, 0, 0)
+top_level = true
+layers = 2
+light_color = Color(0.86, 0.4386, 0.6773933, 1)
+light_energy = 0.784
+light_cull_mask = 4294966274
+
+[node name="MainSpot_SpotLight3D" type="SpotLight3D" parent="Player_CharacterBody3D/PlayerLighting" unique_id=80832510]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 2, 0)
+light_color = Color(0.69, 0.69, 0.69, 1)
+light_energy = 12.541
+light_cull_mask = 4294967293
+spot_range = 237.508
+spot_attenuation = 0.0
+spot_angle = 86.35
+
+[node name="Detect_Area3D" type="Area3D" parent="Player_CharacterBody3D" unique_id=1846698510]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player_CharacterBody3D/Detect_Area3D" unique_id=1761688860]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.5580946, 0, 0)
+shape = SubResource("CapsuleShape3D_kqjpo")
+
+[node name="Player_MeshContainer" parent="Player_CharacterBody3D" unique_id=1898255909 instance=ExtResource("2_vfbp4")]
+unique_name_in_owner = true
+script = ExtResource("3_736di")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player_CharacterBody3D" unique_id=1236690966]
+shape = SubResource("BoxShape3D_kqjpo")

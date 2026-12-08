@@ -180,6 +180,13 @@ mesh = SubResource("BoxMesh_0p87u")
 [node name="South-Wall_MeshInstance3D" parent="StoryFlow_Box_Node3D2/WallSpace" parent_id_path=PackedInt32Array(590929890, 1753188034) index="3" unique_id=133722697]
 mesh = SubResource("BoxMesh_qvmxc")
 
+[node name="StoryFlow_Box_Node3D3" parent="." unique_id=1379362539 instance=ExtResource("2_cu0w7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 0, 80)
+_ow = 4
+_enviro_name = "Town"
+_ow_name = "Data center town"
+_fade_color = Color(0.3541701, 0.71315336, 0, 1)
+
 [node name="StoryFlow_HUD_CanvasLayer" type="CanvasLayer" parent="." unique_id=1065566513]
 unique_name_in_owner = true
 layer = 0

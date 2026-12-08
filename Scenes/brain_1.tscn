@@ -2,6 +2,25 @@
 
 [ext_resource type="PackedScene" uid="uid://dqjd42cgqpy1g" path="res://BlendFiles/GLTF/brain1.glb" id="1_waord"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_waord"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.63529414, 0.8117647, 0.8117647, 0.7058824)
+grow = true
+grow_amount = 0.229
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hji70"]
+next_pass = SubResource("StandardMaterial3D_waord")
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(0.63529414, 0.8117647, 0.8117647, 0.7058824)
+stencil_outline_thickness = 0.229
+
 [node name="brain1" unique_id=1980096064 instance=ExtResource("1_waord")]
 
 [node name="Brain_1_base1" parent="." index="0" unique_id=43152516]
@@ -13,3 +32,4 @@ visible = false
 [node name="Brain_3_base-n-bottom-n-stem1_002" parent="." index="2" unique_id=1508138315]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 layers = 2
+surface_material_override/0 = SubResource("StandardMaterial3D_hji70")

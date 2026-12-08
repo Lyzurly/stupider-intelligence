@@ -21,10 +21,14 @@ my_box:StoryFlow_Box
 	var enviro_scene: PackedScene = Manage_Overworld.ref.get_environment(ow)
 	var player_main_spot_color: Color = \
 		Manage_Overworld.ref.get_player_main_spot_color(ow)
+	var player_brain_light_color: Color = \
+		Manage_Overworld.ref.get_player_brain_light_color(ow)
 	_add_environment(enviro_scene,my_box)
-	Player_Lighting.ref.change_light_color(
-		Player_Lighting.LIGHTS.MAIN_SPOT,
-		player_main_spot_color)
+	_add_lighting(
+		player_main_spot_color,
+		player_brain_light_color
+		)
+		
 func load_underworld(
 uw:Manage_Underworld.UNDERWORLDS,
 my_box:StoryFlow_Box
@@ -35,10 +39,13 @@ my_box:StoryFlow_Box
 	var enviro_scene: PackedScene = Manage_Underworld.ref.get_environment(uw)
 	var player_main_spot_color: Color = \
 		Manage_Underworld.ref.get_player_main_spot_color(uw)
+	var player_brain_light_color: Color = \
+		Manage_Underworld.ref.get_player_brain_light_color(uw)
 	_add_environment(enviro_scene,my_box)
-	Player_Lighting.ref.change_light_color(
-		Player_Lighting.LIGHTS.MAIN_SPOT,
-		player_main_spot_color)
+	_add_lighting(
+		player_main_spot_color,
+		player_brain_light_color
+		)
 
 func _add_environment(
 enviro_scene:PackedScene,
@@ -49,6 +56,18 @@ my_box:StoryFlow_Box
 	_current_enviro = enviro
 	add_child(enviro)
 	enviro.global_position = my_box.global_position
+
+func _add_lighting(
+main_spot_color:Color,
+brain_light_color:Color,
+) -> void:
+	Manage_PlayerLighting.ref.set_light_color(
+		Manage_PlayerLighting.LIGHTS.MAIN_SPOT,
+		main_spot_color)
+	Manage_PlayerLighting.ref.set_light_color(
+		Manage_PlayerLighting.LIGHTS.BRAIN_COLOR,
+		brain_light_color)
+	Player_Lighting.ref.refresh_lighting()
 	
 func _remove_environment_if_needed() -> void:
 	if _current_enviro:

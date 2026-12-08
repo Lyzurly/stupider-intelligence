@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://c4r5gtyayitg7" path="res://Scripts/manage_ability_navigate.gd" id="22_euk55"]
 [ext_resource type="Script" uid="uid://b34i6y8avspug" path="res://Scripts/manage_ability_fightbug.gd" id="25_kwimu"]
 [ext_resource type="Script" uid="uid://cp1g3fattptu4" path="res://Scripts/manage_input_display.gd" id="26_gnynh"]
+[ext_resource type="Script" uid="uid://g76oul1o2ewh" path="res://Scripts/manage_player_lighting.gd" id="28_tlj3l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feik5"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -81,6 +82,9 @@ text = "Hold to skip in ... "
 
 [node name="Manage_Walking" type="Node" parent="." unique_id=1232480868]
 script = ExtResource("8_88c7l")
+
+[node name="Manage_PlayerLighting" type="Node" parent="." unique_id=627120767]
+script = ExtResource("28_tlj3l")
 
 [node name="Manage_Overworld" type="Node" parent="." unique_id=1418944577]
 script = ExtResource("9_loiqe")

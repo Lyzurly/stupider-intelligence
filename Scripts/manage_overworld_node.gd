@@ -14,32 +14,38 @@ var _data: Dictionary[OVERWORLDS,Dictionary] = {
 	OVERWORLDS.STORYFLOW:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://dojhser75oygt"),
 		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://db746e1lj0nha"),
-		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x364445ff)
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x364445ff),
+		Manage_Level.LEVEL_CONTENT.PLAYER_BRAIN_LIGHT_COLOR: Color(0xdb70adff)
 		},
 	OVERWORLDS.OW1:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
 		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://c2ifkl0ktxr37"),
-		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff)
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff),
+		Manage_Level.LEVEL_CONTENT.PLAYER_BRAIN_LIGHT_COLOR: Color(0xdb70adff)
 	},
 	OVERWORLDS.OW2:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
 		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://d1jwibgil1eeh"),
-		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x364445ff)
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x364445ff),
+		Manage_Level.LEVEL_CONTENT.PLAYER_BRAIN_LIGHT_COLOR: Color(0xdb70adff)
 	},
 	OVERWORLDS.OW3:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
 		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://7wq1ynucwryt"),
-		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff)
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x04191aff),
+		Manage_Level.LEVEL_CONTENT.PLAYER_BRAIN_LIGHT_COLOR: Color(0xdb70adff)
 	},
 	OVERWORLDS.OW4:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
 		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://cnm5yt6strlkn"),
-		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff)
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff),
+		Manage_Level.LEVEL_CONTENT.PLAYER_BRAIN_LIGHT_COLOR: Color(0xdb70adff)
 	},
 	OVERWORLDS.OW5:{
 		Manage_Level.LEVEL_CONTENT.SCENE: preload("uid://cw74gl6esrrrw"),
 		Manage_Level.LEVEL_CONTENT.ENVIRONMENT: preload("uid://dsvi7knyt542x"),
-		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff)
+		Manage_Level.LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR: Color(0x1a2eb0ff),
+		Manage_Level.LEVEL_CONTENT.PLAYER_BRAIN_LIGHT_COLOR: Color(0xdb70adff)
 	},
 }
 
@@ -60,7 +66,9 @@ func try_switch(to:OVERWORLDS) -> void:
 func do_switch() -> void:
 	_load_level(
 		_data[_next][LEVEL_CONTENT.SCENE],
-		_data[_next][LEVEL_CONTENT.ENVIRONMENT]
+		_data[_next][LEVEL_CONTENT.ENVIRONMENT],
+		_data[_next][LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR],
+		_data[_next][LEVEL_CONTENT.PLAYER_BRAIN_LIGHT_COLOR]
 	)
 	_set_current(_next)
 	
@@ -79,3 +87,6 @@ func get_environment(of:OVERWORLDS) -> PackedScene:
 
 func get_player_main_spot_color(of:OVERWORLDS) -> Color:
 	return _data[of][LEVEL_CONTENT.PLAYER_MAIN_SPOT_COLOR]
+
+func get_player_brain_light_color(of:OVERWORLDS) -> Color:
+	return _data[of][LEVEL_CONTENT.PLAYER_BRAIN_LIGHT_COLOR]

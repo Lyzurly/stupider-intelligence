@@ -16,7 +16,9 @@ func show_if_needed() -> void:
 func load_level(
 type:Manage_Level.LEVEL_TYPES,
 level_scene:PackedScene,
-enviro_scene:PackedScene
+enviro_scene:PackedScene,
+player_main_spot_color:Color,
+player_brain_light_color:Color,
 ) -> void:		
 	var level_node: Node3D = \
 		Manage_Instantiation.ref.instantiate_something(
@@ -35,13 +37,24 @@ enviro_scene:PackedScene
 	destroy_level()
 	
 	#region Player spawn check =======================
+	##################################################
+	## Then, if there is a player, do stuff ##########
+	##################################################
 	match type:
 		Manage_Level.LEVEL_TYPES.OVERWORLD, \
 		Manage_Level.LEVEL_TYPES.UNDERWORLD:
 			var player: Node3D = \
 				Manage_Instantiation.ref.instantiate_something(
 					_PLAYER_SCENE)
-			new_level.add_child(player)
+			new_level.add_child(player)	
+			Manage_PlayerLighting.ref.set_light_color(
+				Manage_PlayerLighting.LIGHTS.MAIN_SPOT,
+				player_main_spot_color)
+			Manage_PlayerLighting.ref.set_light_color(
+				Manage_PlayerLighting.LIGHTS.BRAIN_COLOR,
+				player_brain_light_color)
+	#################################################
+	#################################################
 	#endregion --------------------------------------
 	
 	_current_level = new_level
