@@ -169,13 +169,17 @@ func _on_cutscene_end_delay_timeout(timer:Timer) -> void:
 
 #region Ability: Programming =======================
 func _can_place_arrow() -> bool:
-	if Manage_Ability_ProgramPath.ref.is_programming() \
+	if Manage_Ability_ProgramPath.ref.is_doing() \
 	and Manage_Ability_ProgramPath.ref.get_readiness() \
 	and _is_battle_gameplay():
 		return true
 	return false
 	
 func _place_arrow() -> void:
+	if not Manage_Cursor.ref.is_hover_state(
+	Manage_Cursor.HOVERING.PLAYER_MAZE):
+		return
+		
 	Manage_Ability_ProgramPath.ref.set_readiness(false)
 	
 	var arrow: Programmed_Arrow = \
@@ -192,10 +196,7 @@ func _place_arrow() -> void:
 		
 	if Manage_Abilities.ref.get_current_limit() \
 	<= 0:
-		print("Programming complete!")
-		Manage_Ability_ProgramPath.ref.change_state(false)
-		Manage_Abilities.ref.ability_ended.emit(
-			Manage_Abilities.ABILITIES.Program_Path)
+		Manage_Abilities.ref.end_turn.emit()
 	else:
 		print("Giving the player another arrow...")
 		Manage_Ability_ProgramPath.ref.give_player_an_arrow()

@@ -18,7 +18,21 @@ func _ready() -> void:
 func _previous_is_state(which:STATES) -> bool:
 	return which == _previous_state
 func change_to_previous() -> void:
-	change_state(_previous_state, true)
+	if Manage_Game.ref.is_state(
+	Manage_Game.STATES.BATTLE):
+		match _previous_state:
+			STATES.OVERWORLD:
+				var which: Manage_Overworld.OVERWORLDS = \
+					Manage_Overworld.ref.get_current()
+				Manage_Overworld.ref.try_switch(which)
+			STATES.UNDERWORLD:
+				var which: Manage_Underworld.UNDERWORLDS = \
+					Manage_Underworld.ref.get_current()
+				Manage_Underworld.ref.try_switch(which)
+			_:
+				assert(false,"Whoa what lmfao why...but how did we get to battle if not over/underworld?, or??")
+	else:
+		change_state(_previous_state, true)
 	
 func is_state(which:STATES) -> bool:
 	return which == _state
@@ -92,7 +106,8 @@ func _check_overworld() -> bool:
 	return true
 func _before_overworld() -> void:
 	await get_tree().process_frame
-	Player.ref.lock_movement(false)
+	if is_instance_valid(Player.ref):
+		Player.ref.lock_movement(false)
 	Level_Container.ref.show_if_needed()
 func _after_overworld(is_previous:bool) -> void:
 	if is_previous:

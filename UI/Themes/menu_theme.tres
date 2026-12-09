@@ -6,19 +6,16 @@
 base_font = ExtResource("1_k8iwq")
 variation_embolden = 0.65
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkcf5"]
+bg_color = Color(1, 0.365, 0.365, 1)
+draw_center = false
+corner_detail = 1
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k8iwq"]
 bg_color = Color(0.7607843, 0.4627451, 0.56078434, 1)
-expand_margin_left = 5.0
-expand_margin_top = 10.0
-expand_margin_right = 5.0
-expand_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p8opq"]
 bg_color = Color(0.28235295, 0.101960786, 0.16470589, 1)
-expand_margin_left = 5.0
-expand_margin_top = 10.0
-expand_margin_right = 5.0
-expand_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0ypl"]
 bg_color = Color(0.116502754, 0.026020369, 0.05651574, 1)
@@ -36,9 +33,27 @@ bg_color = Color(0.2827637, 0.10253724, 0.16310716, 1)
 
 [resource]
 Button_Menus1/base_type = &"Button"
+Button_Menus1/colors/font_color = Color(1, 1, 1, 1)
+Button_Menus1/colors/font_disabled_color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+Button_Menus1/colors/font_focus_color = Color(0, 0, 0, 1)
 Button_Menus1/colors/font_hover_color = Color(0.116502754, 0.026020369, 0.05651574, 1)
+Button_Menus1/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button_Menus1/colors/font_outline_color = Color(0, 0, 0, 1)
+Button_Menus1/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button_Menus1/colors/icon_disabled_color = Color(0, 0, 0, 1)
+Button_Menus1/colors/icon_focus_color = Color(0, 0, 0, 1)
+Button_Menus1/colors/icon_hover_color = Color(0, 0, 0, 1)
+Button_Menus1/colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+Button_Menus1/colors/icon_normal_color = Color(0, 0, 0, 1)
+Button_Menus1/colors/icon_pressed_color = Color(0, 0, 0, 1)
+Button_Menus1/constants/align_to_largest_stylebox = 0
+Button_Menus1/constants/h_separation = 0
+Button_Menus1/constants/icon_max_width = 0
+Button_Menus1/constants/outline_size = 0
 Button_Menus1/font_sizes/font_size = 56
 Button_Menus1/fonts/font = SubResource("FontVariation_kqjpo")
+Button_Menus1/styles/disabled = SubResource("StyleBoxFlat_nkcf5")
+Button_Menus1/styles/focus = SubResource("StyleBoxFlat_nkcf5")
 Button_Menus1/styles/hover = SubResource("StyleBoxFlat_k8iwq")
 Button_Menus1/styles/normal = SubResource("StyleBoxFlat_p8opq")
 Button_Menus1/styles/pressed = SubResource("StyleBoxFlat_g0ypl")

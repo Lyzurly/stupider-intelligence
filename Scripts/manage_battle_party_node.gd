@@ -12,6 +12,7 @@ func get_current_attacker() -> Manage_Party.CHARACTERS:
 func set_current_attacker(attacker: Manage_Party.CHARACTERS) -> void:
 	print("Set CURRENT attacker to: ", Manage_Party.CHARACTERS.find_key(attacker))
 	_current_attacker = attacker
+	#Battle_PlayerTeam.ref.se
 	
 	
 func get_current_ability() -> Manage_Abilities.ABILITIES:

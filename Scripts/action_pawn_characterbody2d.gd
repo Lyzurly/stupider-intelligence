@@ -45,7 +45,7 @@ func _ready_who_controls() -> void:
 	if owner_node is Battle_Maze_Container:
 		_who_controls_me = owner_node.get_who_controls_me()
 		if _who_controls_me == Battle_Maze_Container.WHO_CONTROLS.PLAYER:
-			Manage_Abilities.ref.set_current_action_pawn(
+			Manage_PlayerActionPawn.ref.set_current_action_pawn(
 				self)
 
 func _ready_timers() -> void:
@@ -74,6 +74,9 @@ func _ready_start_pos() -> void:
 		
 	global_position = start_pos
 
+func destroy() -> void:
+	queue_free()
+
 func get_who_controls_me() -> Battle_Maze_Container.WHO_CONTROLS:
 	return _who_controls_me
 
@@ -82,10 +85,13 @@ func _set_current_direction(to:DIRECTIONS) -> void:
 func _get_current_direction() -> DIRECTIONS:
 	return _current_direction
 
-func _boost_speed(indeed:bool) -> void:
+func _boost_speed(indeed:bool,nocap:bool=false) -> void:
 	if indeed:
 		_speed = _SPEED_BOOSTED
-		_boost_timer.start(_speed_boost_duration)
+		if nocap:
+			_boost_timer.stop()
+		else:
+			_boost_timer.start(_speed_boost_duration)
 	else:
 		_speed = _SPEED
 
@@ -194,17 +200,26 @@ func _on_area_entered(area:Area2D) -> void:
 	
 	if Manage_PlayerActionPawn.ref.is_state(
 	Manage_PlayerActionPawn.STATES.Navigate):
-		_boost_speed(true)
+		if Manage_Abilities.ref.get_current_class() == \
+		Manage_Party.CLASSES.Legend:
+			_boost_speed(true,true)
+		else:
+			_boost_speed(true)
 	elif Manage_PlayerActionPawn.ref.is_state(
 	Manage_PlayerActionPawn.STATES.Auto_Navigate):
 		_set_current_direction(
 		arrow.get_my_direction())
 
-func _on_ability_chosen(which: Manage_Abilities.ABILITIES) -> void:
+func _on_ability_chosen(
+which:Manage_Abilities.ABILITIES,
+of_class:Manage_Party.CLASSES
+) -> void:
 	match which:
 		Manage_Abilities.ABILITIES.Navigate:
 			Manage_PlayerActionPawn.ref.change_state(
 			Manage_PlayerActionPawn.STATES.Navigate)
+			if of_class == Manage_Party.CLASSES.Legend:
+				_boost_speed(true,true)
 		Manage_Abilities.ABILITIES.Auto_Navigate:
 			Manage_PlayerActionPawn.ref.change_state(
 			Manage_PlayerActionPawn.STATES.Auto_Navigate)
@@ -313,8 +328,8 @@ func _on_boost_timeout() -> void:
 	_boost_speed(false)
 	
 func _on_ai_timer_timeout() -> void:
-	var rand5: int = randi_range(0,4)
-	match rand5:
+	var rand4: int = randi_range(0,3)
+	match rand4:
 		0:
 			_ai_direction_string = "...wait a minute, no..."
 			_ai_direction = Vector2.ZERO
@@ -322,14 +337,11 @@ func _on_ai_timer_timeout() -> void:
 			_ai_direction_string = "forward"
 			_ai_direction = Vector2(0.,-1)
 		2:
-			_ai_direction_string = "back"
-			_ai_direction = Vector2(0.,1.)
+			_ai_direction_string = "right"
+			_ai_direction = Vector2(1.,0)
 		3:
 			_ai_direction_string = "left"
 			_ai_direction = Vector2(-1.,0.)
-		4:
-			_ai_direction_string = "right"
-			_ai_direction = Vector2(1.,0)
 			
 	_opponent_ai_timer.start(randf_range(1.,8.))
 	Battle_Menu.ref.ai_chat_begins(_ai_direction_string)

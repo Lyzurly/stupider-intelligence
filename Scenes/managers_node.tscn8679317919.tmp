@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://cnkljw4h5b5au"]
+
+[ext_resource type="Script" uid="uid://cvurslyph7hv1" path="res://Scripts/manage_game_node.gd" id="1_gxb8a"]
+[ext_resource type="Script" uid="uid://caclkedusdwuo" path="res://Scripts/manage_menus_node.gd" id="2_88c7l"]
+[ext_resource type="Script" uid="uid://7cxwhlwjygyf" path="res://Scripts/manage_debug_node.gd" id="2_j70b7"]
+[ext_resource type="PackedScene" uid="uid://crvsqxu11booc" path="res://Scenes/manage_menu_behavior_node.tscn" id="4_2ishb"]
+[ext_resource type="Script" uid="uid://c7hd3gjks5tse" path="res://Scripts/manage_cinematics_node.gd" id="6_oaooj"]
+[ext_resource type="Script" uid="uid://bwwddngyab632" path="res://Scripts/manage_walking_node.gd" id="8_88c7l"]
+[ext_resource type="Script" uid="uid://bim8yyked55ph" path="res://Scripts/manage_underworld_node.gd" id="9_j70b7"]
+[ext_resource type="Script" uid="uid://mgtp8diwsfl8" path="res://Scripts/manage_overworld_node.gd" id="9_loiqe"]
+[ext_resource type="Script" uid="uid://dt6veqphptksu" path="res://Scripts/manage_battle_node.gd" id="11_jk8en"]
+[ext_resource type="Script" uid="uid://coj5wd857sqan" path="res://Scripts/manage_battle_scene_node.gd" id="12_2ishb"]
+[ext_resource type="Script" uid="uid://ev1wn0sg0s6y" path="res://Scripts/manage_party_node.gd" id="13_nthkh"]
+[ext_resource type="Script" uid="uid://dfru8i8hvrc5o" path="res://Scripts/manage_battle_maze_node.gd" id="14_2ishb"]
+[ext_resource type="Script" uid="uid://dhhsj84ndayw1" path="res://Scripts/manage_camera_node.gd" id="14_rsxx7"]
+[ext_resource type="Script" uid="uid://dt51cpgkptr0r" path="res://Scripts/manage_input_node.gd" id="16_6vi18"]
+[ext_resource type="Script" uid="uid://sm430mqmutmp" path="res://Scripts/manage_battle_party_node.gd" id="16_lva0d"]
+[ext_resource type="Script" uid="uid://bot50hqxesuk7" path="res://Scripts/manage_environment_node.gd" id="16_xr8cv"]
+[ext_resource type="Script" uid="uid://cg74ovfpe7tx1" path="res://Scripts/manage_instantiation_node.gd" id="17_6vi18"]
+[ext_resource type="Script" uid="uid://wmganf5t80w0" path="res://Scripts/manage_abilities_node.gd" id="18_nthkh"]
+[ext_resource type="Script" uid="uid://c23svobgy2nm0" path="res://Scripts/manage_player_action_pawn_node.gd" id="19_lva0d"]
+[ext_resource type="Script" uid="uid://fm7inc0njtjm" path="res://Scripts/manage_maze_interactables.gd" id="20_feik5"]
+[ext_resource type="Script" uid="uid://cand086xrxn8g" path="res://Scripts/manage_ability_programpath_node.gd" id="20_wyaxh"]
+[ext_resource type="Script" uid="uid://b6dt4diyxvmcr" path="res://Scripts/manage_events.gd" id="21_lkq5e"]
+[ext_resource type="Script" uid="uid://b282gssxm8rkx" path="res://Scripts/manage_ability_autonavigate.gd" id="21_rw1yv"]
+[ext_resource type="Script" uid="uid://bxs3470qdqtu8" path="res://Scripts/manage_dialogue.gd" id="22_52316"]
+[ext_resource type="Script" uid="uid://c4r5gtyayitg7" path="res://Scripts/manage_ability_navigate.gd" id="22_euk55"]
+[ext_resource type="Script" uid="uid://b34i6y8avspug" path="res://Scripts/manage_ability_fightbug.gd" id="25_kwimu"]
+[ext_resource type="Script" uid="uid://cp1g3fattptu4" path="res://Scripts/manage_input_display.gd" id="26_gnynh"]
+[ext_resource type="Script" uid="uid://g76oul1o2ewh" path="res://Scripts/manage_player_lighting.gd" id="28_tlj3l"]
+[ext_resource type="Script" uid="uid://dj1clxf2c36ot" path="res://Scripts/manage_transitions.gd" id="29_twh18"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feik5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[node name="Managers" type="Node" unique_id=1105486308]
+
+[node name="Manage_MenuBehavior" parent="." unique_id=1034232471 instance=ExtResource("4_2ishb")]
+
+[node name="Manage_Input" type="Node" parent="." unique_id=915318384]
+script = ExtResource("16_6vi18")
+
+[node name="Manage_Menus" type="Node" parent="." unique_id=1624568645]
+script = ExtResource("2_88c7l")
+
+[node name="Manage_Game" type="Node" parent="." unique_id=1739263060]
+script = ExtResource("1_gxb8a")
+
+[node name="Manage_Debug" type="Node" parent="." unique_id=21642681]
+script = ExtResource("2_j70b7")
+
+[node name="Manage_Cinematics" type="Node" parent="." unique_id=2121628224]
+script = ExtResource("6_oaooj")
+
+[node name="Manage_CinematicSkip_CanvasLayer" type="CanvasLayer" parent="Manage_Cinematics" unique_id=1312938065]
+
+[node name="MarginContainer2" type="MarginContainer" parent="Manage_Cinematics/Manage_CinematicSkip_CanvasLayer" unique_id=1004187148]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_right = 130.0
+offset_bottom = 65.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 47
+
+[node name="Label_Skip" type="Label" parent="Manage_Cinematics/Manage_CinematicSkip_CanvasLayer/MarginContainer2" unique_id=279512924]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/outline_size = 44
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxFlat_feik5")
+text = "Hold to skip in ... "
+
+[node name="Manage_Walking" type="Node" parent="." unique_id=1232480868]
+script = ExtResource("8_88c7l")
+
+[node name="Manage_PlayerLighting" type="Node" parent="." unique_id=627120767]
+script = ExtResource("28_tlj3l")
+
+[node name="Manage_Overworld" type="Node" parent="." unique_id=1418944577]
+script = ExtResource("9_loiqe")
+
+[node name="Manage_Underworld" type="Node" parent="Manage_Overworld" unique_id=1506386727]
+script = ExtResource("9_j70b7")
+
+[node name="Manage_BattleScene" type="Node" parent="Manage_Overworld" unique_id=634567623]
+script = ExtResource("12_2ishb")
+
+[node name="Manage_Party" type="Node" parent="." unique_id=1971283239]
+script = ExtResource("13_nthkh")
+
+[node name="Manage_Battle" type="Node" parent="." unique_id=894329970]
+script = ExtResource("11_jk8en")
+
+[node name="Manage_BattleMaze" type="Node" parent="." unique_id=1988581630]
+script = ExtResource("14_2ishb")
+
+[node name="Manage_BattleParty" type="Node" parent="." unique_id=2025865834]
+script = ExtResource("16_lva0d")
+
+[node name="Manage_Camera" type="Node" parent="." unique_id=1395107810]
+script = ExtResource("14_rsxx7")
+
+[node name="Manage_Environment" type="Node" parent="." unique_id=2077755892]
+script = ExtResource("16_xr8cv")
+
+[node name="Manage_Instantiation" type="Node" parent="." unique_id=1520666065]
+script = ExtResource("17_6vi18")
+
+[node name="Manage_Abilities" type="Node" parent="." unique_id=1860153587]
+script = ExtResource("18_nthkh")
+
+[node name="Manage_PlayerActionPawn" type="Node" parent="." unique_id=221958048]
+script = ExtResource("19_lva0d")
+
+[node name="Manage_Maze_Interactables" type="Node" parent="." unique_id=664003950]
+script = ExtResource("20_feik5")
+
+[node name="Manage_Ability_ProgramPath" type="Node" parent="." unique_id=1928688848]
+script = ExtResource("20_wyaxh")
+
+[node name="Manage_Ability_AutoNavigate" type="Node" parent="." unique_id=16602876]
+script = ExtResource("21_rw1yv")
+
+[node name="Manage_Ability_Navigate" type="Node" parent="." unique_id=746703142]
+script = ExtResource("22_euk55")
+
+[node name="Manage_Ability_FightBug" type="Node" parent="." unique_id=2138475712]
+script = ExtResource("25_kwimu")
+
+[node name="Manage_Events" type="Node" parent="." unique_id=1510515226]
+script = ExtResource("21_lkq5e")
+
+[node name="Manage_Dialogue" type="Node" parent="." unique_id=917638097]
+script = ExtResource("22_52316")
+
+[node name="Manage_InputDisplay" type="Node" parent="." unique_id=166950022]
+script = ExtResource("26_gnynh")
+
+[node name="Manage_Transitions" type="Node" parent="." unique_id=1207859]
+script = ExtResource("29_twh18")

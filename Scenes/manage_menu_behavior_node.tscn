@@ -31,6 +31,8 @@ theme_override_styles/panel = ExtResource("3_xjlht")
 layout_mode = 2
 theme_override_constants/separation = 36
 split_offsets = PackedInt32Array(276, 534, 792)
+dragging_enabled = false
+dragger_visibility = 1
 split_offset = 276
 
 [node name="Row1_MarginContainer" type="MarginContainer" parent="Menus_CanvasLayer/MarginContainer/Main_PanelContainer/Menu_VSplitContainer" unique_id=1673280906]

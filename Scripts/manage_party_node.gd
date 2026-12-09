@@ -13,6 +13,7 @@ enum CHARACTERS {
 
 enum CLASSES {
 	NONE,
+	Legend,
 	#Project_Manager,
 	Automation_Dev,
 	Backend_Dev,
@@ -39,6 +40,16 @@ enum ABILITY_CONTENT { ## Content
 	}
 
 const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
+	CLASSES.Legend: {
+		CLASS_CONTENT.ABILITY_LIST: {
+			Manage_Abilities.ABILITIES.Navigate:{
+				ABILITY_CONTENT.LIMIT: 9999,
+				ABILITY_CONTENT.TEXT: "meters remaining"},
+			Manage_Abilities.ABILITIES.Fight_Bug:{
+				ABILITY_CONTENT.LIMIT: 9999,
+				ABILITY_CONTENT.TEXT: "attack points left"},
+		},
+	},
 	#CLASSES.Project_Manager: {
 		#CLASS_CONTENT.ABILITY_LIST: {
 			#Manage_Abilities.ABILITIES.Optimize:{
@@ -140,6 +151,14 @@ var _party_data: Dictionary[CHARACTERS,Dictionary] = {
 	},
 }
 
+var _include_debug_classes: bool = false ## e.g. Legend
+const _DEBUG_CLASS_COUNT: int = 1
+
+func has_debug_classes() -> bool:
+	return _include_debug_classes
+func include_debug_classes() -> void:
+	_include_debug_classes = true
+
 func get_partymember_content_by_order(
 order:int, ## 1,2,3 or 5
 what:PARTY_CONTENT
@@ -163,7 +182,7 @@ what:PARTY_CONTENT
 		member_dictionary[what]
 		
 	return content
-
+	
 func get_class_data_content(
 which:CLASSES,
 what:CLASS_CONTENT,
@@ -210,19 +229,27 @@ what_content:ABILITY_CONTENT,
 						][what_content]
  
 func get_class_from_int(from:int) -> CLASSES:
+	var from_true_class_int: int = -1
+	
+	if has_debug_classes():
+		from_true_class_int = from
+	else:
+		from_true_class_int = from + _DEBUG_CLASS_COUNT
+		
 	var class_to_return: CLASSES = \
 		CLASSES.NONE
-	match from:
+	match from_true_class_int:
 		#1: class_to_return = CLASSES.Project_Manager
 		#2: class_to_return = CLASSES.Automation_Dev
 		#3: class_to_return = CLASSES.Backend_Dev
 		#4: class_to_return = CLASSES.Frontend_Dev
 		#5: class_to_return = CLASSES.Full_Stack_Dev
 		#6: class_to_return = CLASSES.Quality_Assurer
-		1: class_to_return = CLASSES.Automation_Dev
-		2: class_to_return = CLASSES.Backend_Dev
-		3: class_to_return = CLASSES.Frontend_Dev
-		4: class_to_return = CLASSES.Full_Stack_Dev
+		1: class_to_return = CLASSES.Legend
+		2: class_to_return = CLASSES.Automation_Dev
+		3: class_to_return = CLASSES.Backend_Dev
+		4: class_to_return = CLASSES.Frontend_Dev
+		5: class_to_return = CLASSES.Full_Stack_Dev
 	return class_to_return
 	
 func all_names_set() -> bool:

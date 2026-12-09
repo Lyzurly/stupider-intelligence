@@ -12,6 +12,8 @@
 theme = ExtResource("1_q5gpp")
 theme_override_constants/separation = 37
 split_offsets = PackedInt32Array(960)
+dragging_enabled = false
+dragger_visibility = 1
 split_offset = 960
 script = ExtResource("2_tts8k")
 

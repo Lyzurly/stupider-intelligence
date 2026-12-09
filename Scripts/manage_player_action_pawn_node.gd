@@ -18,9 +18,26 @@ enum STATES{
 var _current_maze_entrance_pos: Vector2 = \
 	Vector2(-100000,-100000)
 	
+var _current_action_pawn: ActionPawn
+	
 func _ready() -> void:
-	pass
+	_ready_connections()
 
+func _ready_connections() -> void:
+	Manage_Battle.ref.battle_ended.connect(
+		_on_battle_ended)
+
+func _on_battle_ended() -> void:
+	destroy_current_action_pawn()
+
+func destroy_current_action_pawn() -> void:
+	_current_action_pawn.destroy()
+	set_current_action_pawn(null)
+func set_current_action_pawn(pawn:ActionPawn) -> void:
+	_current_action_pawn = pawn
+func get_current_action_pawn() -> ActionPawn:
+	return _current_action_pawn
+	
 func get_current_maze_entrance_pos() -> Vector2:
 	return _current_maze_entrance_pos
 func set_current_maze_entrance_pos(

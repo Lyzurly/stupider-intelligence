@@ -6,6 +6,8 @@
 [node name="HSplitContainer" type="HSplitContainer" unique_id=660515239]
 theme_override_constants/separation = 37
 split_offsets = PackedInt32Array(562)
+dragging_enabled = false
+dragger_visibility = 1
 split_offset = 562
 script = ExtResource("1_qe2ie")
 

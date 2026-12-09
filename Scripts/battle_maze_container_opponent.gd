@@ -1,5 +1,5 @@
 class_name Battle_Maze_Container_Opponent extends Battle_Maze_Container
-
+	
 func _ready_instance() -> void:
 	pass
 

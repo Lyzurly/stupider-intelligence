@@ -14,12 +14,25 @@ const _BATTLE_MAZE_CANVASLAYER_SCENE: PackedScene = preload("uid://bdbb2t05dc1t0
 const _BATTLE_MENU_CANVASLAYER_SCENE: PackedScene = preload("uid://dhswb6bqy7pko")
 
 var _current_scene: PackedScene
+var _current_maze_canvaslayer: CanvasLayer
+var _current_menu_canvaslayer: CanvasLayer
 
 func _ready_instance() -> void:
 	pass
 
 func _my_type() -> LEVEL_TYPES:
 	return LEVEL_TYPES.BATTLE_SCENE
+	
+func destroy_battle_canvaslayers() -> void:
+	assert(
+		_current_maze_canvaslayer \
+		and _current_menu_canvaslayer,
+	"Whoa um ok so why we destroyin nuffin m8"
+		)
+	_current_maze_canvaslayer.queue_free()
+	_current_menu_canvaslayer.queue_free()
+	_current_maze_canvaslayer = null
+	_current_menu_canvaslayer = null
 
 func switch() -> void:
 	var current: PackedScene = \
@@ -34,22 +47,23 @@ func switch() -> void:
 	
 	_set_current_scene(current)
 	
-	var menu_canvaslayer: CanvasLayer = \
+	_current_menu_canvaslayer = \
 		Manage_Instantiation.ref.instantiate_something(
 			_BATTLE_MENU_CANVASLAYER_SCENE,
 			Manage_Instantiation.INSTANCES.BATTLE_MENU)
-	if menu_canvaslayer:
-		add_child(menu_canvaslayer)
+	
+	if _current_menu_canvaslayer:
+		add_child(_current_menu_canvaslayer)
 
 func get_current_scene() -> PackedScene:
 	return _current_scene
 
 func load_maze_canvaslayer() -> void:
 	Manage_BattleMaze.ref.generate_mazes()
-	var maze_canvaslayer: CanvasLayer = \
+	_current_maze_canvaslayer = \
 		Manage_Instantiation.ref.instantiate_something(
 			_BATTLE_MAZE_CANVASLAYER_SCENE)
-	add_child(maze_canvaslayer)
+	add_child(_current_maze_canvaslayer)
 	
 	await get_tree().process_frame
 	mazes_generated.emit()

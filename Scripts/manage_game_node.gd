@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func is_state(which:STATES) -> bool:
 	return which == _state
-func is_previous_state(which:STATES) -> bool:
+func was_previously_state(which:STATES) -> bool:
 	return which == _previous_state
 
 func change_state(to:STATES) -> bool:

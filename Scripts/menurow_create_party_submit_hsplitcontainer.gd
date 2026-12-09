@@ -19,7 +19,10 @@ func _on_a_create_party_property_set() -> void:
 		Manage_Party.ref.all_classes_chosen() \
 		and	Manage_Party.ref.all_names_set()
 	
-	_button_start.disabled = not can_start
+	if can_start:
+		_button_start.disabled = false
+	else:
+		_button_start.disabled = true
 		
 	
 func _on_start_pressed() -> void:

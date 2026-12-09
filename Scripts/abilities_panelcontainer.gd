@@ -9,6 +9,8 @@ enum STATES {
 
 @onready var _char_name_label: Label = %CharName_Label
 
+@onready var _end_turn_button: Button = %EndTurn_Button
+
 @onready var _execute_ability_container: MarginContainer = %ExecuteAbility_MarginContainer
 @onready var _ability_list_container: MarginContainer = %AbilityList_MarginContainer
 
@@ -22,11 +24,13 @@ enum STATES {
 
 var _last_ability_button: Button
 
-
 func _ready() -> void:
 	_ready_connections()
 
 func _ready_connections() -> void:
+	_end_turn_button.pressed.connect(
+		_on_end_turn_pressed)
+	
 	_abil_1_button.pressed.connect(
 		_on_abil_1_pressed.bind(
 			_abil_1_button)
@@ -71,8 +75,9 @@ func _on_execute() -> void:
 	print("Pressed ",ability_button_text)
 	var enumified_abil_name: String = \
 		_last_ability_button.text.replace(" ","_")
-	Manage_Abilities.ref.set_current_by_string(
+	Manage_Abilities.ref.on_ability_executed(
 		enumified_abil_name)
+		
 	
 	var current_ability: Manage_Abilities.ABILITIES = \
 		Manage_Abilities.ref.get_current()
@@ -152,3 +157,6 @@ func _on_abil_3_pressed(button:Button) -> void:
 func _on_abil_4_pressed(button:Button) -> void:
 	if button:
 		_on_abil_pressed(button)
+
+func _on_end_turn_pressed() -> void:
+	Manage_Abilities.ref.end_turn.emit()

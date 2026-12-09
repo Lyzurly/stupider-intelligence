@@ -11,10 +11,10 @@ script = ExtResource("1_baykh")
 transform = Transform3D(0.6946584, 0, 0.7193398, 0, 1, 0, -0.7193398, 0, 0.6946584, -0.754, 0.816, -0.306)
 
 [node name="Battle_PlayerTeam" parent="Battle_Positioner" unique_id=1274172338 instance=ExtResource("2_xqv0m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.052002, 0, 3.1399999)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 0, -2.2)
 
 [node name="Battle_OpponentTeam" parent="Battle_Positioner" unique_id=1571922752 instance=ExtResource("3_kheqs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.461998, 0, 3.156001)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.3, 0, 2.2)
 
 [node name="Player_DirectionalLight3D" type="DirectionalLight3D" parent="Battle_Positioner" unique_id=2121988167]
 transform = Transform3D(0.955793, 0.29404032, -5.4793405e-09, -0.21364224, 0.69445497, 0.68708754, 0.20203142, -0.6567134, 0.7265747, 0, 0, 0)

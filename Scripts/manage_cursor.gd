@@ -1,0 +1,124 @@
+class_name Manage_Cursor extends Node
+static var ref: Manage_Cursor
+func _init() -> void:
+	ref = self
+	
+var _currently_via: Hoverable_CanvasItem = null
+var _currently_hovering: HOVERING = HOVERING.NOTHING	
+enum HOVERING {
+	NOTHING,
+	LOWER_BATTLE_MENU,
+	OPPONENT_MAZE,
+	PLAYER_MAZE,
+	}
+	
+var _carrying_what: CanvasItem
+
+func _physics_process(_delta: float) -> void:
+	_physics_process_monitor_hover_state()
+	_physics_process_keep_carrying()
+	
+func _physics_process_monitor_hover_state() -> void:
+	if not _currently_via:
+		return
+	if not _currently_via.get_my_hover_state() \
+	== _currently_hovering:
+		change_hover_state(HOVERING.NOTHING,null)
+
+func _physics_process_keep_carrying() -> void:
+	if is_carrying():
+		var what: CanvasItem = get_what_is_carried()
+		what.global_position = what.get_global_mouse_position()
+
+func is_hover_state(which:HOVERING) -> bool:
+	return _currently_hovering == which
+func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
+	var change_approved: bool = true
+	
+	match to:
+		HOVERING.NOTHING:
+			change_approved = _check_nothing()
+		HOVERING.LOWER_BATTLE_MENU:
+			change_approved = _check_lower_battle_menu()
+		HOVERING.OPPONENT_MAZE:
+			change_approved = _check_opponent_maze()
+		HOVERING.PLAYER_MAZE:
+			change_approved = _check_player_maze()
+	
+	if change_approved:
+		_currently_via = via
+		match to:
+			HOVERING.NOTHING:
+				_on_nothing()
+				_currently_via = null
+			HOVERING.LOWER_BATTLE_MENU:
+				_on_lower_battle_menu()
+			HOVERING.OPPONENT_MAZE:
+				_on_opponent_maze()
+			HOVERING.PLAYER_MAZE:
+				_on_player_maze()
+		_currently_hovering = to
+		print("HOVER STATE: ",HOVERING.find_key(_currently_hovering))
+		
+	if is_carrying() \
+	and not is_hover_state(HOVERING.PLAYER_MAZE):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+		
+func is_carrying() -> bool:
+	return is_instance_valid(_carrying_what)
+	
+func get_what_is_carried() -> CanvasItem:
+	return _carrying_what
+	
+func set_what_to_carry(indeed:bool,what:CanvasItem) -> void:
+	if indeed:
+		_carrying_what = what 
+	else:
+		if what == _carrying_what:
+			_carrying_what = null
+
+func is_inside_hoverable(hoverable:Hoverable_CanvasItem) -> bool:
+	var mouse_position: Vector2 = hoverable.get_local_mouse_position()
+	
+	var hoverable_rect: Rect2 = \
+		hoverable.get_my_rectangle()
+	var abs_rect: Rect2 = \
+		Rect2(
+			hoverable_rect.position,
+			hoverable_rect.size
+			)
+		
+	print("\n",hoverable.name,"\n",abs_rect,"\nat ",mouse_position,"?")
+	return abs_rect.has_point(mouse_position)
+	
+	
+
+func _check_nothing() -> bool:
+	if is_hover_state(HOVERING.NOTHING):
+		return false
+	return true
+func _on_nothing() -> void:
+	pass
+
+func _check_lower_battle_menu() -> bool:
+	if is_hover_state(HOVERING.LOWER_BATTLE_MENU):
+		return false
+	return true
+func _on_lower_battle_menu() -> void:
+	pass
+	
+func _check_opponent_maze() -> bool:
+	if is_hover_state(HOVERING.OPPONENT_MAZE):
+		return false
+	return true
+func _on_opponent_maze() -> void:
+	pass
+	
+func _check_player_maze() -> bool:
+	if is_hover_state(HOVERING.PLAYER_MAZE):
+		return false
+	return true
+func _on_player_maze() -> void:
+	if is_carrying():
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN

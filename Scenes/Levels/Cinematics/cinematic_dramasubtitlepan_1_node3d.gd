@@ -7,9 +7,9 @@ func _my_length() -> float:
 	return 14.
 
 func _my_top_subtitle_text() -> String:
-	return "For thousands of years, humans have"
+	return "For thousands of years,"
 func _my_bottom_subtitle_text() -> String:
-	return "driven their own destiny..."
+	return "humanity controlled its destiny..."
 
 func _on_cinematic_end() -> void:
 	Manage_Cinematics.ref.switch(

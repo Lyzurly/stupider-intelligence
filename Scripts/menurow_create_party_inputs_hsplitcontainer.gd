@@ -14,6 +14,8 @@
 @abstract func _on_class1_chosen(id:int) -> void
 @abstract func _on_class2_chosen(id:int) -> void
 
+var _has_debug_classes:bool = false
+
 func _ready() -> void:
 	_ready_class_lists()
 	_ready_connections()
@@ -33,6 +35,9 @@ func _ready_connections() -> void:
 	_class2_dropdown().item_selected.connect(_on_any_input_used)
 	
 func _ready_class_lists() -> void:
+	if Manage_Party.ref.has_debug_classes():
+		_has_debug_classes = true
+		
 	for class_string: String in \
 	Manage_Party.CLASSES.keys():
 		var string_to_add: String = class_string
@@ -41,6 +46,9 @@ func _ready_class_lists() -> void:
 		
 		if class_string == "NONE":
 			string_to_add = "Choose class..."
+		elif class_string == "Legend" \
+		and not _has_debug_classes:
+			continue
 			
 		_class1_dropdown().add_item(string_to_add)
 		_class2_dropdown().add_item(string_to_add)

@@ -7,6 +7,8 @@
 theme = ExtResource("1_bh1d7")
 theme_override_constants/separation = 37
 split_offsets = PackedInt32Array(562)
+dragging_enabled = false
+dragger_visibility = 1
 split_offset = 562
 
 [node name="MenuBox_Title" parent="." unique_id=724700207 instance=ExtResource("1_lmw6s")]

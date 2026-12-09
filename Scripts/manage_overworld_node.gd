@@ -8,6 +8,7 @@ enum OVERWORLDS {
 	OW1,OW2,OW3,OW4,OW5}
 var _next: OVERWORLDS = OVERWORLDS.NONE
 var _current: OVERWORLDS = OVERWORLDS.NONE
+var _previous: OVERWORLDS = OVERWORLDS.NONE
 
 var _data: Dictionary[OVERWORLDS,Dictionary] = {
 	OVERWORLDS.NONE:{},
@@ -58,7 +59,9 @@ func _my_type() -> LEVEL_TYPES:
 func try_switch(to:OVERWORLDS) -> void:
 	if not _next == OVERWORLDS.NONE:
 		return
-	if _current == to:
+	if _current == to \
+	and Manage_Game.ref.is_state(
+	Manage_Game.STATES.WALKING):
 		return
 	_set_next(to)
 	Manage_Walking.ref.change_state(
@@ -77,9 +80,15 @@ func _set_next(to:OVERWORLDS) -> void:
 	
 func get_current() -> OVERWORLDS:
 	return _current
+
+func get_previous() -> OVERWORLDS:
+	assert(_previous == OVERWORLDS.NONE,
+		"Wow um u tryna switch to previous but aint no previous lmao WOT")
+	return _previous
 	
 func _set_current(to:OVERWORLDS) -> void:
 	_next = OVERWORLDS.NONE
+	_previous = _current
 	_current = to
 	
 func get_environment(of:OVERWORLDS) -> PackedScene:

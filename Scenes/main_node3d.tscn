@@ -37,7 +37,7 @@ script = ExtResource("2_y01mb")
 transform = Transform3D(0.99990255, -0.0030695323, 0.013620589, 0, 0.97553456, 0.21984622, -0.013962179, -0.21982479, 0.9754395, -0.012, 7.19, 59.164)
 projection = 1
 fov = 41.6
-size = 22.131
+size = 25.0
 near = 0.001
 script = ExtResource("2_0gcre")
 

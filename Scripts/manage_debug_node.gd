@@ -18,3 +18,7 @@ func _on_pressed_key(pressed: Key) -> void:
 	if pressed == KEY_BACKSLASH:
 		Manage_Overworld.ref.try_switch(
 			Manage_Overworld.OVERWORLDS.STORYFLOW)
+	elif pressed == KEY_QUOTELEFT \
+	and not Manage_Menus.ref.is_state(
+	Manage_Menus.STATES.CREATE_PARTY):
+		Manage_Party.ref.include_debug_classes()

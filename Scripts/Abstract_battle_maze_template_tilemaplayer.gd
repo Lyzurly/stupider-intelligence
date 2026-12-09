@@ -13,6 +13,14 @@ var _current_seg_unique: Node2D
 @onready var _template_t1: Battle_Maze_Template = %BattleMazeTemplate_T1_TileMapLayer
 @onready var _template_t2: Battle_Maze_Template = %BattleMazeTemplate_T2_TileMapLayer
 
+var _who_controls_me: Battle_Maze_Container.WHO_CONTROLS = \
+	Battle_Maze_Container.WHO_CONTROLS.NONE
+
+func _get_who_controls() -> Battle_Maze_Container.WHO_CONTROLS:
+	return _who_controls_me
+func set_who_controls(to:Battle_Maze_Container.WHO_CONTROLS) -> void:
+	_who_controls_me = to
+
 func _ready() -> void:
 	_ready_segments()
 	#add_to_group(_NAV_REGION_SOURCE_GROUP)

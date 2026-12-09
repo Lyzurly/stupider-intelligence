@@ -7,6 +7,8 @@
 offset_right = 894.0
 offset_bottom = 112.0
 split_offsets = PackedInt32Array(0, 0, 0)
+dragging_enabled = false
+dragger_visibility = 1
 
 [node name="UI-Menus_Box_MarginContainer" parent="." unique_id=724700207 instance=ExtResource("1_yy6nj")]
 modulate = Color(1, 1, 1, 0)

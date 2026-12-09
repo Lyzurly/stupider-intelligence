@@ -1,0 +1,10 @@
+extends Hoverable_CanvasItem
+
+func _my_hover_state() -> Manage_Cursor.HOVERING:
+	return Manage_Cursor.HOVERING.OPPONENT_MAZE
+	
+func _my_rectangle() -> Rect2:
+	return Rect2(Vector2.ZERO, self.size)
+	
+func _physics_process_instance(_delta:float):
+	pass

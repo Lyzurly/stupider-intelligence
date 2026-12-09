@@ -1,4 +1,17 @@
-extends Node3D
+class_name Battle_PlayerTeam extends Node3D
+static var ref: Battle_PlayerTeam
+func _init() -> void:
+	ref = self
+	
+const _CURRENT_POSX: float = -1.3
+const _WAITING_POSX: float = 0.
+const _DEAD_POSX: float = 1.
+
+
+@onready var _player1: Node3D = %Player1_MeshContainer
+@onready var _player2: Node3D = %Player2_MeshContainer2
+@onready var _player3: Node3D = %Player3_MeshContainer3
+@onready var _player4: Node3D = %Player4_MeshContainer4
 
 @onready var _slot1_name_label: Label3D = %Char1Name_Label3D
 @onready var _slot2_name_label: Label3D = %Char2Name_Label3D
@@ -33,3 +46,53 @@ func _ready_char_names() -> void:
 				charname
 			4: _slot4_name_label.text = \
 				charname
+
+func set_current_attacker(
+to_char: Manage_Party.CHARACTERS,
+to_char_of_order: int
+) -> void:
+	var current_player: Node3D
+	match to_char_of_order:
+		1:
+			current_player = _player1
+		2:
+			current_player = _player2
+		3:
+			current_player = _player3
+		4:
+			current_player = _player4
+	
+	var party_data: Dictionary[Manage_Party.CHARACTERS,Dictionary] = \
+		Manage_Party.ref.get_party_data()
+	var all_players: Array[Node3D] = [
+		_player1,_player2,_player3,_player4
+		]
+	for player in all_players:
+		var player_is_alive: int = \
+			party_data[to_char][
+			Manage_Party.PARTY_CONTENT.ALIVE]
+		if player_is_alive:
+			player.position.x = _WAITING_POSX
+		else:
+			player.position.x = _DEAD_POSX
+			
+	current_player.position.x = _CURRENT_POSX
+	
+	var all_nametags: Array[Label3D] = [
+		_slot1_name_label,_slot2_name_label,
+		_slot3_name_label,_slot4_name_label
+		]
+	var order_for_current: int = to_char_of_order - 1
+	for i in all_nametags.size():
+		var current_nametag:Label3D = all_nametags[i]
+		if current_nametag == all_nametags[order_for_current]:
+			current_nametag.visible = true
+		else:
+			current_nametag.visible = false
+	
+	
+func _change_formation(to:Array[Vector3]) -> void:
+	_player1.global_position = to[0]
+	_player2.global_position = to[1]
+	_player3.global_position = to[2]
+	_player4.global_position = to[3]

@@ -6,6 +6,7 @@ func _init() -> void:
 signal battle_ended
 	
 var _state: STATES = STATES.NONE
+var _previous_state: STATES = STATES.NONE
 enum STATES{
 	NONE,
 	INTRO,
@@ -19,6 +20,8 @@ func _ready() -> void:
 	
 func is_state(which:STATES) -> bool:
 	return which == _state
+func was_previously_state(which:STATES) -> bool:
+	return which == _previous_state
 
 func change_state(to:STATES) -> bool:
 	var change_approved: bool = true
@@ -62,7 +65,21 @@ func change_state(to:STATES) -> bool:
 				_on_won()
 			STATES.LOST:
 				_on_lost()
+		_previous_state = _state
 		_state = to
+		
+		match to:
+			STATES.NONE:
+				_after_none(_previous_state)
+			STATES.INTRO:
+				_after_intro()
+			STATES.GAMEPLAY:
+				_after_gameplay()
+			STATES.WON:
+				_after_won()
+			STATES.LOST:
+				_after_lost()
+		
 		print("BATTLE STATE: ",STATES.find_key(_state))
 	else:
 		print("REJECTED: BATTLE STATE: ",STATES.find_key(_state))
@@ -73,18 +90,25 @@ func _check_none() -> bool:
 	return true
 func _on_none() -> void:
 	pass
+func _after_none(previous:STATES) -> void:
+	if not previous == STATES.NONE:
+		Manage_BattleScene.ref.destroy_battle_canvaslayers()
 
 func _check_intro() -> bool:
 	return true
 func _on_intro() -> void:
 	Level_Container.ref.show_if_needed()
 	Battle_Menu.ref.show_menu(STATES.INTRO)
+func _after_intro() -> void:
+	pass
 	
 func _check_gameplay() -> bool:
 	return true
 func _on_gameplay() -> void:
 	Battle_Menu.ref.show_menu(STATES.GAMEPLAY)
 	Manage_BattleScene.ref.load_maze_canvaslayer()
+func _after_gameplay() -> void:
+	pass
 	
 func _check_won() -> bool:
 	return true
@@ -93,6 +117,9 @@ func _on_won() -> void:
 		Manage_Party.CHARACTERS.NONE)
 	battle_ended.emit()
 	Battle_Menu.ref.show_menu(STATES.WON)
+func _after_won() -> void:
+	Manage_Transitions.ref.set_won_or_lost(
+		Manage_Battle.STATES.WON)
 
 func _check_lost() -> bool:
 	return true
@@ -101,3 +128,6 @@ func _on_lost() -> void:
 		Manage_Party.CHARACTERS.NONE)
 	battle_ended.emit()
 	Battle_Menu.ref.show_menu(STATES.LOST)
+func _after_lost() -> void:
+	Manage_Transitions.ref.set_won_or_lost(
+		Manage_Battle.STATES.LOST)

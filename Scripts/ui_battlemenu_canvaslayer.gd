@@ -142,10 +142,10 @@ func _on_lost(do_show:bool = true) -> void:
 	print("you lost")
 	print_stack()
 		
-	await get_tree().create_timer(10.).timeout
-	get_tree().reload_current_scene()
-		
 func on_last_attacker_finished() -> void:
+	if not Manage_Battle.ref.is_state(
+	Manage_Battle.STATES.GAMEPLAY):
+		return
 	Manage_Party.ref.set_party_data_content(
 		Manage_BattleParty.ref.get_current_attacker(),
 		Manage_Party.PARTY_CONTENT.ATTACKED_THIS_ROUND,
@@ -207,10 +207,14 @@ func prepare_next_player_attacker() -> void:
 		print("Considering setting CURRENT attacker to next attacker: ",
 				Manage_Party.CHARACTERS.find_key(next_attacker))
 		Manage_BattleParty.ref.set_current_attacker(next_attacker)
+		Battle_PlayerTeam.ref.set_current_attacker(
+			next_attacker,next_attacker_order)
 		
+		Manage_Abilities.ref.set_current_class(
+			next_attacker_class)
 		_abilities_container.update_current_attacker_name(next_attacker_name)
-		_abilities_container.update_current_attacker_class(next_attacker_class)	
-					
+		_abilities_container.update_current_attacker_class(next_attacker_class)
+		
 		assert(not next_attacker_order == INF_ORDER,
 		"Uh oh you didn't find the order of the next attacker, is everyone dead lmao?")
 	
@@ -223,8 +227,4 @@ func prepare_next_player_attacker() -> void:
 		
 		#next_player_attacker_ready.emit(
 			#next_attacker_name,next_attacker_class)
-			
 		
-		
-				
-#endregion --------------------------------------------

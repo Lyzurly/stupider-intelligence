@@ -1,4 +1,4 @@
-class_name Manage_Ability_ProgramPath extends Node
+class_name Manage_Ability_ProgramPath extends Manage_Ability
 static var ref: Manage_Ability_ProgramPath
 func _init() -> void:
 	ref = self
@@ -8,30 +8,18 @@ signal programming(arrow:Programmed_Arrow)
 const _PROGRAM_ARROW: PackedScene = preload("uid://b3c4jeosh1njc")
 var _current_arrow: Programmed_Arrow
 
-var _is_programming: bool = false
 var _programming_ready: bool = false
 
 var _all_arrows: Array[Programmed_Arrow] = []
 
-func _ready() -> void:
-	_ready_connections()
-
-func _ready_connections() -> void:
-	Manage_Abilities.ref.ability_chosen.connect(_on_ability_chosen)
-	Manage_Battle.ref.battle_ended.connect(_on_battle_ended)
+func _ready_instance() -> void:
+	pass
+	
+func _physics_process_instance(_delta:float) -> void:
+	pass
 	
 func get_current_arrow() -> Programmed_Arrow:
 	return _current_arrow
-
-func change_state(indeed_programming:bool) -> void:
-	_is_programming = indeed_programming
-	if _is_programming:
-		_on_is_programming()
-	else:
-		_on_is_not_programming()
-
-func is_programming() -> bool:
-	return _is_programming
 	
 func get_arrows() -> Array[Programmed_Arrow]:
 	return _all_arrows
@@ -63,17 +51,28 @@ func give_player_an_arrow() -> void:
 	
 	programming.emit(arrow)
 	
-func _on_ability_chosen(ability:Manage_Abilities.ABILITIES) -> void:
+func _on_instance_ability_chosen(
+ability:Manage_Abilities.ABILITIES,
+_of_class:Manage_Party.CLASSES
+) -> void:
 	if ability == Manage_Abilities.ABILITIES.Program_Path:
 		change_state(true)
 
-func _on_is_programming() -> void:
+func _on_instance_is_doing() -> void:
 	give_player_an_arrow()
 	
-func _on_is_not_programming() -> void:
+func _on_instance_is_not_doing() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 	_current_arrow = null
 
-func _on_battle_ended() -> void:
+func _on_instance_battle_ended() -> void:
 	_reset_arrows_log()
+
+func _on_instance_end_turn() -> void:
+	if not _is_doing:
+		return
+	print("Programming complete!")
+	Manage_Ability_ProgramPath.ref.change_state(false)
+	Manage_Abilities.ref.ability_ended.emit(
+		Manage_Abilities.ABILITIES.Program_Path)

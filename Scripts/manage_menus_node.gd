@@ -78,7 +78,7 @@ func _check_main() -> bool:
 	if Manage_Game.ref.is_state(
 	Manage_Game.STATES.NONE) \
 	and \
-	Manage_Game.ref.is_previous_state(
+	Manage_Game.ref.was_previously_state(
 	Manage_Game.STATES.NONE):
 		approved = true
 	else:
@@ -111,7 +111,7 @@ func _check_pause() -> bool:
 	if Manage_Game.ref.is_state(
 	Manage_Game.STATES.MENUS) \
 	and \
-	Manage_Game.ref.is_previous_state(
+	Manage_Game.ref.was_previously_state(
 	Manage_Game.STATES.WALKING):
 		Manage_Walking.ref.change_to_previous()
 
