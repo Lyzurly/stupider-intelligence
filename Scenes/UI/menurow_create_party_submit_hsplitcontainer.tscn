@@ -17,17 +17,27 @@ layout_mode = 2
 
 [node name="MenuBox_Buttons_MarginContainer" parent="." unique_id=1613613025 instance=ExtResource("2_74hi0")]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Label" parent="MenuBox_Buttons_MarginContainer/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(1613613025, 110614071) index="0" unique_id=433706068]
 visible = false
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MenuBox_Buttons_MarginContainer/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(1613613025, 110614071) index="1" unique_id=1117278404]
+[node name="HSplitContainer" type="HSplitContainer" parent="MenuBox_Buttons_MarginContainer/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(1613613025, 110614071) index="1" unique_id=2080412548]
 layout_mode = 2
-alignment = 2
+dragging_enabled = false
+dragger_visibility = 2
 
-[node name="StartGame_Button" type="Button" parent="MenuBox_Buttons_MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1259020077]
+[node name="Randomize_Button" type="Button" parent="MenuBox_Buttons_MarginContainer/PanelContainer/MarginContainer/HSplitContainer" unique_id=558423479]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Button_Menus1"
+text = "Randomize"
+
+[node name="StartGame_Button" type="Button" parent="MenuBox_Buttons_MarginContainer/PanelContainer/MarginContainer/HSplitContainer" unique_id=1259020077]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"Button_Menus1"
 text = "Start Game"
 

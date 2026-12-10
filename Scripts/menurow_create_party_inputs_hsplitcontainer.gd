@@ -22,6 +22,8 @@ func _ready() -> void:
 	_ready_instance()
 
 func _ready_connections() -> void:
+	Manage_Party.ref.randomize_party.connect(_on_randomize_party)
+	
 	_name1_textbox().text_changed.connect(_on_name1_changed)
 	_name1_textbox().text_changed.connect(_on_any_input_used)
 	
@@ -53,5 +55,24 @@ func _ready_class_lists() -> void:
 		_class1_dropdown().add_item(string_to_add)
 		_class2_dropdown().add_item(string_to_add)
 	
-func _on_any_input_used(_doesnt_matter:Variant) -> void:
+func _on_any_input_used(_doesnt_matter:Variant=666) -> void:
 	Manage_MenuBehavior.ref.a_create_party_property_was_set.emit()
+
+func _on_randomize_party() -> void:
+	var names_list = Manage_Party.ref.get_random_names()
+	var name1: String = names_list.pop_front()
+	var name2: String = names_list.pop_front()
+	_name1_textbox().text = name1
+	_name2_textbox().text = name2
+	_on_name1_changed(name1)
+	_on_name2_changed(name2)
+	
+	var class_count: int = _class1_dropdown().item_count
+	var class1: int = randi_range(1,class_count-1)
+	var class2: int = randi_range(1,class_count-1)
+	_class1_dropdown().select(class1)
+	_class2_dropdown().select(class2)
+	_on_class1_chosen(class1)
+	_on_class2_chosen(class2)
+
+	_on_any_input_used()

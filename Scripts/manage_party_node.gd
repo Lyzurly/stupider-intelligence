@@ -2,6 +2,16 @@ class_name Manage_Party extends Node
 static var ref: Manage_Party
 func _init() -> void:
 	ref = self
+
+@warning_ignore_start("unused_signal")
+signal randomize_party
+@warning_ignore_restore("unused_signal")
+
+var _random_names_list: Array[String] = ["Bilal","Kelly","Yorsena","Falerin","Piloo","Zkeh","Qwi"]
+func get_random_names() -> Array[String]:
+	var new_list:Array[String] = _random_names_list.duplicate()
+	new_list.shuffle()
+	return new_list
 	
 enum CHARACTERS {
 	NONE,
