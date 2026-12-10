@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c8njoybbabm3s"]
 
 [ext_resource type="TileSet" uid="uid://cp42l26td7fs6" path="res://Tilesets/maze_tile_set_1.tres" id="1_2koyt"]
-[ext_resource type="PackedScene" uid="uid://clo8np1oe36mc" path="res://Scenes/Mazes/Stencils/battle_maze_unique-T1_stencil.tscn" id="2_54bbp"]
+[ext_resource type="PackedScene" uid="uid://clo8np1oe36mc" path="res://Scenes/Mazes/Stencils/mazesegment_unique-T1_stencil.tscn" id="2_54bbp"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_kqjpo"]
 vertices = PackedVector2Array(-10, 1294, -102, 1294, -102, 1210, -10, 1210, 394, 778, 486, 778, 486, 806, 422, 806, 394, 826, 422, 874, 486, 874, 486, 902, 422, 902, 422, 1066, 486, 1066, 486, 1142, 394, 1142, 394, 1046, 422, 1018, 326, 1018, 326, 1046, 202, 854, 106, 854, 106, 806, 230, 778, 38, 806, 38, 854, -10, 854, 10, 826, 58, 1018, 58, 922, 134, 922, 106, 1046, 86, 1190, 86, 1294, 58, 1294, 58, 1190, 10, 1190, 10, 1142, 106, 1114, -102, 1142, -102, 1114, 134, 1190, -102, 1046, -10, 1018, -102, 1018, -38, 1018, -38, 854, -102, 854, -102, 778, -58, 826, -58, 778, 10, 778, 230, 1114, 202, 1142, 326, 1142, 298, 1114, 298, 922, 326, 950, 394, 922, 422, 950, 394, 854, 326, 826, 298, 854, 298, 722, 326, 722, 486, 1294, 154, 1294, 154, 1210, 486, 1210)

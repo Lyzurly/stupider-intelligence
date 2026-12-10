@@ -9,5 +9,11 @@ func _my_log_type() -> Manage_Maze_Interactables.LOGS:
 func _my_sprite() -> Sprite2D:
 	return %Bug_Sprite2D
 
-func _on_instance_hovered(_indeed:bool) -> void:
-	pass
+func _on_instance_hovered(indeed:bool) -> void:
+	print(indeed,": Battle bug ",self.name," is hovered")
+	var animation: Maze_Interactable_Animation = \
+		%Maze_Interactable_Animation_Node2D
+	animation.play_animation(
+		indeed,
+		Maze_Interactable_Animation.ANIMATIONS.hoverpulse)
+		

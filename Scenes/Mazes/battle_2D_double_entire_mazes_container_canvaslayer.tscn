@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bdbb2t05dc1t0"]
 
-[ext_resource type="PackedScene" uid="uid://clj03hj7bgd38" path="res://Scenes/battle_maze_container_node2d.tscn" id="1_xx23h"]
-[ext_resource type="Script" uid="uid://dg7p3ucan4dgk" path="res://Scripts/battle_maze_container_player.gd" id="2_7xvpn"]
-[ext_resource type="Script" uid="uid://e0h1pfe30f0g" path="res://Scripts/battle_maze_container_opponent.gd" id="3_iq0vx"]
+[ext_resource type="PackedScene" uid="uid://clj03hj7bgd38" path="res://Scenes/battle_2D_single_entire_maze_gameplay_container_node2d.tscn" id="1_i31xd"]
+[ext_resource type="Script" uid="uid://dg7p3ucan4dgk" path="res://Scripts/battle_maze_container_player.gd" id="2_1fyqx"]
+[ext_resource type="Script" uid="uid://e0h1pfe30f0g" path="res://Scripts/battle_maze_container_opponent.gd" id="3_3l6ix"]
 
 [node name="Mazes_CanvasLayer" type="CanvasLayer" unique_id=2054057621]
 
@@ -26,8 +26,8 @@ handle_input_locally = false
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="BattleMaze_Container_Player_Node2D" parent="Mazes_MarginContainer/SubViewportContainer/SubViewport" unique_id=599702001 instance=ExtResource("1_xx23h")]
-script = ExtResource("2_7xvpn")
+[node name="BattleMaze_Container_Player_Node2D" parent="Mazes_MarginContainer/SubViewportContainer/SubViewport" unique_id=599702001 instance=ExtResource("1_i31xd")]
+script = ExtResource("2_1fyqx")
 
 [node name="SubViewportContainer2" type="SubViewportContainer" parent="Mazes_MarginContainer" unique_id=1021971595]
 layout_mode = 2
@@ -40,5 +40,5 @@ handle_input_locally = false
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="BattleMaze_Container_Opponent_Node2D" parent="Mazes_MarginContainer/SubViewportContainer2/SubViewport" unique_id=546412035 instance=ExtResource("1_xx23h")]
-script = ExtResource("3_iq0vx")
+[node name="BattleMaze_Container_Opponent_Node2D" parent="Mazes_MarginContainer/SubViewportContainer2/SubViewport" unique_id=546412035 instance=ExtResource("1_i31xd")]
+script = ExtResource("3_3l6ix")

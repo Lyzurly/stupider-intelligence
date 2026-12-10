@@ -27,6 +27,10 @@ func _ready_logs() -> void:
 		true,self,_my_log_type())
 
 func _physics_process(_delta: float) -> void:
+	if not Manage_Cursor.ref.is_hover_state(
+		Manage_Cursor.HOVERING.PLAYER_MAZE
+	):
+		return
 	if _is_hovered:
 		var mouse_pos: Vector2 = \
 			get_local_mouse_position()
@@ -36,7 +40,9 @@ func _physics_process(_delta: float) -> void:
 			print("Maze_Interactable ",self.name," is no longer hovered!")
 
 func _on_hovered(indeed:bool) -> void:
-	Manage_Maze_Interactables.ref.set_hovered_interactable(indeed,self)
+	Manage_Maze_Interactables.ref.set_hovered_interactable(
+		indeed,self)
+	print("Hovering interactable ",self)
 	_on_instance_hovered(indeed)
 
 func get_sprite() -> Sprite2D:
@@ -44,3 +50,4 @@ func get_sprite() -> Sprite2D:
 	
 func set_as_hovered(indeed:bool) -> void:
 	_is_hovered = indeed
+	_on_hovered(true)

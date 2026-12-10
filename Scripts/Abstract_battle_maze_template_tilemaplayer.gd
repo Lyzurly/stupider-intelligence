@@ -18,8 +18,8 @@ var _who_controls_me: Battle_Maze_Container.WHO_CONTROLS = \
 
 func _get_who_controls() -> Battle_Maze_Container.WHO_CONTROLS:
 	return _who_controls_me
-func set_who_controls(to:Battle_Maze_Container.WHO_CONTROLS) -> void:
-	_who_controls_me = to
+#func set_who_controls(to:Battle_Maze_Container.WHO_CONTROLS) -> void:
+	#_who_controls_me = to
 
 func _ready() -> void:
 	_ready_segments()

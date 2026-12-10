@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d2672tsns0pfy"]
+
+[ext_resource type="Script" uid="uid://dmqj5ug0whndk" path="res://Scripts/battle_container_level_node3d.gd" id="1_31ysp"]
+[ext_resource type="PackedScene" uid="uid://7yrnqwmwyunv" path="res://Scenes/battle_3D_single_teamcontainer_player_node3d.tscn" id="2_sq3uh"]
+[ext_resource type="PackedScene" uid="uid://bdiwgpy5rlufb" path="res://Scenes/battle_3D_single_teamcontainer_opponent_node3d.tscn" id="3_btcf2"]
+
+[node name="Battle_Entire_Container_Level" type="Node3D" unique_id=340363471]
+script = ExtResource("1_31ysp")
+
+[node name="Battle_Positioner" type="Node3D" parent="." unique_id=869763594]
+transform = Transform3D(0.6946584, 0, 0.7193398, 0, 1, 0, -0.7193398, 0, 0.6946584, -0.754, 0.816, -0.306)
+
+[node name="Battle_PlayerTeam" parent="Battle_Positioner" unique_id=1274172338 instance=ExtResource("2_sq3uh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 0, -2.2)
+
+[node name="Battle_OpponentTeam" parent="Battle_Positioner" unique_id=1571922752 instance=ExtResource("3_btcf2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.3, 0, 2.2)
+
+[node name="Player_DirectionalLight3D" type="DirectionalLight3D" parent="Battle_Positioner" unique_id=2121988167]
+transform = Transform3D(0.955793, 0.29404032, -5.4793405e-09, -0.21364224, 0.69445497, 0.68708754, 0.20203142, -0.6567134, 0.7265747, 0, 0, 0)
+layers = 2
+light_color = Color(0.86, 0.4386, 0.6773933, 1)
+light_energy = 0.784
+light_cull_mask = 4294966274

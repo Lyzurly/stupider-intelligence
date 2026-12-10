@@ -28,8 +28,8 @@ func _ready_give_to_cursor() -> void:
 		
 func _get_who_controls() -> Battle_Maze_Container.WHO_CONTROLS:
 	return _who_controls_me
-func set_who_controls(who:Battle_Maze_Container.WHO_CONTROLS) -> void:
-	_who_controls_me = who
+#func set_who_controls(who:Battle_Maze_Container.WHO_CONTROLS) -> void:
+	#_who_controls_me = who
 
 func is_placed() -> bool:
 	return _is_placed 

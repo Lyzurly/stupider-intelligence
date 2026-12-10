@@ -1,8 +1,8 @@
 @abstract class_name Hoverable_CanvasItem extends CanvasItem
 
+@abstract func _physics_process_instance(delta:float)
 @abstract func _my_hover_state() -> Manage_Cursor.HOVERING
 @abstract func _my_rectangle() -> Rect2
-@abstract func _physics_process_instance(delta:float)
 
 func _physics_process(_delta: float) -> void:
 	if Manage_Cursor.ref.is_inside_hoverable(self):

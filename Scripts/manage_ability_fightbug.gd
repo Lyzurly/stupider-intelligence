@@ -3,6 +3,8 @@ static var ref: Manage_Ability_FightBug
 func _init() -> void:
 	ref = self
 	
+const _BATTLE_MAZE_ACTION_AREA_SCENE: PackedScene = preload("uid://dspubit0vhjg")
+
 func _ready_instance() -> void:
 	pass
 
@@ -23,10 +25,18 @@ func fight_bug() -> void:
 	Manage_Maze_Interactables.ref.set_hovered_interactable(false,hovered_bug)
 	Manage_Maze_Interactables.ref.log_interactable(
 		false,hovered_bug,Manage_Maze_Interactables.LOGS.BUGS)
+	
+	
+	var action_area_replacement: Action_Area = \
+		_BATTLE_MAZE_ACTION_AREA_SCENE.instantiate() as Action_Area
+	var bug_parent: Node2D = hovered_bug.get_parent()
+	bug_parent.add_child(action_area_replacement)
+	action_area_replacement.position = hovered_bug.position
 	hovered_bug.queue_free()
+	
 	Manage_Abilities.ref.set_current_limit(
 		Manage_Abilities.ref.get_current_limit() - 1)
-	
+		
 	if Manage_Abilities.ref.get_current_limit() \
 	<= 0:
 		_on_instance_end_turn()

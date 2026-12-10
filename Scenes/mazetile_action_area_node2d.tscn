@@ -4,7 +4,7 @@
 
 [sub_resource type="Gradient" id="Gradient_guhb5"]
 offsets = PackedFloat32Array(0.5041783)
-colors = PackedColorArray(0.2196, 0.4603466, 0.61, 0)
+colors = PackedColorArray(0.61, 0.5579467, 0.2196, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_3gywk"]
 gradient = SubResource("Gradient_guhb5")
@@ -17,5 +17,6 @@ fill_to = Vector2(0, 0.5)
 [node name="battle_maze_action_area_Node2D" type="Node2D" unique_id=1710273929]
 script = ExtResource("1_3gywk")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=502251036]
+[node name="Box_Sprite2D" type="Sprite2D" parent="." unique_id=502251036]
+unique_name_in_owner = true
 texture = SubResource("GradientTexture2D_3gywk")

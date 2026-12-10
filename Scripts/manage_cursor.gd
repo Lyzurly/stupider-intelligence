@@ -4,12 +4,15 @@ func _init() -> void:
 	ref = self
 	
 var _currently_via: Hoverable_CanvasItem = null
+var _previously_via: Hoverable_CanvasItem = null
 var _currently_hovering: HOVERING = HOVERING.NOTHING	
+var _previously_hovering: HOVERING = HOVERING.NOTHING
 enum HOVERING {
 	NOTHING,
 	LOWER_BATTLE_MENU,
 	OPPONENT_MAZE,
 	PLAYER_MAZE,
+	ACTION_AREA_TILE,
 	}
 	
 var _carrying_what: CanvasItem
@@ -44,8 +47,11 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 			change_approved = _check_opponent_maze()
 		HOVERING.PLAYER_MAZE:
 			change_approved = _check_player_maze()
-	
+		HOVERING.ACTION_AREA_TILE:
+			change_approved = _check_action_area_tile()
+
 	if change_approved:
+		_previously_via = _currently_via
 		_currently_via = via
 		match to:
 			HOVERING.NOTHING:
@@ -57,13 +63,32 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 				_on_opponent_maze()
 			HOVERING.PLAYER_MAZE:
 				_on_player_maze()
+			HOVERING.ACTION_AREA_TILE:
+				_on_action_area_tile(_currently_via)
+
+		_previously_hovering = _currently_hovering
 		_currently_hovering = to
-		print("HOVER STATE: ",HOVERING.find_key(_currently_hovering))
+		print("HOVER STATE: ",HOVERING.find_key(_currently_hovering),
+			"VIA ",_currently_via)
+		
+		match _previously_hovering:
+			HOVERING.NOTHING:
+				_on_previously_nothing()
+			HOVERING.LOWER_BATTLE_MENU:
+				_on_previously_lower_battle_menu()
+			HOVERING.OPPONENT_MAZE:
+				_on_previously_opponent_maze()
+			HOVERING.PLAYER_MAZE:
+				_on_previously_player_maze()
+			HOVERING.ACTION_AREA_TILE:
+				_on_previously_action_area_tile(_previously_via)
 		
 	if is_carrying() \
 	and not is_hover_state(HOVERING.PLAYER_MAZE):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	
+
+func is_hovered_via(what:Hoverable_CanvasItem) -> bool:
+	return _currently_via == what
 		
 func is_carrying() -> bool:
 	return is_instance_valid(_carrying_what)
@@ -89,7 +114,7 @@ func is_inside_hoverable(hoverable:Hoverable_CanvasItem) -> bool:
 			hoverable_rect.size
 			)
 		
-	print("\n",hoverable.name,"\n",abs_rect,"\nat ",mouse_position,"?")
+	#print("\n",hoverable.name,"\n",abs_rect,"\nat ",mouse_position,"?")
 	return abs_rect.has_point(mouse_position)
 	
 	
@@ -100,6 +125,8 @@ func _check_nothing() -> bool:
 	return true
 func _on_nothing() -> void:
 	pass
+func _on_previously_nothing() -> void:
+	pass
 
 func _check_lower_battle_menu() -> bool:
 	if is_hover_state(HOVERING.LOWER_BATTLE_MENU):
@@ -107,12 +134,16 @@ func _check_lower_battle_menu() -> bool:
 	return true
 func _on_lower_battle_menu() -> void:
 	pass
+func _on_previously_lower_battle_menu() -> void:
+	pass
 	
 func _check_opponent_maze() -> bool:
 	if is_hover_state(HOVERING.OPPONENT_MAZE):
 		return false
 	return true
 func _on_opponent_maze() -> void:
+	pass
+func _on_previously_opponent_maze() -> void:
 	pass
 	
 func _check_player_maze() -> bool:
@@ -122,3 +153,23 @@ func _check_player_maze() -> bool:
 func _on_player_maze() -> void:
 	if is_carrying():
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+func _on_previously_player_maze() -> void:
+	pass
+
+func _check_action_area_tile() -> bool:
+	if is_hover_state(HOVERING.ACTION_AREA_TILE) \
+	and is_hovered_via(_currently_via):
+		return false
+	return true
+func _on_action_area_tile(
+via:Hoverable_CanvasItem
+) -> void:
+	var action_area:Action_Area = via as Action_Area
+	action_area.highlight(true)
+func _on_previously_action_area_tile(
+via:Hoverable_CanvasItem
+) -> void:
+	var action_area:Action_Area = via as Action_Area
+	action_area.highlight(false)
+	
+	

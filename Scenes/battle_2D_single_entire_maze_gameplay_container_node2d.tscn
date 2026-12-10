@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://clj03hj7bgd38"]
 
-[ext_resource type="PackedScene" uid="uid://dh12gs3s18k05" path="res://Scenes/Mazes/battle_maze_node2d.tscn" id="1_vkayh"]
-[ext_resource type="Script" uid="uid://br0c014vgtokm" path="res://Scripts/action_pawn_characterbody2d.gd" id="6_4h271"]
-[ext_resource type="Script" uid="uid://bjrjc5rl30k5o" path="res://Scripts/camera_battle_subviewport_camera2d.gd" id="6_lk6wq"]
+[ext_resource type="PackedScene" uid="uid://dh12gs3s18k05" path="res://Scenes/Mazes/battle_2D_single_maze_template_container_node2d.tscn" id="1_v1jr4"]
+[ext_resource type="Script" uid="uid://bjrjc5rl30k5o" path="res://Scripts/camera_battle_subviewport_camera2d.gd" id="2_kvf2o"]
+[ext_resource type="Script" uid="uid://br0c014vgtokm" path="res://Scripts/action_pawn_characterbody2d.gd" id="3_5dbh6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqjpo"]
 
@@ -22,14 +22,14 @@ fill_to = Vector2(0.99572647, 0.33333334)
 
 [node name="BattleMaze_Container_Node2D" type="Node2D" unique_id=599702001]
 
-[node name="BattleMaze_Node2D" parent="." unique_id=790591506 instance=ExtResource("1_vkayh")]
+[node name="BattleMaze_Node2D" parent="." unique_id=790591506 instance=ExtResource("1_v1jr4")]
 
 [node name="ActionPawn" type="Node2D" parent="." unique_id=368807117]
 
 [node name="Camera_BattleSubviewport" type="Camera2D" parent="ActionPawn" unique_id=1386809367]
 position = Vector2(0, 2)
 zoom = Vector2(0.912, 0.912)
-script = ExtResource("6_lk6wq")
+script = ExtResource("2_kvf2o")
 
 [node name="Boost_Timer" type="Timer" parent="ActionPawn" unique_id=541438929]
 unique_name_in_owner = true
@@ -37,7 +37,7 @@ unique_name_in_owner = true
 [node name="ActionPawn_CharacterBody2D" type="CharacterBody2D" parent="ActionPawn" unique_id=335087508]
 unique_name_in_owner = true
 position = Vector2(0, 320)
-script = ExtResource("6_4h271")
+script = ExtResource("3_5dbh6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ActionPawn/ActionPawn_CharacterBody2D" unique_id=1601145001]
 shape = SubResource("RectangleShape2D_kqjpo")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://hy8kafyialon" path="res://Images/bug-small.png" id="1_goqsw"]
 [ext_resource type="Script" uid="uid://bmmr2jdsgcpyd" path="res://Scripts/battle_maze_bug_node2d.gd" id="1_yr5i5"]
+[ext_resource type="PackedScene" uid="uid://2h2u1h7ekh3h" path="res://Scenes/maze_interactable_animation_node2D.tscn" id="3_esuk7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqjpo"]
 size = Vector2(48, 48)
@@ -18,4 +19,10 @@ unique_name_in_owner = true
 input_pickable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bug_StaticBody2D" unique_id=2039110548]
+visible = false
 shape = SubResource("RectangleShape2D_kqjpo")
+
+[node name="Maze_Interactable_Animation_Node2D" parent="." unique_id=1496728045 instance=ExtResource("3_esuk7")]
+unique_name_in_owner = true
+scale = Vector2(1.4, 1.4)
+_main_color = Color(1, 0.23921569, 0.39215687, 1)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bg36h1moibve8"]
 
-[ext_resource type="PackedScene" uid="uid://bls3nb4idxv42" path="res://Scenes/battle_maze_wall_node2d.tscn" id="1_4p2hu"]
+[ext_resource type="PackedScene" uid="uid://bls3nb4idxv42" path="res://Scenes/mazetile_wall_node2d.tscn" id="1_4p2hu"]
 
 [node name="BattleMaze_Wall_L" type="Node2D" unique_id=502114511]
 

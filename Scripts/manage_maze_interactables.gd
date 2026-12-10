@@ -14,7 +14,7 @@ var _all_action_areas: Array[Maze_Interactable] = []
 var _all_arrows: Array[Maze_Interactable] = []
 
 var _hovered_interactable: Maze_Interactable
-var _mouse_pos: Vector2
+var _mouse_pos: Vector2  
 	
 func update_interactable_hover_state(of_type:LOGS) -> void:
 	var the_log: Array[Maze_Interactable] = get_log(of_type)
@@ -24,7 +24,7 @@ func update_interactable_hover_state(of_type:LOGS) -> void:
 		_mouse_pos = interactable.get_local_mouse_position()
 
 		if interactable.get_sprite().get_rect().has_point(_mouse_pos):
-			print("INTERACTABLE ",interactable.name," FOUND BY MOUSE")
+			#print("INTERACTABLE ",interactable.name," FOUND BY MOUSE")
 			set_hovered_interactable(true,interactable)
 			interactable.set_as_hovered(true)
 
@@ -51,13 +51,16 @@ to:LOGS,
 func reset_log(which:LOGS) -> void:	
 	get_log(which).clear()
 
-func set_hovered_interactable(indeed:bool, to:Maze_Interactable) -> void:
+func set_hovered_interactable(
+indeed:bool,
+to:Maze_Interactable
+) -> void:
 	if indeed:
 		_hovered_interactable = to
-	else:
+	else: # unset it if currently seen one matches
 		if _hovered_interactable == to:
 			_hovered_interactable = null
-		else:
+		else: # this is not the one to unset
 			pass
 			#push_error("Whoa how'd interactable get unset if it isn't real??")
 

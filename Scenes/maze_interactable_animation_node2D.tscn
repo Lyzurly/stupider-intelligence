@@ -1,0 +1,418 @@
+[gd_scene format=3 uid="uid://2h2u1h7ekh3h"]
+
+[ext_resource type="Script" uid="uid://geblinxrdh4h" path="res://Scripts/maze_interactable_animation_node2d.gd" id="1_pe8b8"]
+
+[sub_resource type="Gradient" id="Gradient_gha5q"]
+resource_local_to_scene = true
+offsets = PackedFloat32Array(0.7992701, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gha5q"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_gha5q")
+width = 48
+height = 48
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_hwgrr"]
+resource_local_to_scene = true
+offsets = PackedFloat32Array(0.6365248, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hwgrr"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_hwgrr")
+width = 48
+height = 48
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_t2qmy"]
+resource_local_to_scene = true
+offsets = PackedFloat32Array(0.8321168, 0.94160587)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_58bqv"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_t2qmy")
+width = 12
+height = 12
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_hwgrr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Border1_Sprite2D:texture:width")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [48]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Border1_Sprite2D:texture:height")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [48]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Border1_Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Border1_Sprite2D:texture:gradient:offsets")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedFloat32Array(0.7992701, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Border2_Sprite2D:texture:width")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [48]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Border2_Sprite2D:texture:height")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [48]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Border2_Sprite2D:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1.257658e-05)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Border2_Sprite2D:texture:gradient:offsets")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedFloat32Array(0.6365248, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Border3_Sprite2D:texture:width")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [12]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Border3_Sprite2D:texture:height")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [12]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Border3_Sprite2D:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Border3_Sprite2D:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Border2_Sprite2D:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Border1_Sprite2D:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_gha5q"]
+resource_name = "hoverpulse"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Border1_Sprite2D:texture:width")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.49950016, 0.9324001, 1.4652, 2.6634333),
+"transitions": PackedFloat32Array(0.3535534, 0.3535534, 0.3535534, 0.3535534),
+"update": 0,
+"values": [48, 64, 40, 64]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Border1_Sprite2D:texture:height")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.49950016, 0.93296677, 1.4652, 2.664),
+"transitions": PackedFloat32Array(0.3535534, 0.3535534, 0.3535534, 0.3535534),
+"update": 0,
+"values": [48, 64, 40, 64]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Border1_Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4662, 0.8325, 1.7316, 2.0646),
+"transitions": PackedFloat32Array(0.84089637, 4.4382772, 1, 0.36602178),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0.29803923), Color(1, 1, 1, 0.4627451)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Border1_Sprite2D:texture:gradient:offsets")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.49950016, 0.93240017, 1.2737252, 1.540125, 2.2644, 2.6307),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [PackedFloat32Array(0.6, 0.8), PackedFloat32Array(0.7, 0.8), PackedFloat32Array(0.6, 0.8), PackedFloat32Array(0.6, 0.8), PackedFloat32Array(0.7, 0.8), PackedFloat32Array(0.6, 0.8)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Border2_Sprite2D:texture:width")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.999, 1.4652, 2.1312, 2.4975, 2.7972),
+"transitions": PackedFloat32Array(0.63728017, 1, 1.5157166, 0.63728017, 1.6245046),
+"update": 0,
+"values": [44, 61, 46, 60, 52]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Border2_Sprite2D:texture:height")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.999, 1.4652, 2.1312, 2.4975, 2.7972),
+"transitions": PackedFloat32Array(0.63728017, 1, 1.5157166, 0.63728017, 1.6245046),
+"update": 0,
+"values": [44, 61, 46, 60, 52]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Border2_Sprite2D:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.999, 1.4652, 2.1312, 2.5308),
+"transitions": PackedFloat32Array(0.28717455, 5.4641604, 2.6390176, 0.3415101),
+"update": 0,
+"values": [Color(1, 1, 1, 1.257658e-05), Color(1, 1, 1, 1), Color(1, 1, 1, 0.1764706), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Border2_Sprite2D:texture:gradient:offsets")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.29970002, 1.0323001, 1.4652, 2.1312),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [PackedFloat32Array(0.76, 0.78), PackedFloat32Array(0.76, 0.78), PackedFloat32Array(0.7, 0.8), PackedFloat32Array(0.72, 0.78)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Border3_Sprite2D:texture:width")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.1998, 0.3996, 0.9657),
+"transitions": PackedFloat32Array(1, 0.57434916, 1.5157166, 1),
+"update": 0,
+"values": [12, 24, 6, 96]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Border3_Sprite2D:texture:height")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.1998, 0.3996, 0.9657),
+"transitions": PackedFloat32Array(1, 0.57434916, 1.5157166, 1),
+"update": 0,
+"values": [12, 24, 6, 96]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Border3_Sprite2D:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.0333, 0.2664, 0.9657),
+"transitions": PackedFloat32Array(1, 1.0717736, 0.28717485, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Border3_Sprite2D:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.3663, 1.1988),
+"transitions": PackedFloat32Array(4.141062, 0.7845839, 1),
+"update": 0,
+"values": [0.0, 2.5202554398798114, 4.319689898685966]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Border2_Sprite2D:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.7326, 1.5318, 2.1311998, 2.4975),
+"transitions": PackedFloat32Array(0.36602145, 0.3660214, 2.0705307, 1),
+"update": 0,
+"values": [-0.5235987755982988, 0.0, 0.05235987755982989, -0.05235987755982989]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Border1_Sprite2D:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.93240005, 1.0989001, 1.4652001, 1.7316, 2.2644, 2.5974002),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.10471975511965978, 0.0, -0.05235988, 0.0, -0.05235987755982989, 0.05235987755982989]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t2qmy"]
+_data = {
+&"RESET": SubResource("Animation_hwgrr"),
+&"hoverpulse": SubResource("Animation_gha5q")
+}
+
+[node name="Maze_Interactable_Animation_Node2D" type="Node2D" unique_id=1496728045]
+z_index = 2000
+script = ExtResource("1_pe8b8")
+
+[node name="Border1_Sprite2D" type="Sprite2D" parent="." unique_id=1609325308]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+z_index = 2000
+texture = SubResource("GradientTexture2D_gha5q")
+
+[node name="Border2_Sprite2D" type="Sprite2D" parent="." unique_id=557521668]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 1.257658e-05)
+z_index = 2000
+texture = SubResource("GradientTexture2D_hwgrr")
+
+[node name="Border3_Sprite2D" type="Sprite2D" parent="." unique_id=1216824554]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+z_index = 2000
+texture = SubResource("GradientTexture2D_58bqv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2046528981]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_t2qmy")
