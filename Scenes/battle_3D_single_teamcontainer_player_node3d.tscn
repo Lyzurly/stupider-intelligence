@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://7yrnqwmwyunv"]
 
 [ext_resource type="PackedScene" uid="uid://dqk76mpfrchuu" path="res://Scenes/player_mesh_container.tscn" id="1_fur47"]
-[ext_resource type="Script" uid="uid://bgqsx2yvhviw" path="res://Scripts/battle_player_team_node3d.gd" id="1_uubry"]
+[ext_resource type="Script" uid="uid://bgqsx2yvhviw" path="res://Scripts/battle_3D_single_teamcontainer_player_node3d.gd" id="1_uubry"]
 
 [node name="Battle_PlayerTeam" type="Node3D" unique_id=1274172338]
 script = ExtResource("1_uubry")

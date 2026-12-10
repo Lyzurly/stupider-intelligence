@@ -7,7 +7,7 @@ func _my_rectangle() -> Rect2:
 	return %T2Size_Sprite2D.get_rect()
 
 func _my_hover_state() -> Manage_Cursor.HOVERING:
-	match _get_who_controls():
+	match get_who_controls():
 		Battle_Maze_Container.WHO_CONTROLS.PLAYER:
 			return Manage_Cursor.HOVERING.PLAYER_MAZE
 		Battle_Maze_Container.WHO_CONTROLS.OPPONENT:

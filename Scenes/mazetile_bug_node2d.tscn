@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cevx82gkebuhn"]
 
 [ext_resource type="Texture2D" uid="uid://hy8kafyialon" path="res://Images/bug-small.png" id="1_goqsw"]
-[ext_resource type="Script" uid="uid://bmmr2jdsgcpyd" path="res://Scripts/battle_maze_bug_node2d.gd" id="1_yr5i5"]
+[ext_resource type="Script" uid="uid://bmmr2jdsgcpyd" path="res://Scripts/mazetile_bug_node2d.gd" id="1_yr5i5"]
 [ext_resource type="PackedScene" uid="uid://2h2u1h7ekh3h" path="res://Scenes/maze_interactable_animation_node2D.tscn" id="3_esuk7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqjpo"]

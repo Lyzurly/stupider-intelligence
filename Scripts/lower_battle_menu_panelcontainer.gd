@@ -1,5 +1,8 @@
 extends Hoverable_CanvasItem
 
+func _ready_instance() -> void:
+	pass
+
 func _my_hover_state() -> Manage_Cursor.HOVERING:
 	return Manage_Cursor.HOVERING.LOWER_BATTLE_MENU
 	

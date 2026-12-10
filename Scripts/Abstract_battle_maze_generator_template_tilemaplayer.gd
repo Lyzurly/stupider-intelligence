@@ -16,14 +16,26 @@ var _current_seg_unique: Node2D
 var _who_controls_me: Battle_Maze_Container.WHO_CONTROLS = \
 	Battle_Maze_Container.WHO_CONTROLS.NONE
 
-func _get_who_controls() -> Battle_Maze_Container.WHO_CONTROLS:
+func get_who_controls() -> Battle_Maze_Container.WHO_CONTROLS:
 	return _who_controls_me
-#func set_who_controls(to:Battle_Maze_Container.WHO_CONTROLS) -> void:
-	#_who_controls_me = to
+func _set_who_controls(to:Battle_Maze_Container.WHO_CONTROLS) -> void:
+	_who_controls_me = to
 
 func _ready() -> void:
+	_ready_who_controls()
 	_ready_segments()
 	#add_to_group(_NAV_REGION_SOURCE_GROUP)
+
+func _ready_who_controls() -> void:
+	assert(
+		get_owner().get_owner() is Battle_Maze_Container,
+		"Whoa uh um so this Battle Maze Generator can't find its player/opponent controlled Battle Maze Container yikes")
+	#print_rich("\n[font_size=30]Generator owner is ",get_owner()," whose owner is ",get_owner().get_owner(),"\n")
+	var controlled_container: Battle_Maze_Container = \
+		get_owner().get_owner()
+	_set_who_controls(
+		controlled_container.get_who_controls_me()
+	)
 
 func _ready_segments() -> void:
 	var inward_scene: PackedScene = \
@@ -43,7 +55,6 @@ func _ready_segments() -> void:
 	_current_seg_unique = \
 		Manage_Instantiation.ref.instantiate_something(
 			unique_scene) as Node2D
-		
 	
 	match Manage_BattleMaze.ref.get_current_template_type():
 		Manage_BattleMaze.TEMPLATES.T1:
@@ -56,7 +67,6 @@ func _ready_segments() -> void:
 			Manage_PlayerActionPawn.ref.set_current_maze_entrance_pos(
 				Manage_BattleMaze.TEMPLATES.T2)
 			print("Template 2 chosen")
-			
 	
 	add_child(_current_seg_inward)
 	add_child(_current_seg_outward)

@@ -33,15 +33,15 @@ func _ready_colors() -> void:
 	gradient2d.gradient.set_color(0,main_color_alpha)
 	gradient2d.gradient.set_color(1,_main_color)
 	
-	#gradient2d.gradient.set_offset(0,.8)
-	#gradient2d.gradient.set_offset(1,1.)
-	#
-	#gradient2d.width = 48
-	#gradient2d.height = 48
-	#
-	#gradient2d.fill = GradientTexture2D.FILL_SQUARE
-	#gradient2d.fill_from = Vector2(.5,.5)
-	#gradient2d.fill_to = Vector2(1.,0.)
+	gradient2d.gradient.set_offset(0,.8)
+	gradient2d.gradient.set_offset(1,1.)
+	
+	gradient2d.width = 48
+	gradient2d.height = 48
+	
+	gradient2d.fill = GradientTexture2D.FILL_SQUARE
+	gradient2d.fill_from = Vector2(.5,.5)
+	gradient2d.fill_to = Vector2(1.,0.)
 	
 	_border1.texture = gradient2d
 	_border2.texture = gradient2d

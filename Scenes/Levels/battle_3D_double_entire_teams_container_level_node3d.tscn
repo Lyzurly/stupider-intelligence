@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d2672tsns0pfy"]
 
-[ext_resource type="Script" uid="uid://dmqj5ug0whndk" path="res://Scripts/battle_container_level_node3d.gd" id="1_31ysp"]
+[ext_resource type="Script" uid="uid://dmqj5ug0whndk" path="res://Scripts/battle_3D_double_entire_teams_container_level_node3d.gd" id="1_31ysp"]
 [ext_resource type="PackedScene" uid="uid://7yrnqwmwyunv" path="res://Scenes/battle_3D_single_teamcontainer_player_node3d.tscn" id="2_sq3uh"]
 [ext_resource type="PackedScene" uid="uid://bdiwgpy5rlufb" path="res://Scenes/battle_3D_single_teamcontainer_opponent_node3d.tscn" id="3_btcf2"]
 
