@@ -1,4 +1,4 @@
-# stupider-intelligence
+# "Stupider Intelligence"
 ## A game about not using AI.
 No AI generated content is included in this project. All content is made by me.
 
