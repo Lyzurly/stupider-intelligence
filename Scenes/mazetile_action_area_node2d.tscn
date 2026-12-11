@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dspubit0vhjg"]
 
-[ext_resource type="Script" uid="uid://d3sebrxopy4rk" path="res://Scripts/battle_maze_action_area_node2d.gd" id="1_3gywk"]
+[ext_resource type="Script" uid="uid://d3sebrxopy4rk" path="res://Scripts/mazetile_action_area_node2d.gd" id="1_3gywk"]
 
 [sub_resource type="Gradient" id="Gradient_guhb5"]
 offsets = PackedFloat32Array(0.5041783)

@@ -18,4 +18,4 @@ func _physics_process_instance(_delta:float):
 	
 func highlight(indeed:bool) -> void:
 	print(indeed,": highlighting an action area")
-	modulate.a = .67 if indeed else 0.
+	modulate.a = .78 if indeed else 0.

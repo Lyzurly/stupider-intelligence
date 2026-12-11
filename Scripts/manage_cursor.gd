@@ -17,15 +17,14 @@ enum HOVERING {
 	
 var _carrying_what: CanvasItem
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(_delta:float) -> void:
 	_physics_process_monitor_hover_state()
 	_physics_process_keep_carrying()
-	
+
 func _physics_process_monitor_hover_state() -> void:
 	if not _currently_via:
 		return
-	if not _currently_via.get_my_hover_state() \
-	== _currently_hovering:
+	if not is_inside_hoverable(_currently_via):
 		change_hover_state(HOVERING.NOTHING,null)
 
 func _physics_process_keep_carrying() -> void:
@@ -69,7 +68,7 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 		_previously_hovering = _currently_hovering
 		_currently_hovering = to
 		print("HOVER STATE: ",HOVERING.find_key(_currently_hovering),
-			"VIA ",_currently_via)
+			" VIA ",_currently_via)
 		
 		match _previously_hovering:
 			HOVERING.NOTHING:
@@ -82,7 +81,7 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 				_on_previously_player_maze()
 			HOVERING.ACTION_AREA_TILE:
 				_on_previously_action_area_tile(_previously_via)
-		
+	
 	if is_carrying() \
 	and not is_hover_state(HOVERING.PLAYER_MAZE):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -164,11 +163,13 @@ func _check_action_area_tile() -> bool:
 func _on_action_area_tile(
 via:Hoverable_CanvasItem
 ) -> void:
+	print("Action area tile hovered")
 	var action_area:Action_Area = via as Action_Area
 	action_area.highlight(true)
 func _on_previously_action_area_tile(
 via:Hoverable_CanvasItem
 ) -> void:
+	print("Action area tile UNHOVERED")
 	var action_area:Action_Area = via as Action_Area
 	action_area.highlight(false)
 	

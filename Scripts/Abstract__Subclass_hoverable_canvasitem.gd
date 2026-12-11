@@ -7,13 +7,14 @@
 @abstract func _my_rectangle() -> Rect2
 
 func _ready_subclass():
-	pass
+	_ready_instance()
 
 func _physics_process_subclass(delta: float) -> void:
 	_physics_process_instance(delta)
 	
 func _physics_process_check_subclass_hoverstate() -> void:
 	if Manage_Cursor.ref.is_inside_hoverable(self):
+		#print("hoverstatecheck on ",self)
 		Manage_Cursor.ref.change_hover_state(
 			_my_hover_state(),self)
 
