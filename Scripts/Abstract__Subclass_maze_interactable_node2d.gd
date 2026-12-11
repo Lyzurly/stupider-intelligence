@@ -38,7 +38,7 @@ func _physics_process_subclass(delta: float) -> void:
 	
 func _physics_process_check_subclass_hoverstate() -> void:
 	if not Manage_Cursor.ref.is_hover_state(
-		Manage_Cursor.HOVERING.PLAYER_MAZE
+		Manage_Cursor.HOVERING.ACTION_AREA_TILE
 	):
 		return
 	if _is_hovered:
@@ -66,3 +66,7 @@ func set_as_hovered(indeed:bool) -> void:
 
 func is_hovered() -> bool:
 	return _is_hovered
+	
+func _zoom_hover(zoom_in:bool) -> void:
+	self.scale = \
+		Vector2(1.5,1.5) if zoom_in else Vector2(1.,1.)

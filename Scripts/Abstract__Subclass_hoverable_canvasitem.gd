@@ -19,8 +19,8 @@ func _physics_process_check_subclass_hoverstate() -> void:
 			_my_hover_state(),self)
 
 func get_my_hover_state() -> Manage_Cursor.HOVERING:
-	if not is_belonging_to_player():
-		return Manage_Cursor.HOVERING.NOTHING
+	#if not is_belonging_to_player():
+		#return Manage_Cursor.HOVERING.NOTHING
 	return _my_hover_state()
 func get_my_rectangle() -> Rect2:
 	if not is_belonging_to_player():

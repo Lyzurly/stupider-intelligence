@@ -2,8 +2,6 @@ class_name Manage_Ability_FightBug extends Manage_Ability
 static var ref: Manage_Ability_FightBug
 func _init() -> void:
 	ref = self
-	
-const _BATTLE_MAZE_ACTION_AREA_SCENE: PackedScene = preload("uid://dspubit0vhjg")
 
 func _ready_instance() -> void:
 	pass
@@ -25,7 +23,6 @@ func fight_bug() -> void:
 	Manage_Maze_Interactables.ref.set_hovered_interactable(false,hovered_bug)
 	Manage_Maze_Interactables.ref.log_interactable(
 		false,hovered_bug,Manage_Maze_Interactables.LOGS.BUGS)
-	
 	
 	var action_area_replacement: Action_Area = \
 		_BATTLE_MAZE_ACTION_AREA_SCENE.instantiate() as Action_Area

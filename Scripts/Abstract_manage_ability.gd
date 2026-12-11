@@ -12,6 +12,8 @@
 @abstract func _on_instance_is_doing()
 @abstract func _on_instance_is_not_doing()
 
+const _BATTLE_MAZE_ACTION_AREA_SCENE: PackedScene = preload("uid://dspubit0vhjg")
+
 var _is_doing: bool = false
 
 func change_state(indeed_doing:bool) -> void:

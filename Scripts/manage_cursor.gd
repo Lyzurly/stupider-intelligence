@@ -14,29 +14,49 @@ enum HOVERING {
 	PLAYER_MAZE,
 	ACTION_AREA_TILE,
 	}
-	
+
+var _is_locked: bool = false
+var _locked_pos: Vector2 = Vector2.ZERO
 var _carrying_what: CanvasItem
 
 func _physics_process(_delta:float) -> void:
 	_physics_process_monitor_hover_state()
-	_physics_process_keep_carrying()
+	#_physics_process_keep_carrying()
 
 func _physics_process_monitor_hover_state() -> void:
 	if not _currently_via:
 		return
+	var via_untyped: Variant = _currently_via
+	if via_untyped is Programmed_Arrow:
+		if via_untyped.is_pre_placed():
+			return
 	if not is_inside_hoverable(_currently_via):
 		change_hover_state(HOVERING.NOTHING,null)
 
-func _physics_process_keep_carrying() -> void:
-	if is_carrying():
-		var what: CanvasItem = get_what_is_carried()
-		what.global_position = what.get_global_mouse_position()
+#func _physics_process_keep_carrying() -> void:
+	#if is_carrying():
+		#var what: CanvasItem = get_what_is_carried()
+		#what.global_position = what.get_global_mouse_position()
+func is_locked() -> bool:
+	return _is_locked
+func lock(
+indeed:bool,
+by:Node2D ##Determines the stored mouse position
+) -> void:
+	print("Cursor lock state is: ",indeed)
+	_is_locked = indeed
+	if indeed:
+		_locked_pos = by.get_global_mouse_position()
+	else:
+		_locked_pos = Vector2.ZERO
 
 func is_hover_state(which:HOVERING) -> bool:
 	return _currently_hovering == which
 func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
-	var change_approved: bool = true
-	
+	var change_approved: bool = false if is_locked() else true
+	if not change_approved:
+		return
+		
 	match to:
 		HOVERING.NOTHING:
 			change_approved = _check_nothing()
@@ -81,10 +101,9 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 				_on_previously_player_maze()
 			HOVERING.ACTION_AREA_TILE:
 				_on_previously_action_area_tile(_previously_via)
-	
-	if is_carrying() \
-	and not is_hover_state(HOVERING.PLAYER_MAZE):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func get_hovered_item() -> Hoverable_CanvasItem:
+	return _currently_via
 
 func is_hovered_via(what:Hoverable_CanvasItem) -> bool:
 	return _currently_via == what
@@ -150,8 +169,7 @@ func _check_player_maze() -> bool:
 		return false
 	return true
 func _on_player_maze() -> void:
-	if is_carrying():
-		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	pass
 func _on_previously_player_maze() -> void:
 	pass
 
@@ -174,3 +192,11 @@ via:Hoverable_CanvasItem
 	action_area.highlight(false)
 	
 	
+
+#region State-specific public funcs ========
+func action_area_highlight(indeed:bool) -> void:
+	if not is_hover_state(HOVERING.ACTION_AREA_TILE):
+		return
+	if _currently_via is Action_Area:
+		_currently_via.highlight(indeed)
+#endregion ---------------------------------

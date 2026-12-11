@@ -7,7 +7,7 @@ func _ready() -> void:
 
 func _ready_connections() -> void:
 	_win_area.body_entered.connect(_on_win_area_entered_by_a_body)
-
+	
 func _on_win_area_entered_by_a_body(body:PhysicsBody2D) -> void:
 	if body is ActionPawn:
 		var who_controls: Battle_Maze_Container.WHO_CONTROLS = \

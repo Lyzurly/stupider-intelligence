@@ -16,7 +16,7 @@ var _current_seg_unique: Node2D
 var _who_controls_me: Battle_Maze_Container.WHO_CONTROLS = \
 	Battle_Maze_Container.WHO_CONTROLS.NONE
 
-func get_who_controls() -> Battle_Maze_Container.WHO_CONTROLS:
+func get_who_controls_me() -> Battle_Maze_Container.WHO_CONTROLS:
 	return _who_controls_me
 func _set_who_controls(to:Battle_Maze_Container.WHO_CONTROLS) -> void:
 	_who_controls_me = to

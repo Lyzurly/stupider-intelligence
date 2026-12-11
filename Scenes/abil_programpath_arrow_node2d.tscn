@@ -9,6 +9,33 @@ colors = PackedColorArray(0.30960003, 0.6490133, 0.86, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_kqjpo"]
 gradient = SubResource("Gradient_v31hd")
 
+[sub_resource type="Gradient" id="Gradient_4ofcq"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sgp1o"]
+gradient = SubResource("Gradient_4ofcq")
+width = 48
+height = 48
+
+[sub_resource type="Gradient" id="Gradient_tadp0"]
+offsets = PackedFloat32Array(0.58774376)
+colors = PackedColorArray(0.30960003, 0.6490133, 0.86, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h2krq"]
+gradient = SubResource("Gradient_tadp0")
+
+[sub_resource type="Gradient" id="Gradient_pwlg1"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.26080248, 0.5185185, 0.7376543, 0.97993827)
+colors = PackedColorArray(0.30960003, 0.6490133, 0.86, 0, 0.30960003, 0.6490133, 0.86, 1, 0.30960003, 0.6490133, 0.86, 0, 0.30960003, 0.6490133, 0.86, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eg6hs"]
+gradient = SubResource("Gradient_pwlg1")
+width = 48
+height = 48
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_f3u0v"]
 radius = 1.0
 
@@ -16,6 +43,8 @@ radius = 1.0
 script = ExtResource("1_v31hd")
 
 [node name="ArrowSprites" type="Node2D" parent="." unique_id=411585438]
+unique_name_in_owner = true
+visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="ArrowSprites" unique_id=794239111]
 position = Vector2(2.3841858e-07, 8)
@@ -34,9 +63,35 @@ rotation = -0.7853982
 scale = Vector2(0.18857822, 0.5353784)
 texture = SubResource("GradientTexture2D_kqjpo")
 
+[node name="Size_Sprite2D" type="Sprite2D" parent="ArrowSprites" unique_id=292188071]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+texture = SubResource("GradientTexture2D_sgp1o")
+
+[node name="PreArrowSprites" type="Node2D" parent="." unique_id=1905183037]
+unique_name_in_owner = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PreArrowSprites" unique_id=1971276039]
+position = Vector2(2.3841858e-07, 5.9604645e-08)
+scale = Vector2(0.06250001, 0.75)
+texture = SubResource("GradientTexture2D_h2krq")
+
+[node name="Sprite2D2" type="Sprite2D" parent="PreArrowSprites" unique_id=194632030]
+position = Vector2(2.3841858e-07, 5.9604645e-08)
+rotation = 1.5707964
+scale = Vector2(0.07620324, 0.75)
+texture = SubResource("GradientTexture2D_h2krq")
+
+[node name="Sprite2D3" type="Sprite2D" parent="PreArrowSprites" unique_id=2131526110]
+position = Vector2(2.3841858e-07, 5.9604645e-08)
+rotation = 1.5707964
+texture = SubResource("GradientTexture2D_eg6hs")
+
 [node name="PawnSeeker_Area2D" type="Area2D" parent="." unique_id=1354261780]
 unique_name_in_owner = true
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PawnSeeker_Area2D" unique_id=1336154623]
 shape = SubResource("CircleShape2D_f3u0v")
+
+[node name="Pre-ArrowSprites" type="Node2D" parent="." unique_id=1582806185]

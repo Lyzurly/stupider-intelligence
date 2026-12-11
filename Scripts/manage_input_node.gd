@@ -73,7 +73,7 @@ func _input(event: InputEvent) -> void:
 		elif Manage_Game.ref.is_state(
 		Manage_Game.STATES.BATTLE):
 			if _can_place_arrow():
-				_place_arrow()
+				_place_arrow(true)
 			elif Manage_Ability_FightBug.ref.is_hovering_a_bug():
 				_fight_a_bug()
 		elif Manage_Walking.ref.is_state(
@@ -81,6 +81,11 @@ func _input(event: InputEvent) -> void:
 			_advance_stage_if_ready()
 		#elif some other action action
 		#elif some other action action
+	elif Input.is_action_just_pressed("Action2"):
+		if Manage_Game.ref.is_state(
+		Manage_Game.STATES.BATTLE):
+			if _can_place_arrow():
+				_place_arrow(false)
 		
 	if Input.is_action_just_pressed("Skip") \
 	and Manage_Game.ref.is_state(
@@ -175,32 +180,19 @@ func _can_place_arrow() -> bool:
 		return true
 	return false
 	
-func _place_arrow() -> void:
+func _place_arrow(indeed:bool) -> void:
 	if not Manage_Cursor.ref.is_hover_state(
-	Manage_Cursor.HOVERING.PLAYER_MAZE):
+	Manage_Cursor.HOVERING.ACTION_AREA_TILE):
 		return
-		
-	Manage_Ability_ProgramPath.ref.set_readiness(false)
+	if indeed:
+		Manage_Ability_ProgramPath.ref.set_readiness(false)
 	
 	var arrow: Programmed_Arrow = \
 		Manage_Ability_ProgramPath.ref.get_current_arrow()
-	arrow.place_me()
+	arrow.place_me(indeed)
 	
-	print("Placed arrow ",arrow,"!")
-	
-	Manage_Abilities.ref.set_current_limit(
-		Manage_Abilities.ref.get_current_limit() - 1
-		)
-	
-	print("Arrow count reduced to ",Manage_Abilities.ref.get_current_limit(),"...")
-		
-	if Manage_Abilities.ref.get_current_limit() \
-	<= 0:
-		Manage_Abilities.ref.end_turn.emit()
-	else:
-		print("Giving the player another arrow...")
-		Manage_Ability_ProgramPath.ref.give_player_an_arrow()
-	
+	print(indeed," Input tried placing arrow ",arrow,"!")
+
 #endregion -----------------------------------------
 
 func _fight_a_bug() -> void:

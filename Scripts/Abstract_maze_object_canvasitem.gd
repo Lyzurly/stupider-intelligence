@@ -16,18 +16,20 @@ func _ready_who_controls() -> void:
 		## Excludes the TextureRect overlays, which aren't technically children of the maze itself
 		return
 	assert(
-		 _ready_get_battle_maze_template(),
-		"Okay lmao um so this interacatable can't find its og generator nor who controls it so um..."
+		 _ready_get_who_controls_me(),
+		"Okay lmao um so this interacatable can't find who controls it so um..."
 	)
-	var my_maze_generator: Battle_Maze_Template = \
-		_ready_get_battle_maze_template()
 	_set_who_controls(
-		my_maze_generator.get_who_controls())
+		_ready_get_who_controls_me())
 		
-func _ready_get_battle_maze_template() -> Battle_Maze_Template:
-	var got: Variant = get_parent().get_parent().get_parent().get_parent()
-	var template: Battle_Maze_Template = got
-	return template
+func _ready_get_who_controls_me() -> Battle_Maze_Container.WHO_CONTROLS:
+	var parent: Variant = get_parent().get_parent().get_parent().get_parent()
+	if not parent is TileMapLayer:
+		## Programmed Arrows are not children of Battle_Maze_Template unlike most Maze_Objects.
+		var altparent: Variant = get_parent()
+		if altparent is Battle_Maze_Container:
+			parent = altparent
+	return parent.get_who_controls_me()
 		
 func _physics_process(delta: float) -> void:
 	if not is_belonging_to_player():
@@ -41,7 +43,7 @@ func _physics_process_check_hoverstate() -> void:
 func is_belonging_to_player() -> bool:
 	#print("checking player belonging")
 	var who_controls: Battle_Maze_Container.WHO_CONTROLS = \
-		get_who_controls()
+		get_who_controls_me()
 	var player_controls:bool = \
 		who_controls \
 		== Battle_Maze_Container.WHO_CONTROLS.PLAYER
@@ -49,9 +51,14 @@ func is_belonging_to_player() -> bool:
 		#print("Player controls ",self.name)
 	return player_controls
 
-func get_who_controls() -> Battle_Maze_Container.WHO_CONTROLS:
+func get_who_controls_me() -> Battle_Maze_Container.WHO_CONTROLS:
 	return _who_controls_me
 func _set_who_controls(
 to:Battle_Maze_Container.WHO_CONTROLS
 ) -> void:
 	_who_controls_me = to
+
+func _get_as_node() -> Node2D:
+	var me: Variant = self
+	var me_node: Node2D = me as Node2D
+	return me_node
