@@ -55,21 +55,16 @@ which:ANIMATIONS
 		ANIMATIONS.find_key(which)
 	if indeed:
 		print("prepping animation ",animation_name,"...")
-		if _animation_player.is_playing():
-			return
+		#if _animation_player.is_playing():
+			#return
+		_visibility_tween(true)
 		print("playing animation ",animation_name,"!")
 		_animation_player.play(animation_name)
 	else:
 		print("ending animation ",animation_name,"...")
-		if not _animation_player.is_playing():
-			return
-		if _tween_visibility:
-			_tween_visibility.kill()
-		_tween_visibility = create_tween()
-		_tween_visibility.tween_property(
-			self,"modulate:a",0.,.4)
-		_tween_visibility.finished.connect(
-			_on_tween_visibility_finished.bind(false))
+		#if not _animation_player.is_playing():
+			#return
+		_visibility_tween(false)
 
 func _visibility_tween(showing:bool) -> void:
 	var modulate_val: float = 1. if showing else 0.

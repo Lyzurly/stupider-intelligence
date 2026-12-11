@@ -3,7 +3,7 @@ class_name Bug extends Maze_Interactable
 func _ready_instance() -> void:
 	pass
 	
-func _physics_process_instance(delta:float) -> void:
+func _physics_process_instance(_delta:float) -> void:
 	pass
 	
 func _my_log_type() -> Manage_Maze_Interactables.LOGS:

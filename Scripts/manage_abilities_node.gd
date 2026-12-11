@@ -4,10 +4,10 @@ func _init() -> void:
 	ref = self
 
 signal ability_chosen(which:ABILITIES,of:Manage_Party.CLASSES)
-signal end_turn()
 
 @warning_ignore_start("unused_signal")
 signal ability_ended(which:ABILITIES)
+signal end_turn()
 @warning_ignore_restore("unused_signal")
 
 var _current: ABILITIES = ABILITIES.NONE

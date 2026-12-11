@@ -52,9 +52,7 @@ func _physics_process_check_subclass_hoverstate() -> void:
 func _on_hovered(indeed:bool) -> void:
 	if not is_belonging_to_player():
 		return
-	Manage_Maze_Interactables.ref.set_hovered_interactable(
-		indeed,self)
-	print("Hovering interactable ",self)
+	print(indeed, ": Hovering interactable ",self)
 	_on_instance_hovered(indeed)
 
 func get_sprite() -> Sprite2D:
@@ -64,4 +62,7 @@ func set_as_hovered(indeed:bool) -> void:
 	if not is_belonging_to_player():
 		return
 	_is_hovered = indeed
-	_on_hovered(true)
+	_on_hovered(indeed)
+
+func is_hovered() -> bool:
+	return _is_hovered

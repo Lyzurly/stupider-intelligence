@@ -24,9 +24,14 @@ func update_interactable_hover_state(of_type:LOGS) -> void:
 		_mouse_pos = interactable.get_local_mouse_position()
 
 		if interactable.get_sprite().get_rect().has_point(_mouse_pos):
-			#print("INTERACTABLE ",interactable.name," FOUND BY MOUSE")
+			print("INTERACTABLE ",interactable.name," FOUND BY MOUSE")
 			set_hovered_interactable(true,interactable)
 			interactable.set_as_hovered(true)
+		elif not interactable.get_sprite().get_rect().has_point(_mouse_pos) \
+		and interactable.is_hovered():
+			print("It's OVER: INTERACTABLE ",interactable.name," LOST BY MOUSE")
+			set_hovered_interactable(false,interactable)
+			interactable.set_as_hovered(false)
 
 func get_log(which:LOGS) -> Array[Maze_Interactable]:
 	match which:

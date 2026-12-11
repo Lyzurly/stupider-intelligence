@@ -12,12 +12,15 @@ func _ready() -> void:
 	_ready_subclass()
 	
 func _ready_who_controls() -> void:
+	if is_class("Control"):
+		## Excludes the TextureRect overlays, which aren't technically children of the maze itself
+		return
 	assert(
 		 _ready_get_battle_maze_template(),
 		"Okay lmao um so this interacatable can't find its og generator nor who controls it so um..."
 	)
 	var my_maze_generator: Battle_Maze_Template = \
-		get_parent().get_parent().get_parent().get_parent()
+		_ready_get_battle_maze_template()
 	_set_who_controls(
 		my_maze_generator.get_who_controls())
 		
