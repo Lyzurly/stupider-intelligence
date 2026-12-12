@@ -9,17 +9,17 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7xsij"]
 
 [node name="MenuRow_NewOrLoadGame_HSplitContainer" type="HSplitContainer" unique_id=417826448]
+size_flags_horizontal = 3
 theme = ExtResource("1_q5gpp")
 theme_override_constants/separation = 37
-split_offsets = PackedInt32Array(960)
 dragging_enabled = false
 dragger_visibility = 1
-split_offset = 960
 script = ExtResource("2_tts8k")
 
 [node name="MenuBox_Title" parent="." unique_id=724700207 instance=ExtResource("1_qmse7")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="PanelContainer" parent="MenuBox_Title" index="0" unique_id=1201823463]
 theme_override_styles/panel = SubResource("StyleBoxEmpty_eyguf")
@@ -38,6 +38,7 @@ text = "New Game"
 [node name="MenuBox_Info" parent="." unique_id=134378062 instance=ExtResource("1_qmse7")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="PanelContainer" parent="MenuBox_Info" index="0" unique_id=1201823463]
 theme_override_styles/panel = SubResource("StyleBoxEmpty_7xsij")

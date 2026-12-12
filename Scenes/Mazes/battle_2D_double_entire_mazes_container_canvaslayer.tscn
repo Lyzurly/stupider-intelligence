@@ -12,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
 theme_override_constants/margin_left = 77
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Mazes_MarginContainer" unique_id=2097214869]
@@ -19,11 +20,12 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(300, 0)
 offset_transform_visual_only = false
+stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="Mazes_MarginContainer/SubViewportContainer" unique_id=1667783123]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1920, 1080)
+size = Vector2i(1843, 1080)
 render_target_update_mode = 4
 
 [node name="BattleMaze_Container_Player_Node2D" parent="Mazes_MarginContainer/SubViewportContainer/SubViewport" unique_id=599702001 instance=ExtResource("1_i31xd")]
@@ -33,11 +35,12 @@ script = ExtResource("2_1fyqx")
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(-380, 0)
+stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="Mazes_MarginContainer/SubViewportContainer2" unique_id=2086399482]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1920, 1080)
+size = Vector2i(1843, 1080)
 render_target_update_mode = 4
 
 [node name="BattleMaze_Container_Opponent_Node2D" parent="Mazes_MarginContainer/SubViewportContainer2/SubViewport" unique_id=546412035 instance=ExtResource("1_i31xd")]
