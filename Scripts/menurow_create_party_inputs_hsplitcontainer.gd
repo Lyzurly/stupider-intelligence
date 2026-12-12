@@ -59,13 +59,13 @@ func _on_any_input_used(_doesnt_matter:Variant=666) -> void:
 	Manage_MenuBehavior.ref.a_create_party_property_was_set.emit()
 
 func _on_randomize_party() -> void:
-	var names_list = Manage_Party.ref.get_random_names()
-	var name1: String = names_list.pop_front()
-	var name2: String = names_list.pop_front()
+	var name1 = Manage_Party.ref.get_random_character_name()
+	var name2 = Manage_Party.ref.get_random_character_name()
 	_name1_textbox().text = name1
 	_name2_textbox().text = name2
 	_on_name1_changed(name1)
 	_on_name2_changed(name2)
+	print("PARTY: Names are ",name1," and ",name2)
 	
 	var class_count: int = _class1_dropdown().item_count
 	var class1: int = randi_range(1,class_count-1)
@@ -74,5 +74,6 @@ func _on_randomize_party() -> void:
 	_class2_dropdown().select(class2)
 	_on_class1_chosen(class1)
 	_on_class2_chosen(class2)
+	print("PARTY: Classes are ",Manage_Party.CLASSES.find_key(class1)," and ",Manage_Party.CLASSES.find_key(class2))
 
 	_on_any_input_used()

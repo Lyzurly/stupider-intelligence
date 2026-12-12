@@ -7,11 +7,16 @@ func _init() -> void:
 signal randomize_party
 @warning_ignore_restore("unused_signal")
 
-var _random_names_list: Array[String] = ["Bilal","Kelly","Yorsena","Falerin","Piloo","Zkeh","Qwi"]
-func get_random_names() -> Array[String]:
-	var new_list:Array[String] = _random_names_list.duplicate()
-	new_list.shuffle()
-	return new_list
+const _RANDOM_NAMES_LIST: Array[String] = [
+	"Jane","John","Bilal","Kelly","Yorsena","Falerin","Piloo","Zkeh","Qwi","Nova","Jess","Gonyus","Aieu","Blonik","Beebik","Tom","Tina","Demarius","Kiara","Shonda","Shane","Terrance","Tia","Tyler","Cecilia","Johnson","Simpson","Carver","Palak","Thakkar","Casey","Sam","Grant","Bella","J. Watson","K. Sanders","Joanne","Harry","Victoria","Renee","Paula","Jeff","Yoshida","Mario","Luigi","Robin","Robyn","R. Stefans","Stefano","Julianna","Juliano","Juan","Ymir","Mohammed","Abram","Stacey","Ron","Ron A.","Billie","Carpenter","Josh","Sylvia","Elizabeth","Gertrude","Kayla","Pippy","Maddie","Susie","Jeanette","Mark","Jake","Nathan","B. Hilton"
+	]
+var _random_names_list: Array[String] = []
+func get_random_character_name() -> String:
+	print("Shuffling names in list \n",_random_names_list,"\n...")
+	_random_names_list.shuffle()
+	print("Fetching random name from \n",_random_names_list,"\n...")
+	var charname: String = _random_names_list.pop_front()
+	return charname
 	
 enum CHARACTERS {
 	NONE,
@@ -163,6 +168,17 @@ var _party_data: Dictionary[CHARACTERS,Dictionary] = {
 
 var _include_debug_classes: bool = false ## e.g. Legend
 const _DEBUG_CLASS_COUNT: int = 1
+
+func _ready() -> void:
+	_ready_connections()
+
+func _ready_connections() -> void:
+	randomize_party.connect(_on_randomize_party)
+
+func _on_randomize_party() -> void:
+	print("Refilling random names list...")
+	_random_names_list.clear()
+	_random_names_list.append_array(_RANDOM_NAMES_LIST)
 
 func has_debug_classes() -> bool:
 	return _include_debug_classes
