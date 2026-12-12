@@ -3,6 +3,8 @@ static var ref: Manage_Cursor
 func _init() -> void:
 	ref = self
 	
+signal action_area_hovered(action_area:Action_Area)
+	
 var _currently_via: Hoverable_CanvasItem = null
 var _previously_via: Hoverable_CanvasItem = null
 var _currently_hovering: HOVERING = HOVERING.NOTHING	
@@ -184,6 +186,7 @@ via:Hoverable_CanvasItem
 	print("Action area tile hovered")
 	var action_area:Action_Area = via as Action_Area
 	action_area.highlight(true)
+	action_area_hovered.emit(action_area)
 func _on_previously_action_area_tile(
 via:Hoverable_CanvasItem
 ) -> void:

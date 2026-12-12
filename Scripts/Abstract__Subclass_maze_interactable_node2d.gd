@@ -52,7 +52,7 @@ func _physics_process_check_subclass_hoverstate() -> void:
 func _on_hovered(indeed:bool) -> void:
 	if not is_belonging_to_player():
 		return
-	print(indeed, ": Hovering interactable ",self)
+	#print(indeed, ": Hovering interactable ",self)
 	_on_instance_hovered(indeed)
 
 func get_sprite() -> Sprite2D:
@@ -68,5 +68,9 @@ func is_hovered() -> bool:
 	return _is_hovered
 	
 func _zoom_hover(zoom_in:bool) -> void:
+	Manage_Ability_ProgramPath.ref.get_current_arrow().visible = \
+		false if zoom_in else true
+	self.modulate = \
+		Color(18.892, 18.892, 18.892, 1.0) if zoom_in else Color(1.0, 1.0, 1.0, 1.0)
 	self.scale = \
-		Vector2(1.5,1.5) if zoom_in else Vector2(1.,1.)
+		Vector2(1.3,1.3) if zoom_in else Vector2(1.,1.)
