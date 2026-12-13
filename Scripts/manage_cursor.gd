@@ -3,7 +3,7 @@ static var ref: Manage_Cursor
 func _init() -> void:
 	ref = self
 	
-signal action_area_hovered(action_area:Action_Area)
+signal hoverable_unhovered(which:Hoverable_CanvasItem)
 	
 var _currently_via: Hoverable_CanvasItem = null
 var _previously_via: Hoverable_CanvasItem = null
@@ -33,6 +33,20 @@ func _physics_process_monitor_hover_state() -> void:
 		if via_untyped.is_pre_placed():
 			return
 	if not is_inside_hoverable(_currently_via):
+		
+		#region Debug for mouse, delete later ==========================================
+		#var mouse_position: Vector2 = _currently_via.get_local_mouse_position()
+		#var _currently_via_rect: Rect2 = \
+			#_currently_via.get_my_rectangle()
+		#var abs_rect: Rect2 = \
+			#Rect2(
+				#_currently_via_rect.position,
+				#_currently_via_rect.size
+				#)
+		#print("\n",_currently_via.name, "is not seen by mouse based on these values:")
+		#print(_currently_via.name,"\n",abs_rect,"\nat ",mouse_position,"?")
+		#endregion --------------------------------------------------------------------
+		
 		change_hover_state(HOVERING.NOTHING,null)
 
 #func _physics_process_keep_carrying() -> void:
@@ -144,7 +158,7 @@ func _check_nothing() -> bool:
 		return false
 	return true
 func _on_nothing() -> void:
-	pass
+	hoverable_unhovered.emit(_previously_via)
 func _on_previously_nothing() -> void:
 	pass
 
@@ -185,8 +199,8 @@ via:Hoverable_CanvasItem
 ) -> void:
 	print("Action area tile hovered")
 	var action_area:Action_Area = via as Action_Area
-	action_area.highlight(true)
-	action_area_hovered.emit(action_area)
+	Manage_Action_Areas.ref.set_currently_hovered(
+		action_area)
 func _on_previously_action_area_tile(
 via:Hoverable_CanvasItem
 ) -> void:

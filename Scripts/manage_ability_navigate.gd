@@ -27,13 +27,10 @@ func _check_velocity(delta:float) -> void:
 	if not pawn_velocity.is_equal_approx(Vector2.ZERO):
 		print("Navigating... ")
 		_navigation_time += delta * _DELTA_DESCALAR
-		var limit: float = Manage_Abilities.ref.get_current_limit()
-		Manage_Abilities.ref.set_current_limit(
-			limit - _navigation_time
-			)
-		
-		if limit <= 0.:
-			_on_end_turn()
+		update_limit(-_navigation_time)
+
+func _update_instance_limit(_any_left:bool) -> void:
+	pass
 
 func _on_instance_is_doing() -> void:
 	pass

@@ -10,6 +10,7 @@ signal ability_ended(which:ABILITIES)
 signal end_turn()
 @warning_ignore_restore("unused_signal")
 
+var _current_manager: Manage_Ability = null
 var _current: ABILITIES = ABILITIES.NONE
 enum ABILITIES { ## Abilities party members can use
 	NONE,
@@ -40,6 +41,11 @@ func get_current() -> ABILITIES:
 	return _current
 func _set_current_by_enum(to: ABILITIES) -> void:
 	_current = to
+	
+func get_current_manager() -> Manage_Ability:
+	return _current_manager
+func set_current_manager(to:Manage_Ability) -> void:
+	_current_manager = to
 	
 func _on_ability_chosen(
 to_abil: ABILITIES,

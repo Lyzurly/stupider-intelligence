@@ -26,6 +26,10 @@ window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/log/plugin.cfg", "res://addons/script_splitter/plugin.cfg")
+
 [filesystem]
 
 import/blender/enabled=false
@@ -116,6 +120,11 @@ Skip={
 3d_physics/layer_1="Ground N Walls"
 3d_physics/layer_2="OW_Underworld"
 3d_physics/layer_3="Player"
+
+[log_gd]
+
+config/log_level=0
+config/show_log_level_selector=true
 
 [physics]
 

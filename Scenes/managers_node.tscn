@@ -30,6 +30,10 @@
 [ext_resource type="Script" uid="uid://g76oul1o2ewh" path="res://Scripts/manage_player_lighting.gd" id="28_tlj3l"]
 [ext_resource type="Script" uid="uid://dj1clxf2c36ot" path="res://Scripts/manage_transitions.gd" id="29_twh18"]
 [ext_resource type="Script" uid="uid://wxi6g4e6ti12" path="res://Scripts/manage_cursor.gd" id="30_lnv7k"]
+[ext_resource type="Script" uid="uid://b2olqgyc08j14" path="res://Scripts/manage_maze_action_icons.gd" id="31_67o1g"]
+[ext_resource type="PackedScene" uid="uid://c7q2t5e8yljcm" path="res://Scenes/icon_crosshair_node2d.tscn" id="31_s8ryx"]
+[ext_resource type="PackedScene" uid="uid://brf0agehnb52o" path="res://Scenes/icon_box_sprite_node2d.tscn" id="33_we5ve"]
+[ext_resource type="Script" uid="uid://deneg8v7yf2fe" path="res://Scripts/manage_action_areas.gd" id="34_uki8y"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feik5"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -153,3 +157,20 @@ script = ExtResource("29_twh18")
 
 [node name="Manage_Cursor" type="Node" parent="." unique_id=1640806739]
 script = ExtResource("30_lnv7k")
+
+[node name="Manage_MazeActionIcons" type="Node" parent="." unique_id=386606753]
+script = ExtResource("31_67o1g")
+
+[node name="Held_Icons" type="Node2D" parent="Manage_MazeActionIcons" unique_id=1873549139]
+unique_name_in_owner = true
+visible = false
+z_index = 4096
+
+[node name="Icon_Crosshair" parent="Manage_MazeActionIcons/Held_Icons" unique_id=483327228 instance=ExtResource("31_s8ryx")]
+unique_name_in_owner = true
+
+[node name="Icon_Box_Sprite" parent="Manage_MazeActionIcons/Held_Icons" unique_id=1064924240 instance=ExtResource("33_we5ve")]
+unique_name_in_owner = true
+
+[node name="Manage_Action_Areas" type="Node" parent="." unique_id=905146829]
+script = ExtResource("34_uki8y")

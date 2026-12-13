@@ -41,3 +41,6 @@ func _on_instance_end_turn() -> void:
 
 func _on_instance_battle_ended() -> void:
 	pass
+
+func _update_instance_limit(_any_left:bool) -> void:
+	pass

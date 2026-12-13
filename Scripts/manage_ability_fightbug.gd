@@ -25,20 +25,15 @@ func fight_bug() -> void:
 		false,hovered_bug,Manage_Maze_Interactables.LOGS.BUGS)
 	
 	var action_area_replacement: Action_Area = \
-		_BATTLE_MAZE_ACTION_AREA_SCENE.instantiate() as Action_Area
+		Manage_Action_Areas.ref.create_new_action_area()
 	var bug_parent: Node2D = hovered_bug.get_parent()
 	bug_parent.add_child(action_area_replacement)
 	action_area_replacement.position = hovered_bug.position
 	hovered_bug.queue_free()
+	update_limit(-1)
 	
-	Manage_Abilities.ref.set_current_limit(
-		Manage_Abilities.ref.get_current_limit() - 1)
-		
-	if Manage_Abilities.ref.get_current_limit() \
-	<= 0:
-		_on_instance_end_turn()
-	else:
-		pass
+func _update_instance_limit(_any_left:bool) -> void:
+	pass
 			
 func _on_instance_ability_chosen(
 ability:Manage_Abilities.ABILITIES,

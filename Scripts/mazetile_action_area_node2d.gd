@@ -11,10 +11,13 @@ func _my_hover_state() -> Manage_Cursor.HOVERING:
 	return Manage_Cursor.HOVERING.ACTION_AREA_TILE
 
 func _my_rectangle() -> Rect2:
-	return %Box_Sprite2D.get_rect()
+	return %Rectangle_Sprite2D.get_rect()
 
 func _physics_process_instance(_delta:float):
 	pass
+	
+func _on_hovered_instance(indeed:bool) -> void:
+	highlight(indeed)
 	
 func highlight(indeed:bool) -> void:
 	print(indeed,": highlighting an action area")

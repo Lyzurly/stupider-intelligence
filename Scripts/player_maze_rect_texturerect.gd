@@ -11,3 +11,6 @@ func _my_rectangle() -> Rect2:
 	
 func _physics_process_instance(_delta:float):
 	pass
+
+func _on_hovered_instance(indeed:bool) -> void:
+	Log.pr(indeed,": Player maze hovered!")

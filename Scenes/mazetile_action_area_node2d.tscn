@@ -17,6 +17,6 @@ fill_to = Vector2(0, 0.5)
 [node name="battle_maze_action_area_Node2D" type="Node2D" unique_id=1710273929]
 script = ExtResource("1_3gywk")
 
-[node name="Box_Sprite2D" type="Sprite2D" parent="." unique_id=502251036]
+[node name="Rectangle_Sprite2D" type="Sprite2D" parent="." unique_id=502251036]
 unique_name_in_owner = true
 texture = SubResource("GradientTexture2D_3gywk")

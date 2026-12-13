@@ -7,12 +7,11 @@
 	which:Manage_Abilities.ABILITIES,
 	of:Manage_Party.CLASSES
 	) -> void
-@abstract func _on_instance_end_turn()
-@abstract func _on_instance_battle_ended()
-@abstract func _on_instance_is_doing()
-@abstract func _on_instance_is_not_doing()
-
-const _BATTLE_MAZE_ACTION_AREA_SCENE: PackedScene = preload("uid://dspubit0vhjg")
+@abstract func _on_instance_end_turn() -> void
+@abstract func _on_instance_battle_ended() -> void
+@abstract func _on_instance_is_doing() -> void
+@abstract func _on_instance_is_not_doing() -> void
+@abstract func _update_instance_limit(any_left:bool) -> void
 
 var _is_doing: bool = false
 
@@ -41,14 +40,32 @@ func _physics_process(delta: float) -> void:
 	if not Manage_PlayerActionPawn.ref.get_current_action_pawn():
 		return
 	_physics_process_instance(delta)
+	
+func update_limit(by:float) -> void:
+	var previous: float = Manage_Abilities.ref.get_current_limit()
+	Manage_Abilities.ref.set_current_limit(
+		previous + by
+		)
+	#print(name,"'s limit count changed from ",str(previous)," to ",str(Manage_Abilities.ref.get_current_limit()),"...")
+	
+	var any_left:bool = false
+	if Manage_Abilities.ref.get_current_limit() \
+	<= 0:
+		any_left = false
+		Manage_Abilities.ref.end_turn.emit()
+	else:
+		any_left = true
+	_update_instance_limit(any_left)
 
 func _on_ability_chosen(
 	which:Manage_Abilities.ABILITIES,
 	of:Manage_Party.CLASSES
 	) -> void:
+		Manage_Abilities.ref.set_current_manager(self)
 		_on_instance_ability_chosen(which,of)
 		
 func _on_end_turn() -> void:
+	Manage_Abilities.ref.set_current_manager(null)
 	_on_instance_end_turn()
 
 func _on_battle_ended() -> void:

@@ -19,8 +19,6 @@ scenes/5/scene = ExtResource("5_i82hl")
 scenes/6/scene = ExtResource("6_emsu7")
 scenes/7/scene = ExtResource("7_7qc7v")
 
-[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_emsu7"]
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7qc7v"]
 texture = ExtResource("7_dak2e")
 texture_region_size = Vector2i(48, 48)
@@ -36,5 +34,4 @@ navigation_layer_0/layers = 1
 custom_data_layer_0/name = "Bug"
 custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetScenesCollectionSource_xn5wa")
-sources/1 = SubResource("TileSetScenesCollectionSource_emsu7")
 sources/2 = SubResource("TileSetAtlasSource_7qc7v")

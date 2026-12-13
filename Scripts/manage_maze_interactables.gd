@@ -5,12 +5,10 @@ func _init() -> void:
 
 enum LOGS {
 	BUGS,
-	ACTION_AREAS,
 	ARROWS
 	}
 
 var _all_bugs: Array[Maze_Interactable] = []
-var _all_action_areas: Array[Maze_Interactable] = []
 var _all_arrows: Array[Maze_Interactable] = []
 
 var _hovered_interactable: Maze_Interactable
@@ -23,11 +21,11 @@ func update_interactable_hover_state(of_type:LOGS) -> void:
 			continue
 		_mouse_pos = interactable.get_local_mouse_position()
 
-		if interactable.get_sprite().get_rect().has_point(_mouse_pos):
+		if interactable.get_size_sprite().get_rect().has_point(_mouse_pos):
 			#print("INTERACTABLE ",interactable.name," FOUND BY MOUSE")
 			set_hovered_interactable(true,interactable)
 			interactable.set_as_hovered(true)
-		elif not interactable.get_sprite().get_rect().has_point(_mouse_pos) \
+		elif not interactable.get_size_sprite().get_rect().has_point(_mouse_pos) \
 		and interactable.is_hovered():
 			print("It's OVER: INTERACTABLE ",interactable.name," LOST BY MOUSE")
 			set_hovered_interactable(false,interactable)
@@ -37,8 +35,6 @@ func get_log(which:LOGS) -> Array[Maze_Interactable]:
 	match which:
 		LOGS.BUGS:
 			return _all_bugs
-		LOGS.ACTION_AREAS:
-			return _all_action_areas
 		LOGS.ARROWS:
 			return _all_arrows
 	return []

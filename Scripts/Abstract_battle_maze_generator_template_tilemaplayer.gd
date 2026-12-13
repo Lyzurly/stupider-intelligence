@@ -36,6 +36,10 @@ func _ready_who_controls() -> void:
 	_set_who_controls(
 		controlled_container.get_who_controls_me()
 	)
+	Manage_BattleScene.ref.set_current_maze_template(
+		get_who_controls_me(),
+		self
+	)
 
 func _ready_segments() -> void:
 	var inward_scene: PackedScene = \

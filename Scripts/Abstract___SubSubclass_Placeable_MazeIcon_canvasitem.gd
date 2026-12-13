@@ -1,0 +1,96 @@
+@abstract class_name Placeable_MazeIcon extends Maze_Interactable
+## Subclass of abstract [Maze_Interactable], which itself is a subclass of abstract [Maze_Object].
+
+var _is_placeable: bool = true
+var _is_pre_placed: bool = false
+var _is_placed: bool = false
+var _hover_ready:bool = false
+
+func _ready_subsubclass() -> void:
+	_make_visible(false)
+
+func is_hover_ready() -> bool:
+	return _hover_ready
+func is_pre_placed() -> bool:
+	return _is_pre_placed
+func is_placed() -> bool:
+	return _is_placed 
+
+func set_hover_readiness(indeed:bool) -> void:
+	if indeed: _hover_ready = true
+	else: _hover_ready = false
+
+func place_me(indeed:bool) -> void:
+	if is_placed():
+		return
+	print("Place initiated on ",self)
+	if not _is_placeable:
+		print("Place abandoned; Not placeable")
+		return
+	assert(
+		not is_placed(),
+		"WHOA whoa why we able to place " + name + " if it IS placed lmao"
+		)
+	if indeed:
+		print("Trying to place ",name,"...")
+	else:
+		print("Trying to UNPLACE ",name,"...")
+	#if not visible:
+		#print("Place abandoned; Not visible")
+		#return
+	if is_pre_placed():
+		if indeed: ## Action1
+			print(name," is pre-placed; Placing!")
+			if not Manage_Cursor.ref.get_hovered_item():
+				print("Place abandoned; no hovered thing to place it on is found!")
+				return
+			if not Manage_Action_Areas.ref.get_currently_hovered():
+				print("Place abandoned; hovered Action Area to place it on is not found! It did find ",Manage_Cursor.ref.get_hovered_item()," though lol")
+				return
+			
+			_is_pre_placed = false
+			_is_placed = true
+			Manage_MazeActionIcons.ref.place_held_placeable(self,false)
+			Manage_Cursor.ref.lock(false,_get_as_node())
+			Manage_Abilities.ref.get_current_manager().update_limit(-1)
+			Manage_MazeActionIcons.ref.interactable_icon_on_stamp(self)
+		else: ## Action2
+			print(name," is pre-placed; Un-Pre-Placing!")
+			_is_pre_placed = false
+			get_sprite().visible = false
+			Manage_MazeActionIcons.ref.held_icons_visibility(true)
+			Manage_Cursor.ref.lock(false,_get_as_node())
+			
+	else: ## Neither placed not pre-placed
+		if indeed:
+			print(name,"is not pre-placed; Pre-Placing!")
+			_make_visible(true)
+			Manage_Cursor.ref.lock(true,_get_as_node())
+			_is_pre_placed = true
+			get_sprite().visible = true
+			Manage_MazeActionIcons.ref.held_icons_visibility(false)
+			Manage_MazeActionIcons.ref.interactable_icon_visibility(
+				get_sprite(),true,.3,Vector2(1.3,1.3))
+			#Manage_MazeActionIcons.ref.interactable_icon_visibility(
+				#get_sprite(),false,.2)
+		else: ## Try removing a placed arrow
+			pass
+			#Manage_Ability_ProgramPath.ref.remove_arrow()
+
+func lock_use(indeed:bool) -> void:
+	if indeed:
+		_is_placeable = false
+		visible = false
+	else:
+		_is_placeable = true
+		visible = true
+		
+func _make_visible(indeed:bool) -> void:
+	if indeed:
+		var action_area: Action_Area = \
+			Manage_Action_Areas.ref.get_currently_hovered()
+		self.global_position = action_area.global_position
+		visible = true
+	else:
+		self.global_position = Vector2(0.,-2000)
+		visible = false

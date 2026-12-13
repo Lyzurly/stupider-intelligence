@@ -16,77 +16,6 @@ gradient = SubResource("Gradient_4ofcq")
 width = 48
 height = 48
 
-[sub_resource type="Gradient" id="Gradient_tadp0"]
-offsets = PackedFloat32Array(0.58774376)
-colors = PackedColorArray(0.30960003, 0.6490133, 0.86, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_h2krq"]
-gradient = SubResource("Gradient_tadp0")
-width = 5
-height = 14
-
-[sub_resource type="Gradient" id="Gradient_pwlg1"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0.26080248, 0.5185185, 0.7376543, 0.97993827)
-colors = PackedColorArray(0.30960003, 0.6490133, 0.86, 0, 0.30960003, 0.6490133, 0.86, 1, 0.30960003, 0.6490133, 0.86, 0, 0.30960003, 0.6490133, 0.86, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_eg6hs"]
-gradient = SubResource("Gradient_pwlg1")
-width = 44
-height = 44
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="Animation" id="Animation_4ofcq"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Crosshair:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_v31hd"]
-resource_name = "pulse"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Crosshair:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.7666667),
-"transitions": PackedFloat32Array(0.45062527, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.2, 1.2)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ofcq"]
-_data = {
-&"RESET": SubResource("Animation_4ofcq"),
-&"pulse": SubResource("Animation_v31hd")
-}
-
-[sub_resource type="Gradient" id="Gradient_h2krq"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0.7654321, 0.85493827)
-colors = PackedColorArray(0.30960003, 0.6490133, 0.86, 0, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_pwlg1"]
-gradient = SubResource("Gradient_h2krq")
-width = 48
-height = 48
-fill = 2
-fill_from = Vector2(0.5, 0.5)
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_f3u0v"]
 radius = 1.0
 
@@ -124,46 +53,9 @@ texture = SubResource("GradientTexture2D_sgp1o")
 unique_name_in_owner = true
 visible = false
 
-[node name="Crosshair" type="Node2D" parent="PreArrowSprites" unique_id=1201266934]
-
-[node name="CrossVert_Sprite2D" type="Sprite2D" parent="PreArrowSprites/Crosshair" unique_id=1971276039]
-position = Vector2(2.3841858e-07, -13)
-texture = SubResource("GradientTexture2D_h2krq")
-
-[node name="CrossVert2_Sprite2D" type="Sprite2D" parent="PreArrowSprites/Crosshair" unique_id=1307818086]
-position = Vector2(2.3841858e-07, 13)
-texture = SubResource("GradientTexture2D_h2krq")
-
-[node name="CrossHoriz_Sprite2D" type="Sprite2D" parent="PreArrowSprites/Crosshair" unique_id=194632030]
-position = Vector2(13, 5.9604645e-08)
-rotation = 1.5707964
-texture = SubResource("GradientTexture2D_h2krq")
-
-[node name="CrossHoriz2_Sprite2D" type="Sprite2D" parent="PreArrowSprites/Crosshair" unique_id=1330964841]
-position = Vector2(-13, 5.9604645e-08)
-rotation = 1.5707964
-texture = SubResource("GradientTexture2D_h2krq")
-
-[node name="Circle_Sprite2D3" type="Sprite2D" parent="PreArrowSprites/Crosshair" unique_id=2131526110]
-position = Vector2(2.3841858e-07, 5.9604645e-08)
-rotation = 1.5707964
-texture = SubResource("GradientTexture2D_eg6hs")
-
-[node name="Crosshair_AnimationPlayer" type="AnimationPlayer" parent="PreArrowSprites/Crosshair" unique_id=1562701511]
-unique_name_in_owner = true
-root_node = NodePath("../..")
-libraries/ = SubResource("AnimationLibrary_4ofcq")
-
-[node name="Box_Sprite2D" type="Sprite2D" parent="PreArrowSprites" unique_id=823285729]
-unique_name_in_owner = true
-position = Vector2(2.3841858e-07, 5.9604645e-08)
-texture = SubResource("GradientTexture2D_pwlg1")
-
 [node name="PawnSeeker_Area2D" type="Area2D" parent="." unique_id=1354261780]
 unique_name_in_owner = true
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PawnSeeker_Area2D" unique_id=1336154623]
 shape = SubResource("CircleShape2D_f3u0v")
-
-[node name="Pre-ArrowSprites" type="Node2D" parent="." unique_id=1582806185]

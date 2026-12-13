@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://c7q2t5e8yljcm"]
+
+[ext_resource type="Script" uid="uid://5sm1bdef0y0d" path="res://Scripts/icon_crosshair_node2d.gd" id="1_s18v5"]
+
+[sub_resource type="Gradient" id="Gradient_tadp0"]
+offsets = PackedFloat32Array(0.58774376)
+colors = PackedColorArray(0.30960003, 0.6490133, 0.86, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h2krq"]
+gradient = SubResource("Gradient_tadp0")
+width = 5
+height = 14
+
+[sub_resource type="Gradient" id="Gradient_pwlg1"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.26080248, 0.5185185, 0.7376543, 0.97993827)
+colors = PackedColorArray(0.30960003, 0.6490133, 0.86, 0, 0.30960003, 0.6490133, 0.86, 1, 0.30960003, 0.6490133, 0.86, 0, 0.30960003, 0.6490133, 0.86, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eg6hs"]
+gradient = SubResource("Gradient_pwlg1")
+width = 44
+height = 44
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Animation" id="Animation_4ofcq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_v31hd"]
+resource_name = "pulse"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7666667),
+"transitions": PackedFloat32Array(0.45, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"animation_debug_called_by_animation"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ofcq"]
+_data = {
+&"RESET": SubResource("Animation_4ofcq"),
+&"pulse": SubResource("Animation_v31hd")
+}
+
+[node name="Icon_Crosshair" type="Node2D" unique_id=483327228]
+script = ExtResource("1_s18v5")
+
+[node name="CrossVert_Sprite2D" type="Sprite2D" parent="." unique_id=2121523552]
+position = Vector2(2.3841858e-07, -13)
+texture = SubResource("GradientTexture2D_h2krq")
+
+[node name="CrossVert2_Sprite2D" type="Sprite2D" parent="." unique_id=1844471570]
+position = Vector2(2.3841858e-07, 13)
+texture = SubResource("GradientTexture2D_h2krq")
+
+[node name="CrossHoriz_Sprite2D" type="Sprite2D" parent="." unique_id=1854660553]
+position = Vector2(13, 5.9604645e-08)
+rotation = 1.5707964
+texture = SubResource("GradientTexture2D_h2krq")
+
+[node name="CrossHoriz2_Sprite2D" type="Sprite2D" parent="." unique_id=1095155861]
+position = Vector2(-13, 5.9604645e-08)
+rotation = 1.5707964
+texture = SubResource("GradientTexture2D_h2krq")
+
+[node name="Circle_Sprite2D3" type="Sprite2D" parent="." unique_id=1143400229]
+position = Vector2(2.3841858e-07, 5.9604645e-08)
+rotation = 1.5707964
+texture = SubResource("GradientTexture2D_eg6hs")
+
+[node name="Crosshair_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=386917897]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_4ofcq")

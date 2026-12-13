@@ -50,22 +50,14 @@ func remove_arrow() -> void:
 		false,hovered_arrow,Manage_Maze_Interactables.LOGS.ARROWS)
 
 	hovered_arrow.queue_free()
-	update_arrow_limit(1)
+	update_limit(1)
 
-func update_arrow_limit(by:float) -> void:
-	var previous: float = Manage_Abilities.ref.get_current_limit()
-	Manage_Abilities.ref.set_current_limit(
-		previous + by
-		)
-	print("Arrow count changed from ",str(previous)," to ",str(Manage_Abilities.ref.get_current_limit()),"...")
-	if Manage_Abilities.ref.get_current_limit() \
-	<= 0:
-		Manage_Abilities.ref.end_turn.emit()
-	else:
-		print("Giving the player another arrow...")
-		Manage_Ability_ProgramPath.ref.give_player_an_arrow()
-		
-
+func _update_instance_limit(any_left:bool) -> void:
+	pass
+	#if any_left:
+		#print("Giving the player another arrow...")
+		#Manage_Ability_ProgramPath.ref.give_player_an_arrow()
+	
 func get_readiness() -> bool:
 	return _programming_ready
 func set_readiness(indeed:bool) -> void:
@@ -76,13 +68,14 @@ func set_readiness(indeed:bool) -> void:
 		_programming_ready = false
 	print("It is ",indeed," that programming is ready!")
 	
-func give_player_an_arrow() -> void:
+func give_player_an_arrow() -> Programmed_Arrow:
 	var arrow: Programmed_Arrow = \
 		_PROGRAM_ARROW.instantiate()
 		
 	_current_arrow = arrow
 	
 	programming.emit(arrow)
+	return arrow
 	
 func _on_instance_ability_chosen(
 ability:Manage_Abilities.ABILITIES,

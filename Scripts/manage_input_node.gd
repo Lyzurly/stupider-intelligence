@@ -189,7 +189,7 @@ func _place_arrow(indeed:bool) -> void:
 	
 	var arrow: Programmed_Arrow = \
 		Manage_Ability_ProgramPath.ref.get_current_arrow()
-	arrow.place_me(indeed)
+	Manage_MazeActionIcons.ref.place_held_placeable(arrow,indeed)
 	
 	print(indeed," Input tried placing arrow ",arrow,"!")
 

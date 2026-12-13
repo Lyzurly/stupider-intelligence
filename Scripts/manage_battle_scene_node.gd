@@ -17,6 +17,37 @@ var _current_scene: PackedScene
 var _current_maze_canvaslayer: CanvasLayer
 var _current_menu_canvaslayer: CanvasLayer
 
+var _current_player_maze_template: Battle_Maze_Template
+var _current_opponent_maze_template: Battle_Maze_Template
+	
+func get_current_maze_template(
+which:Battle_Maze_Container.WHO_CONTROLS
+) -> Battle_Maze_Template:
+	var template: Battle_Maze_Template = null
+	match which:
+		Battle_Maze_Container.WHO_CONTROLS.PLAYER:
+			template = _current_player_maze_template
+		Battle_Maze_Container.WHO_CONTROLS.OPPONENT:
+			template = _current_opponent_maze_template
+		_:
+			pass
+	return template
+	
+func set_current_maze_template(
+which:Battle_Maze_Container.WHO_CONTROLS,
+to:Battle_Maze_Template,
+) -> void:
+	match which:
+		Battle_Maze_Container.WHO_CONTROLS.PLAYER:
+			_current_player_maze_template = to
+		Battle_Maze_Container.WHO_CONTROLS.OPPONENT:
+			_current_opponent_maze_template = to
+		_:
+			assert(
+				false,
+				"y u set non template to template lol, namely " + to.name
+				)
+	
 func _ready_instance() -> void:
 	pass
 
