@@ -54,6 +54,8 @@ which:ANIMATIONS
 	var animation_name: String = \
 		ANIMATIONS.find_key(which)
 	if indeed:
+		if _animation_player.is_playing():
+			return
 		print("prepping animation ",animation_name,"...")
 		#if _animation_player.is_playing():
 			#return

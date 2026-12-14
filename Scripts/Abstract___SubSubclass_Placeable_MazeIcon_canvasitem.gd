@@ -15,6 +15,12 @@ func is_pre_placed() -> bool:
 	return _is_pre_placed
 func is_placed() -> bool:
 	return _is_placed 
+	
+func _on_subclass_hovered(indeed:bool) -> void:
+	if not is_placed():
+		return
+	#Log.pr(indeed, ": Hovering placed interactable ",self)
+	_on_instance_hovered(indeed)
 
 func set_hover_readiness(indeed:bool) -> void:
 	if indeed: _hover_ready = true
@@ -35,21 +41,32 @@ func place_me(indeed:bool) -> void:
 		print("Trying to place ",name,"...")
 	else:
 		print("Trying to UNPLACE ",name,"...")
+	
+	if not Manage_Cursor.ref.get_hovered_item():
+		print("Place abandoned; no hovered thing to place it on is found!")
+		return
+	if not Manage_Action_Areas.ref.get_currently_hovered():
+		print("Place abandoned; hovered Action Area to place it on is not found! It did find ",Manage_Cursor.ref.get_hovered_item()," though lol")
+		return
+	if Manage_Action_Areas.ref.get_currently_hovered(
+	).get_placeable():
+		print("Place abandoned; ",
+		Manage_Action_Areas.ref.get_currently_hovered(
+			).get_placeable(),
+		" is already placed in this action area hahah")
+		return
+		
 	#if not visible:
 		#print("Place abandoned; Not visible")
 		#return
 	if is_pre_placed():
 		if indeed: ## Action1
 			print(name," is pre-placed; Placing!")
-			if not Manage_Cursor.ref.get_hovered_item():
-				print("Place abandoned; no hovered thing to place it on is found!")
-				return
-			if not Manage_Action_Areas.ref.get_currently_hovered():
-				print("Place abandoned; hovered Action Area to place it on is not found! It did find ",Manage_Cursor.ref.get_hovered_item()," though lol")
-				return
 			
 			_is_pre_placed = false
 			_is_placed = true
+			Manage_Action_Areas.ref.get_currently_hovered(
+				).set_placeable(self)
 			Manage_MazeActionIcons.ref.place_held_placeable(self,false)
 			Manage_Cursor.ref.lock(false,_get_as_node())
 			Manage_Abilities.ref.get_current_manager().update_limit(-1)
@@ -63,7 +80,7 @@ func place_me(indeed:bool) -> void:
 			
 	else: ## Neither placed not pre-placed
 		if indeed:
-			print(name,"is not pre-placed; Pre-Placing!")
+			print(name," is not pre-placed; Pre-Placing!")
 			_make_visible(true)
 			Manage_Cursor.ref.lock(true,_get_as_node())
 			_is_pre_placed = true

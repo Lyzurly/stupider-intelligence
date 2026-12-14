@@ -2,6 +2,9 @@ class_name Manage_Ability_FightBug extends Manage_Ability
 static var ref: Manage_Ability_FightBug
 func _init() -> void:
 	ref = self
+	
+func _my_ability() -> Manage_Abilities.ABILITIES:
+	return Manage_Abilities.ABILITIES.Fight_Bug
 
 func _ready_instance() -> void:
 	pass

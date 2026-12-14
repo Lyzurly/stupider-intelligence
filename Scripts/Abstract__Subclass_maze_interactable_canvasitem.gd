@@ -7,6 +7,7 @@
 @abstract func _my_log_type() -> Manage_Maze_Interactables.LOGS
 @abstract func _my_sprite() -> Node2D
 @abstract func _my_size_sprite() -> Sprite2D
+@abstract func _on_subclass_hovered(indeed:bool) -> void
 @abstract func _on_instance_hovered(indeed:bool) -> void
  
 @onready var _size_sprite: Sprite2D
@@ -18,7 +19,6 @@ func _ready_subclass() -> void:
 	_ready_sprite()
 	_ready_logs()
 	_ready_subsubclass()
-	_ready_instance()
 
 func _ready_debug() -> void:
 	print("Maze_Interactable ",self.name," is at ",
@@ -56,7 +56,7 @@ func _on_hovered(indeed:bool) -> void:
 	if not is_belonging_to_player():
 		return
 	#print(indeed, ": Hovering interactable ",self)
-	_on_instance_hovered(indeed)
+	_on_subclass_hovered(indeed)
 
 func get_sprite() -> Node2D:
 	return _my_sprite()

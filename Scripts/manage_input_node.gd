@@ -177,7 +177,9 @@ func _can_place_arrow() -> bool:
 	if Manage_Ability_ProgramPath.ref.is_doing() \
 	and Manage_Ability_ProgramPath.ref.get_readiness() \
 	and _is_battle_gameplay():
+		Log.pr("can place arrow yes")
 		return true
+	Log.pr("can NOT place arrow no")
 	return false
 	
 func _place_arrow(indeed:bool) -> void:
@@ -185,13 +187,18 @@ func _place_arrow(indeed:bool) -> void:
 	Manage_Cursor.HOVERING.ACTION_AREA_TILE):
 		return
 	if indeed:
+		Log.pr("Arrow placement attempted...")
+		var arrow: Programmed_Arrow = \
+			Manage_Ability_ProgramPath.ref.get_current_arrow()
+		if arrow.is_placed():
+			return
 		Manage_Ability_ProgramPath.ref.set_readiness(false)
 	
-	var arrow: Programmed_Arrow = \
-		Manage_Ability_ProgramPath.ref.get_current_arrow()
-	Manage_MazeActionIcons.ref.place_held_placeable(arrow,indeed)
-	
-	print(indeed," Input tried placing arrow ",arrow,"!")
+		Manage_MazeActionIcons.ref.place_held_placeable(arrow,true)
+		print("Input tried placing arrow ",arrow,"!")
+	else:
+		print("Input tried UNplacing arrow ",null,"!")
+		return
 
 #endregion -----------------------------------------
 

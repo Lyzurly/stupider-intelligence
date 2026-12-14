@@ -7,6 +7,9 @@ const _DELTA_DESCALAR: float = .0035
 	
 var _navigation_time: float = 0.
 
+func _my_ability() -> Manage_Abilities.ABILITIES:
+	return Manage_Abilities.ABILITIES.Navigate
+
 func _ready_instance() -> void:
 	pass
 	

@@ -45,6 +45,7 @@ func _set_current_by_enum(to: ABILITIES) -> void:
 func get_current_manager() -> Manage_Ability:
 	return _current_manager
 func set_current_manager(to:Manage_Ability) -> void:
+	Log.pr("Current manager is ",to)
 	_current_manager = to
 	
 func _on_ability_chosen(

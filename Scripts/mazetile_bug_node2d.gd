@@ -1,8 +1,12 @@
 class_name Bug extends Maze_Interactable
 
-## Currently has no subsubclass
+#region NOTE Currently has no subsubclass ===============
 func _ready_subsubclass() -> void:
-	pass
+	_ready_instance()
+func _on_subclass_hovered(indeed:bool) -> void:
+	_on_instance_hovered(indeed)
+#endregion ----------------------------------------------
+
 func _ready_instance() -> void:
 	pass
 	

@@ -3,6 +3,9 @@ static var ref: Manage_Ability_AutoNavigate
 func _init() -> void:
 	ref = self
 	
+func _my_ability() -> Manage_Abilities.ABILITIES:
+	return Manage_Abilities.ABILITIES.Auto_Navigate
+
 func _ready_instance() -> void:
 	pass
 

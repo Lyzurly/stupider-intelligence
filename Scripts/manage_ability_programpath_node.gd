@@ -12,6 +12,9 @@ var _programming_ready: bool = false
 
 var _all_arrows: Array[Programmed_Arrow] = []
 
+func _my_ability() -> Manage_Abilities.ABILITIES:
+	return Manage_Abilities.ABILITIES.Program_Path
+
 func _ready_instance() -> void:
 	pass
 	
@@ -52,7 +55,7 @@ func remove_arrow() -> void:
 	hovered_arrow.queue_free()
 	update_limit(1)
 
-func _update_instance_limit(any_left:bool) -> void:
+func _update_instance_limit(_any_left:bool) -> void:
 	pass
 	#if any_left:
 		#print("Giving the player another arrow...")

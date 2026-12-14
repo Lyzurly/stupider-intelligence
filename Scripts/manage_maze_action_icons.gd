@@ -26,22 +26,26 @@ func _ready() -> void:
 
 func _ready_connections() -> void:
 	Manage_Action_Areas.ref.action_area_hovered.connect(_on_action_area_hovered)
+	Manage_Abilities.ref.end_turn.connect(_on_end_turn)
 
-func _on_action_area_hovered(_which:Action_Area) -> void:
-	if not _get_held_placeable():
+func _on_action_area_hovered(which:Action_Area) -> void:
+	if not get_held_placeable():
 		return
-	if not _get_held_placeable().is_placed():
+	if not get_held_placeable().is_placed():
 		if _held_icons.visible:
 			return
 		else:
 			pass
 			#held_icons_visibility(true,which)
 		return
-	if _get_held_placeable().is_hover_ready():
+	if get_held_placeable().is_hover_ready():
 		return
-	_get_held_placeable().set_hover_readiness(true)
+	if which.get_placeable():
+		held_icons_visibility(false,which)
+		return
+	get_held_placeable().set_hover_readiness(true)
 	
-func _get_held_placeable() -> Placeable_MazeIcon:
+func get_held_placeable() -> Placeable_MazeIcon:
 	return _current_placeable_icon
 func _set_held_placeable(to:Placeable_MazeIcon) -> void:
 	_current_placeable_icon = to
@@ -50,9 +54,10 @@ func place_held_placeable(
 which:Placeable_MazeIcon,
 indeed:bool,
 ) -> void:
-	if not _get_held_placeable() == which:
+	if not get_held_placeable() == which:
+		Log.pr("Held placeable",get_held_placeable().name,"ain't what u tryna place, which is",which.name,)
 		return
-	_get_held_placeable().place_me(indeed)
+	get_held_placeable().place_me(indeed)
 	if not indeed:
 		_set_held_placeable(null)
 	
@@ -60,6 +65,14 @@ func _physics_process(_delta: float) -> void:
 	_physics_process_handle_icon_stamper()
 
 func _physics_process_handle_icon_stamper() -> void:
+	if Manage_Action_Areas.ref.get_currently_hovered():
+		if Manage_Action_Areas.ref.get_currently_hovered(
+		).get_placeable():
+			if Manage_Action_Areas.ref.get_currently_hovered(
+			).get_placeable().is_placed():
+				held_icons_visibility(false)
+				return
+
 	var holdable_icons_to_show: Array[HOLDABLE_ICONS] = []
 	var holdable_icons_to_hide: Array[HOLDABLE_ICONS] = []
 	holdable_icons_to_hide.append_array(HOLDABLE_ICONS.values())
@@ -73,10 +86,11 @@ func _physics_process_handle_icon_stamper() -> void:
 	match current_ability:
 		Manage_Abilities.ABILITIES.Program_Path:
 			_a_relevant_ability_is_active = true
-			if not _get_held_placeable():
-				_set_held_placeable(
+			if not get_held_placeable():
+				var arrow: Programmed_Arrow = \
 					Manage_Ability_ProgramPath.ref.give_player_an_arrow()
-					)
+				_set_held_placeable(arrow)
+				Log.pr("We gotta new arrow ", arrow)
 			holdable_icons_to_show.append_array([
 				HOLDABLE_ICONS.BOX,
 				HOLDABLE_ICONS.CROSSHAIR,
@@ -112,10 +126,12 @@ func _physics_process_handle_icon_stamper() -> void:
 			action_area.global_position
 		if new_pos == _current_held_icons_pos:
 			for icon_to_hide in holdable_icons_to_hide:
-				print("stamper is hiding ",HOLDABLE_ICONS.find_key(icon_to_hide))
+				#print("stamper is hiding ",HOLDABLE_ICONS.find_key(icon_to_hide))
 				holdable_icon_visibility(icon_to_hide,false)
 		else:
 			for icon_to_show in holdable_icons_to_show:
+				#print("stamper is showing
+				#",HOLDABLE_ICONS.find_key(icon_to_show))
 				holdable_icon_visibility(icon_to_show,true)
 			_current_held_icons_pos = new_pos
 			_held_icons.global_position = _current_held_icons_pos
@@ -145,7 +161,9 @@ func held_icons_visibility(indeed:bool,in_action_area:Action_Area=null) -> void:
 	and _held_icons.visible:
 		#if _held_icons.get_parent() == action_area_parent:
 			#_held_icons.reparent(self)
-		print("Hiding held icons")
+		Log.pr("Hiding held icons. Stack:")
+		print_stack()
+		Log.pr("End stack")
 		_held_icons.visible = false
 
 func get_holdable_icon(which:HOLDABLE_ICONS) -> Holdable_Icon:
@@ -179,14 +197,16 @@ scale_to:Vector2 = Vector2(1.2,1.2),
 	#print("visibility now ",indeed," for ",HOLDABLE_ICONS.find_key(which_icon))
 	var actual_icon: Holdable_Icon = \
 		get_holdable_icon(which_icon)
+	if not actual_icon:
+		return
 	var idle_animation_player: AnimationPlayer = actual_icon.get_animation_player()
 	var idle_animation_name: String = actual_icon.get_idle_animation_name()
 	_handle_icon_animation_players(indeed,idle_animation_player,idle_animation_name)
 	if indeed and actual_icon.is_indeed_visible():
-		#print("trying to show but it already visible apparently; bailing")
+		#print("trying to show ",actual_icon.name," but it already visible apparently; bailing")
 		return
 	elif not indeed and not actual_icon.is_indeed_visible():
-		#print("trying to hide but not really; bailing")
+		#print("trying to hide ",actual_icon.name," but it already hidden apparently; bailing")
 		return
 	print("trying to make visibility ",indeed," on holdable icon ",HOLDABLE_ICONS.find_key(which_icon))
 	_icon_visibility(
@@ -218,9 +238,10 @@ idle_animation_player:AnimationPlayer,
 idle_animation_name:String,
 ) -> void:
 	if idle_animation_player:
-		print("Animating ",idle_animation_name," ",indeed," on ",idle_animation_player.get_parent().name)
-		idle_animation_player.stop()
-		if indeed:
+		if idle_animation_player.is_playing():
+			print("Animating ",idle_animation_name," ",indeed," on ",idle_animation_player.get_parent().name)
+			idle_animation_player.stop()
+		if indeed and not idle_animation_player.is_playing():
 			idle_animation_player.play(idle_animation_name)
 
 func _icon_visibility(
@@ -238,6 +259,8 @@ scale_to:Vector2,
 			_tween_an_icon.kill()
 		which_icon.set_scale(scale_to)
 		if which_icon is Holdable_Icon:
+			if which_icon == _icon_box_sprite:
+				_icon_box_sprite.modulate.a = 1.
 			which_icon.set_visibility(true)
 		else: ## Hide it immediately instead of keeping hovered
 			_icon_visibility(
@@ -269,6 +292,9 @@ scale_to:Vector2,
 		_tween_an_icon.parallel().tween_property(which_icon,"scale",Vector2(1.,1.),hide_speed
 			).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_EXPO)
 		if which_icon is Holdable_Icon:
+			if which_icon == _icon_box_sprite \
+			and not which_icon.get_animation_player().is_playing():
+				_icon_box_sprite.modulate.a = 0.
 			which_icon.set_visibility(false)
 
 func interactable_icon_on_stamp(which_icon:CanvasItem) -> void:
@@ -277,9 +303,9 @@ func interactable_icon_on_stamp(which_icon:CanvasItem) -> void:
 		which_icon.visible = true
 	which_icon.set_modulate(Color(18.892, 18.892, 18.892, 1.0))
 	which_icon.set_scale(Vector2(.4,.4))
-	if _tween_stamped_icon:
+	#if _tween_stamped_icon:
 		#print("STAMPDEBUG; KILLED A TWEEN ON ",which_icon)
-		_tween_stamped_icon.kill()
+		#_tween_stamped_icon.kill()
 	_tween_stamped_icon = create_tween()
 	_tween_stamped_icon.parallel().tween_property(which_icon,"modulate",Color(1.0, 1.0, 1.0, 1.0),.3
 		).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_EXPO)
@@ -287,3 +313,8 @@ func interactable_icon_on_stamp(which_icon:CanvasItem) -> void:
 		).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BOUNCE)
 	
 	held_icons_visibility(false)
+
+func _on_end_turn() -> void:
+	if get_held_placeable():
+		Log.pr("I kill",get_held_placeable(),"and replace with",null)
+		_set_held_placeable(null)

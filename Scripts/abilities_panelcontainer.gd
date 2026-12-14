@@ -158,5 +158,20 @@ func _on_abil_4_pressed(button:Button) -> void:
 	if button:
 		_on_abil_pressed(button)
 
+#func _physics_process(_delta: float) -> void:
+	#if Manage_MazeActionIcons.ref.get_held_placeable():
+		#if Manage_MazeActionIcons.ref.get_held_placeable(
+		#).is_pre_placed():
+			#if not _end_turn_button.disabled:
+				#_end_turn_button.disabled = true
+			#return
+		#else:
+			#if _end_turn_button.disabled:
+				#_end_turn_button.disabled = false
+			
 func _on_end_turn_pressed() -> void:
+	#if Manage_MazeActionIcons.ref.get_held_placeable():
+		#if Manage_MazeActionIcons.ref.get_held_placeable(
+		#).is_pre_placed():
+			#return
 	Manage_Abilities.ref.end_turn.emit()

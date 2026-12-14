@@ -54,9 +54,9 @@ func _physics_process_instance(_delta: float) -> void:
 
 func _physics_process_set_readiness() -> void:
 	if Manage_Ability_ProgramPath.ref.get_current_arrow() == self \
-	and not is_placed() \
 	and not Manage_Ability_ProgramPath.ref.get_readiness():
-		Manage_Ability_ProgramPath.ref.set_readiness(true)
+		if not is_placed() or not is_pre_placed():
+			Manage_Ability_ProgramPath.ref.set_readiness(true)
 	
 func _physics_process_track_direction() -> void:
 	if is_placed():

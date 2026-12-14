@@ -3,6 +3,8 @@
 @abstract func _ready_instance() -> void
 @abstract func _physics_process_instance(delta:float) -> void
 
+@abstract func _my_ability() -> Manage_Abilities.ABILITIES
+
 @abstract func _on_instance_ability_chosen(
 	which:Manage_Abilities.ABILITIES,
 	of:Manage_Party.CLASSES
@@ -56,16 +58,21 @@ func update_limit(by:float) -> void:
 	else:
 		any_left = true
 	_update_instance_limit(any_left)
+	
+func get_ability() -> Manage_Abilities.ABILITIES:
+	return _my_ability()
 
 func _on_ability_chosen(
 	which:Manage_Abilities.ABILITIES,
 	of:Manage_Party.CLASSES
 	) -> void:
-		Manage_Abilities.ref.set_current_manager(self)
+		if Manage_Abilities.ref.get_current() == get_ability():
+			Manage_Abilities.ref.set_current_manager(self)
 		_on_instance_ability_chosen(which,of)
 		
 func _on_end_turn() -> void:
-	Manage_Abilities.ref.set_current_manager(null)
+	if Manage_Abilities.ref.get_current_manager() == self:
+		Manage_Abilities.ref.set_current_manager(null)
 	_on_instance_end_turn()
 
 func _on_battle_ended() -> void:

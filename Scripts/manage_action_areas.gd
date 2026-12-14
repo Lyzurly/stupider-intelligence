@@ -4,7 +4,7 @@ func _init() -> void:
 	ref = self
 	
 signal action_area_hovered(which:Action_Area)
-	
+
 const _ACTION_AREA_SCENE: PackedScene = preload("uid://dspubit0vhjg")
 
 var _current_hovered: Action_Area
