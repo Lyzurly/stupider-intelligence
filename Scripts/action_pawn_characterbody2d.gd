@@ -133,7 +133,14 @@ func _physics_process_player_nav(delta: float) -> void:
 		if Manage_PlayerActionPawn.ref.is_state(
 		Manage_PlayerActionPawn.STATES.Navigate):
 			#print("manual navving")
-			direction = Input.get_vector("Left", "Right", "Forward", "Backward").normalized()
+			var input_dir: Vector2 = \
+				Input.get_vector(
+					"Left", "Right", "Forward", "Backward"
+				).normalized()
+			Manage_Input.ref.navigate(input_dir)
+			var managed_input_dir: Vector2 = \
+				Manage_Input.ref.get_managed_navigation_input_dir()
+			direction = managed_input_dir
 			
 		elif Manage_PlayerActionPawn.ref.is_state(
 		Manage_PlayerActionPawn.STATES.Auto_Navigate):
@@ -148,6 +155,7 @@ func _physics_process_player_nav(delta: float) -> void:
 				direction = Vector2(1,0)
 			else:
 				_move_if_atop_an_arrow()
+			_speed = _speed * 1.4
 		
 		#print("PlayerActionPawn moving: ",direction)
 	if direction:
@@ -172,7 +180,9 @@ func _physics_process_player_nav(delta: float) -> void:
 		velocity.y = move_toward(velocity.y, 0, _speed)
 
 	move_and_slide()
-	
+var _is_atop_arrow:bool = false
+func is_atop_arrow() -> bool:
+	return _is_atop_arrow
 func _move_if_atop_an_arrow() -> void:
 	var arrow_area: Area2D = null
 	for arrow in Manage_Ability_ProgramPath.ref.get_arrows():
@@ -183,6 +193,7 @@ func _move_if_atop_an_arrow() -> void:
 		else:
 			continue
 	if arrow_area:
+		_is_atop_arrow = true
 		_on_area_entered(arrow_area)
 		
 
@@ -209,6 +220,7 @@ func _on_area_entered(area:Area2D) -> void:
 	Manage_PlayerActionPawn.STATES.Auto_Navigate):
 		_set_current_direction(
 		arrow.get_my_direction())
+	_is_atop_arrow = false
 
 func _on_ability_chosen(
 which:Manage_Abilities.ABILITIES,

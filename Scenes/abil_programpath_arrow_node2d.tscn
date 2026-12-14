@@ -26,6 +26,7 @@ script = ExtResource("1_v31hd")
 unique_name_in_owner = true
 visible = false
 z_index = 10
+rotation = 1.5707964
 
 [node name="Sprite2D" type="Sprite2D" parent="ArrowSprites" unique_id=794239111]
 position = Vector2(2.3841858e-07, 8)

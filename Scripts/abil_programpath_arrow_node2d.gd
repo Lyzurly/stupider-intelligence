@@ -63,32 +63,73 @@ func _physics_process_track_direction() -> void:
 		return
 	if not is_pre_placed():
 		return
-		
-	var mouse_velocity: Vector2 = Input.get_last_mouse_velocity()
 	
-	if abs(mouse_velocity.x) < 3. \
-	or abs(mouse_velocity.y) < 3.:
-		return
+	var input_dir: Vector2 = \
+		Input.get_vector(
+			"Left","Right","Forward","Backward"
+		).normalized()
 	
-	if abs(mouse_velocity.x) > abs(mouse_velocity.y):
-		if mouse_velocity.x > 0:
-			_my_direction = \
-				ActionPawn.DIRECTIONS.RIGHT
-			self.rotation = deg_to_rad(90.)
-		elif mouse_velocity.x < 0:
+	Manage_Input.ref.program_arrow(input_dir)
+	
+	var managed_input_dir: Vector2 = \
+		Manage_Input.ref.get_managed_programming_input_dir()
+	
+	if Manage_Input.ref.get_last_input_type() \
+	== Manage_Input.INPUTS.KEYBOARD \
+	or Manage_Input.ref.get_last_input_type() \
+	== Manage_Input.INPUTS.JOYPAD:
+		if not managed_input_dir:
+			return
+		if managed_input_dir.is_equal_approx(Vector2(-1.,0.)):
+			_face_dir(ActionPawn.DIRECTIONS.LEFT)
+		elif managed_input_dir.is_equal_approx(Vector2(0.,-1.)):
+			_face_dir(ActionPawn.DIRECTIONS.UP)
+		elif managed_input_dir.is_equal_approx(Vector2(1.,0.)):
+			_face_dir(ActionPawn.DIRECTIONS.RIGHT)
+		elif managed_input_dir.is_equal_approx(Vector2(0.,1.)):
+			_face_dir(ActionPawn.DIRECTIONS.DOWN)
+			
+	elif Manage_Input.ref.get_last_input_type() \
+	== Manage_Input.INPUTS.MOUSE:
+		var mouse_pos: Vector2 = get_global_mouse_position()
+		var me: Node2D = _get_as_node()
+		me.look_at(mouse_pos)
+		var rot_wrapped: float = \
+			wrap(rad_to_deg(
+				me.rotation),-180.,180.
+				)
+		if rot_wrapped < -135. or rot_wrapped > 135.:
+			_face_dir(ActionPawn.DIRECTIONS.LEFT)
+		elif rot_wrapped > -135. and rot_wrapped < -45.:
+			_face_dir(ActionPawn.DIRECTIONS.UP)
+		elif rot_wrapped > -45 and rot_wrapped < 46.:
+			_face_dir(ActionPawn.DIRECTIONS.RIGHT)
+		elif rot_wrapped > 45. and rot_wrapped < 135.:
+			_face_dir(ActionPawn.DIRECTIONS.DOWN)
+
+func _face_dir(which:ActionPawn.DIRECTIONS) -> void:
+	var rot_snapped: float
+	match which:
+		ActionPawn.DIRECTIONS.LEFT:
+			rot_snapped = -180.
 			_my_direction = \
 				ActionPawn.DIRECTIONS.LEFT
-			self.rotation = deg_to_rad(-90.)
-	else:
-		if mouse_velocity.y < 0:
+		ActionPawn.DIRECTIONS.UP:
+			rot_snapped = -90.
 			_my_direction = \
 				ActionPawn.DIRECTIONS.UP
-			self.rotation = deg_to_rad(0.)
-		elif mouse_velocity.y > 0:
+		ActionPawn.DIRECTIONS.RIGHT:
+			rot_snapped = 0.
+			_my_direction = \
+				ActionPawn.DIRECTIONS.RIGHT
+		ActionPawn.DIRECTIONS.DOWN:
+			rot_snapped = 90.
 			_my_direction = \
 				ActionPawn.DIRECTIONS.DOWN
-			self.rotation = deg_to_rad(180.)
-
+			
+	var me: Node2D = _get_as_node()
+	me.rotation = deg_to_rad(rot_snapped)
+	
 func _on_end_turn() -> void:
 	if is_placed():
 		return

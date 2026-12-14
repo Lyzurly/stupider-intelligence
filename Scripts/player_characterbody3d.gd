@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 
 	var input_dir: Vector2 = Input.get_vector("Left", "Right", "Forward", "Backward")
 	Manage_Input.ref.walk(input_dir)
-	var managed_input_dir: Vector2 = Manage_Input.ref.get_managed_input_dir()
+	var managed_input_dir: Vector2 = Manage_Input.ref.get_managed_walking_input_dir()
 	
 	var direction: Vector3 = (transform.basis * Vector3(managed_input_dir.x, 0, managed_input_dir.y)).normalized()
 	

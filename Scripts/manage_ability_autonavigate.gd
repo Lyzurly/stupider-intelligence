@@ -23,7 +23,10 @@ func _check_velocity() -> void:
 	#print("Checking velocity...")
 	var pawn: ActionPawn = Manage_PlayerActionPawn.ref.get_current_action_pawn()
 	var pawn_velocity: Vector2 = pawn.get_current_velocity()
-	if pawn_velocity.is_equal_approx(Vector2.ZERO):
+	
+	if pawn_velocity.is_equal_approx(Vector2.ZERO) \
+	and not Manage_PlayerActionPawn.ref.get_current_action_pawn(
+	).is_atop_arrow():
 		_on_end_turn()
 	else:
 		pass

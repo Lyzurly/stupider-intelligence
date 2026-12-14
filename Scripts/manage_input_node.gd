@@ -11,10 +11,20 @@ signal skip_cancelled
 
 signal advance_cutscene_stage
 
+var _last_input: INPUTS = INPUTS.NONE
+enum INPUTS {
+	NONE,
+	KEYBOARD,
+	MOUSE,
+	JOYPAD
+}
+
 const _CUTSCENE_END_DELAY_LENGTH: float = 1.3
 var _delaying_for_cutscene:bool = false
 
-var _input_dir: Vector2
+var _walking_input_dir: Vector2
+var _navigating_input_dir: Vector2
+var _programming_input_dir: Vector2
 var _skip_label: Label
 
 #region "Camera" rotation ======================
@@ -47,8 +57,27 @@ func _physics_process(delta: float) -> void:
 			_hold_skip_progress = 0.
 			_holding_skip = false
 			_skip_label = null
+
+func get_last_input_type() -> INPUTS:
+	return _last_input
+func _set_which_input_type(event:InputEvent) -> void:
+	if event is InputEventMouseButton:
+		#print("mouse")
+		_last_input = INPUTS.MOUSE
+	elif event is InputEventJoypadButton \
+	or event is InputEventJoypadMotion:
+		#print("joypad")
+		_last_input = INPUTS.JOYPAD
+	elif event is InputEventKey:
+		#print("key")
+		_last_input = INPUTS.KEYBOARD
+	elif abs(Input.get_last_mouse_velocity().x) > 10. \
+	or abs(Input.get_last_mouse_velocity().y) < 10.:
+		#print("mouse")
+		_last_input = INPUTS.MOUSE
 			
 func _input(event: InputEvent) -> void:
+	_set_which_input_type(event)
 	if is_delaying_for_cutscene() \
 	or is_walking():
 		return
@@ -102,7 +131,6 @@ func _input(event: InputEvent) -> void:
 		_hold_skip_progress = 0.
 		_holding_skip = false
 		_skip_label = null
-
 
 #region Handle debug keys ==========================
 signal pressed_key(keycode:Key)
@@ -200,24 +228,40 @@ func _place_arrow(indeed:bool) -> void:
 		print("Input tried UNplacing arrow ",null,"!")
 		return
 
+func program_arrow(input_dir:Vector2) -> void:
+	if not Manage_Ability_ProgramPath.ref.get_current_arrow():
+		return
+	if not Manage_Ability_ProgramPath.ref.get_current_arrow().is_pre_placed():
+		return
+	_programming_input_dir = input_dir
+func get_managed_programming_input_dir() -> Vector2:
+	return _programming_input_dir
+
 #endregion -----------------------------------------
 
 func _fight_a_bug() -> void:
 	print("Input manager is allowing a bug fight...")
 	Manage_Ability_FightBug.ref.fight_bug()
 
+func navigate(input_dir:Vector2) -> void:
+	if not Manage_Abilities.ref.get_current() == Manage_Abilities.ABILITIES.Navigate:
+		return
+	_navigating_input_dir = input_dir
+func get_managed_navigation_input_dir() -> Vector2:
+	return _navigating_input_dir
+
 #region Walking Over/Underworld inputs ==============
 func is_walking() -> bool:
 	return \
 	_is_walking_overworld_underworld() \
-	and not _input_dir == Vector2.ZERO
+	and not _walking_input_dir == Vector2.ZERO
 	
 func walk(input_dir:Vector2) -> void:
 	if not _is_walking_overworld_underworld():
 		return
-	_input_dir = input_dir
-func get_managed_input_dir() -> Vector2:
-	return _input_dir
+	_walking_input_dir = input_dir
+func get_managed_walking_input_dir() -> Vector2:
+	return _walking_input_dir
 
 func _set_new_level_rotation() -> void:
 	var clamprot: float = 0.
