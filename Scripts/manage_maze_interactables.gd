@@ -13,6 +13,12 @@ var _all_arrows: Array[Maze_Interactable] = []
 
 var _hovered_interactable: Maze_Interactable
 var _mouse_pos: Vector2  
+
+func _ready() -> void:
+	_ready_connections()
+
+func _ready_connections() -> void:
+	Manage_Battle.ref.battle_ended.connect(_on_battle_ended)
 	
 func update_interactable_hover_state(of_type:LOGS) -> void:
 	var the_log: Array[Maze_Interactable] = get_log(of_type)
@@ -67,3 +73,6 @@ to:Maze_Interactable
 
 func get_hovered_interactable() -> Maze_Interactable:
 	return _hovered_interactable
+
+func _on_battle_ended() -> void:
+	set_hovered_interactable(false,get_hovered_interactable())

@@ -5,8 +5,6 @@ func _init() -> void:
 	
 signal action_area_hovered(which:Action_Area)
 
-const _ACTION_AREA_SCENE: PackedScene = preload("uid://dspubit0vhjg")
-
 var _current_hovered: Action_Area
 var _previous_hovered: Action_Area
 
@@ -37,7 +35,7 @@ func _set_previously_hovered(to:Action_Area) -> void:
 	
 func create_new_action_area() -> Action_Area:
 	var aa: Action_Area = \
-		_ACTION_AREA_SCENE.instantiate() as Action_Area
+		load("uid://dspubit0vhjg").instantiate() as Action_Area
 	return aa
 
 func _on_hoverable_unhovered(which:Hoverable_CanvasItem) -> void:

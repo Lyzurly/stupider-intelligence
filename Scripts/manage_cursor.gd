@@ -87,11 +87,11 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 
 	if change_approved:
 		_previously_via = _currently_via
-		_currently_via = via
+		set_hovered_item(via)
 		match to:
 			HOVERING.NOTHING:
 				_on_nothing()
-				_currently_via = null
+				set_hovered_item(null)
 			HOVERING.LOWER_BATTLE_MENU:
 				_on_lower_battle_menu()
 			HOVERING.OPPONENT_MAZE:
@@ -117,6 +117,9 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 				_on_previously_player_maze()
 			HOVERING.ACTION_AREA_TILE:
 				_on_previously_action_area_tile(_previously_via)
+
+func set_hovered_item(to:Hoverable_CanvasItem) -> void:
+	_currently_via = to
 
 func get_hovered_item() -> Hoverable_CanvasItem:
 	return _currently_via
@@ -192,6 +195,7 @@ func _on_previously_player_maze() -> void:
 func _check_action_area_tile() -> bool:
 	if is_hover_state(HOVERING.ACTION_AREA_TILE) \
 	and is_hovered_via(_currently_via):
+		##NOTE: Getting an error here? You might be destroying the maze before switching form Action Area state.
 		return false
 	return true
 func _on_action_area_tile(

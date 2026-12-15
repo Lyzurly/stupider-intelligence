@@ -11,6 +11,7 @@ enum STATES{
 	NONE,
 	INTRO,
 	GAMEPLAY,
+	CLEANUP,
 	WON,
 	LOST,
 	}
@@ -36,6 +37,8 @@ func change_state(to:STATES) -> bool:
 			change_approved = _check_intro()
 		STATES.GAMEPLAY:
 			change_approved = _check_gameplay()
+		STATES.CLEANUP:
+			change_approved = _check_cleanup()
 		STATES.WON:
 			change_approved = _check_won()
 		STATES.LOST:
@@ -61,6 +64,8 @@ func change_state(to:STATES) -> bool:
 				_on_intro()
 			STATES.GAMEPLAY:
 				_on_gameplay()
+			STATES.CLEANUP:
+				_on_cleanup()
 			STATES.WON:
 				_on_won()
 			STATES.LOST:
@@ -75,6 +80,8 @@ func change_state(to:STATES) -> bool:
 				_after_intro()
 			STATES.GAMEPLAY:
 				_after_gameplay()
+			STATES.CLEANUP:
+				_after_cleanup()
 			STATES.WON:
 				_after_won()
 			STATES.LOST:
@@ -92,6 +99,12 @@ func _on_none() -> void:
 	pass
 func _after_none(previous:STATES) -> void:
 	if not previous == STATES.NONE:
+		push_error("HEY LYZ PUT THIS IN THE CLEANUP STATE LATER AND idk maybe try and add other stuff in cleanup. Should u do a setup phase? idk ily")
+		#Manage_Action_Areas.ref.set_currently_hovered(null)
+		#breakpoint
+		Manage_Cursor.ref.change_hover_state(
+			Manage_Cursor.HOVERING.NOTHING,null)
+		#Manage_Cursor.ref.set_hovered_item(null)
 		Manage_BattleScene.ref.destroy_battle_canvaslayers()
 
 func _check_intro() -> bool:
@@ -99,6 +112,7 @@ func _check_intro() -> bool:
 func _on_intro() -> void:
 	Level_Container.ref.show_if_needed()
 	Battle_Menu.ref.show_menu(STATES.INTRO)
+	Manage_MazeActionIcons.ref.create_held_icons()
 func _after_intro() -> void:
 	pass
 	
@@ -110,6 +124,13 @@ func _on_gameplay() -> void:
 func _after_gameplay() -> void:
 	pass
 	
+func _check_cleanup() -> bool:
+	return true
+func _on_cleanup() -> void:
+	pass
+func _after_cleanup() -> void:
+	pass
+
 func _check_won() -> bool:
 	return true
 func _on_won() -> void:

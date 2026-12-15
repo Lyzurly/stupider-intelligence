@@ -9,10 +9,12 @@ enum HOLDABLE_ICONS {
 	BOX,
 }
 
-@onready var _held_icons: Node2D = %Held_Icons
+const _HELD_ICONS_SCENE: PackedScene = preload("uid://dlyvnc7rg30j8")
+
+@onready var _held_icons: Maze_HeldIcons
 	
-@onready var _icon_crosshair: Holdable_Icon = %Icon_Crosshair
-@onready var _icon_box_sprite: Holdable_Icon = %Icon_Box_Sprite
+var _icon_crosshair: Holdable_Icon
+var _icon_box_sprite: Holdable_Icon
 
 var _current_placeable_icon: Placeable_MazeIcon = null
 var _current_held_icons_pos: Vector2 = Vector2.ZERO
@@ -23,6 +25,14 @@ var _a_relevant_ability_is_active:bool = false
 
 func _ready() -> void:
 	_ready_connections()
+
+func create_held_icons() -> void:
+	if _held_icons:
+		_held_icons.queue_free()
+	_held_icons = _HELD_ICONS_SCENE.instantiate()
+	add_child(_held_icons)
+	_icon_crosshair = _held_icons.get_icon(HOLDABLE_ICONS.CROSSHAIR)
+	_icon_box_sprite = _held_icons.get_icon(HOLDABLE_ICONS.BOX)
 
 func _ready_connections() -> void:
 	Manage_Action_Areas.ref.action_area_hovered.connect(_on_action_area_hovered)
@@ -65,6 +75,8 @@ func _physics_process(_delta: float) -> void:
 	_physics_process_handle_icon_stamper()
 
 func _physics_process_handle_icon_stamper() -> void:
+	#if not _held_icons:
+		#return
 	if Manage_Action_Areas.ref.get_currently_hovered():
 		if Manage_Action_Areas.ref.get_currently_hovered(
 		).get_placeable():
@@ -116,6 +128,8 @@ func _physics_process_handle_icon_stamper() -> void:
 		return
 	var action_area: Action_Area = \
 		Manage_Action_Areas.ref.get_currently_hovered()
+	if not action_area:
+		return
 	if Manage_Cursor.ref.is_hover_state(
 	Manage_Cursor.HOVERING.ACTION_AREA_TILE):
 		for icon_to_show in holdable_icons_to_show:
@@ -157,14 +171,15 @@ func held_icons_visibility(indeed:bool,in_action_area:Action_Area=null) -> void:
 		_held_icons.visible = true
 		#print("\nwe see held icons at ",_held_icons.global_position)
 		#print("associated action area is at ",action_area.global_position)
-	elif not indeed \
-	and _held_icons.visible:
-		#if _held_icons.get_parent() == action_area_parent:
-			#_held_icons.reparent(self)
-		Log.pr("Hiding held icons. Stack:")
-		print_stack()
-		Log.pr("End stack")
-		_held_icons.visible = false
+	elif _held_icons:
+		if not indeed \
+		and _held_icons.visible:
+			#if _held_icons.get_parent() == action_area_parent:
+				#_held_icons.reparent(self)
+			Log.pr("Hiding held icons. Stack:")
+			print_stack()
+			Log.pr("End stack")
+			_held_icons.visible = false
 
 func get_holdable_icon(which:HOLDABLE_ICONS) -> Holdable_Icon:
 	match which:

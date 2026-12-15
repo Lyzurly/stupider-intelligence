@@ -10,7 +10,8 @@ enum STATES{
 	MENUS, ## Create Character, Shops, Pause,
 	CINEMATIC,
 	WALKING, ## Overworld, Location, Cutscene
-	BATTLE, ## Intro, Gameplay, Win, Lost
+	BATTLE, ## EXCLUSIVE: Intro, Gameplay, Win, Lost
+			## FLOATING: Cursor (ie it is active across exclusive states)
 	}
 	
 func _ready() -> void:

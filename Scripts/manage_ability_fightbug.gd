@@ -54,6 +54,7 @@ func _on_instance_is_not_doing() -> void:
 func _on_instance_battle_ended() -> void:
 	Manage_Maze_Interactables.ref.reset_log(
 		Manage_Maze_Interactables.LOGS.BUGS)
+	
 
 func _on_instance_end_turn() -> void:
 	if not is_doing():

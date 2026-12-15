@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dlyvnc7rg30j8"]
+
+[ext_resource type="Script" uid="uid://bsgommgkj2y7i" path="res://Scripts/held_icons_node2d.gd" id="1_8aky7"]
+[ext_resource type="PackedScene" uid="uid://c7q2t5e8yljcm" path="res://Scenes/icon_crosshair_node2d.tscn" id="2_3cyle"]
+[ext_resource type="PackedScene" uid="uid://brf0agehnb52o" path="res://Scenes/icon_box_sprite_node2d.tscn" id="3_cq17v"]
+
+[node name="Held_Icons" type="Node2D" unique_id=1821020551]
+visible = false
+z_index = 4096
+script = ExtResource("1_8aky7")
+
+[node name="Icon_Crosshair" parent="." unique_id=483327228 instance=ExtResource("2_3cyle")]
+unique_name_in_owner = true
+
+[node name="Icon_Box_Sprite" parent="." unique_id=1064924240 instance=ExtResource("3_cq17v")]
+unique_name_in_owner = true

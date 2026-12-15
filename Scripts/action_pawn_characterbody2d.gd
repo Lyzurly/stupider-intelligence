@@ -155,7 +155,7 @@ func _physics_process_player_nav(delta: float) -> void:
 				direction = Vector2(1,0)
 			else:
 				_move_if_atop_an_arrow()
-			_speed = _speed * 1.4
+			#_speed = _speed * 1.4
 		
 		#print("PlayerActionPawn moving: ",direction)
 	if direction:

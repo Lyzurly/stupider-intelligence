@@ -14,6 +14,7 @@
 					- Randomly loading in a new maze segment?
 						- Maybe it is truly randomized
 						- Random segments only appear on failed chatbot uses
+						- Basically maze gets harder if you fail to vibecode effectively
 			- It may succeed, solving an entire section automatically
 				- The downside is that the Player won't "unlock" that section
 					- Oh yeah so "unlocking" is an idea too.
