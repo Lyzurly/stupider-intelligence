@@ -161,6 +161,7 @@ func _check_nothing() -> bool:
 		return false
 	return true
 func _on_nothing() -> void:
+	Manage_MazeActionIcons.ref.held_icons_visibility(false)
 	hoverable_unhovered.emit(_previously_via)
 func _on_previously_nothing() -> void:
 	pass
