@@ -78,7 +78,7 @@ func _after_won() -> void:
 func _after_lost() -> void:
 	pass
 #TODO #TODO #TODO
-# Consider refactoring these names because they confuse me and i think they are states but rly they are menustuff		
+# Consider refactoring these names because they confuse me into thinking they are states but rly they are menustuff		
 func _on_any() -> void:
 	_on_intro(false)
 	_on_gameplay(false)
@@ -156,6 +156,9 @@ func on_last_attacker_finished() -> void:
 		Manage_Party.CHARACTERS.NONE)
 		
 	_abilities_container.clear_current_attacker_abilities()
+	
+	if not Manage_Battle.ref.is_state(Manage_Battle.STATES.GAMEPLAY):
+			return
 	
 	prepare_next_player_attacker()
 	

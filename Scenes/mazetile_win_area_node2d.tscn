@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bcf0oindaynl8"]
+
+[ext_resource type="Script" uid="uid://db8wmybt6khi6" path="res://Scripts/mazetile_win_area_node2d.gd" id="1_koo42"]
+
+[sub_resource type="Gradient" id="Gradient_guhb5"]
+offsets = PackedFloat32Array(0.5041783)
+colors = PackedColorArray(0.2196, 0.61, 0.2196, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3gywk"]
+gradient = SubResource("Gradient_guhb5")
+width = 48
+height = 48
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqjpo"]
+size = Vector2(48, 48)
+
+[node name="battle_maze_win_area_Node2D" type="Node2D" unique_id=1710273929]
+script = ExtResource("1_koo42")
+
+[node name="Rectangle_Sprite2D" type="Sprite2D" parent="." unique_id=502251036]
+unique_name_in_owner = true
+texture = SubResource("GradientTexture2D_3gywk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2002471686]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=666548235]
+shape = SubResource("RectangleShape2D_kqjpo")

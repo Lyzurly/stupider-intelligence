@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://bjrjc5rl30k5o" path="res://Scripts/camera_battle_subviewport_camera2d.gd" id="2_kvf2o"]
 [ext_resource type="Script" uid="uid://br0c014vgtokm" path="res://Scripts/action_pawn_characterbody2d.gd" id="3_5dbh6"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kqjpo"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqjpo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gc2jq"]
@@ -11,6 +18,246 @@ size = Vector2(20, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f3u0v"]
 size = Vector2(1, 20)
+
+[sub_resource type="Animation" id="Animation_v1jr4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.55, 0.726)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.726]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Vert_FlipperSprite_STRETCHED_Node2D:scale:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.726]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Horiz_FlipperSprite_STRETCHED_Node2D:scale:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.736]
+}
+
+[sub_resource type="Animation" id="Animation_yykfy"]
+resource_name = "down-to-up"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.55, -0.726), Vector2(0.55, 0.726)]
+}
+
+[sub_resource type="Animation" id="Animation_5dbh6"]
+resource_name = "left-to-down"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [-1.5707964, -3.1415927]
+}
+
+[sub_resource type="Animation" id="Animation_w5ura"]
+resource_name = "left-to-right"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(-0.55, 0.726), Vector2(0.55, 0.726)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Horiz_FlipperSprite_STRETCHED_Node2D:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.736, -0.736]
+}
+
+[sub_resource type="Animation" id="Animation_ehc6g"]
+resource_name = "right-to-down"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [1.5707964, 3.1415927]
+}
+
+[sub_resource type="Animation" id="Animation_d3re2"]
+resource_name = "left-to-right"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.55, 0.726), Vector2(-0.55, 0.726)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Horiz_FlipperSprite_STRETCHED_Node2D:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.736, -0.736]
+}
+
+[sub_resource type="Animation" id="Animation_rcl08"]
+resource_name = "down-to-up"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath(".:scale:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.726, -0.726]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Vert_FlipperSprite_STRETCHED_Node2D:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.726, -0.726]
+}
+
+[sub_resource type="Animation" id="Animation_kvf2o"]
+resource_name = "up-to-left"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, -1.5707964]
+}
+
+[sub_resource type="Animation" id="Animation_iti76"]
+resource_name = "up-to-right"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, 1.5707964]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5dbh6"]
+_data = {
+&"RESET": SubResource("Animation_v1jr4"),
+&"down-to-up": SubResource("Animation_yykfy"),
+&"left-to-down": SubResource("Animation_5dbh6"),
+&"left-to-right": SubResource("Animation_w5ura"),
+&"right-to-down": SubResource("Animation_ehc6g"),
+&"right-to-left": SubResource("Animation_d3re2"),
+&"up-to-down": SubResource("Animation_rcl08"),
+&"up-to-left": SubResource("Animation_kvf2o"),
+&"up-to-right": SubResource("Animation_iti76")
+}
 
 [sub_resource type="Gradient" id="Gradient_bqxaf"]
 colors = PackedColorArray(0, 0, 0, 0, 0.98866665, 1, 0.32, 1)
@@ -39,6 +286,17 @@ unique_name_in_owner = true
 position = Vector2(0, 320)
 script = ExtResource("3_5dbh6")
 
+[node name="Debug_Label" type="Label" parent="ActionPawn/ActionPawn_CharacterBody2D" unique_id=1633775763]
+unique_name_in_owner = true
+visible = false
+z_index = 4096
+offset_top = -320.0
+offset_right = 115.0
+offset_bottom = -268.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_kqjpo")
+text = "wefwef"
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ActionPawn/ActionPawn_CharacterBody2D" unique_id=1601145001]
 shape = SubResource("RectangleShape2D_kqjpo")
 
@@ -52,17 +310,55 @@ shape = SubResource("RectangleShape2D_gc2jq")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="ActionPawn/ActionPawn_CharacterBody2D/Center_Overlap_Area2D" unique_id=322477420]
 shape = SubResource("RectangleShape2D_f3u0v")
 
-[node name="STRETCHED_Sprite_Node2D" type="Node2D" parent="ActionPawn/ActionPawn_CharacterBody2D" unique_id=267273842]
+[node name="Sprites_Node2D" type="Node2D" parent="ActionPawn/ActionPawn_CharacterBody2D" unique_id=1645855461]
+unique_name_in_owner = true
+
+[node name="PawnSprite_AnimationPlayer" type="AnimationPlayer" parent="ActionPawn/ActionPawn_CharacterBody2D/Sprites_Node2D" unique_id=68949015]
+unique_name_in_owner = true
+root_node = NodePath("../RotatorSprite_STRETCHED_Node2D")
+libraries/ = SubResource("AnimationLibrary_5dbh6")
+
+[node name="RotatorSprite_STRETCHED_Node2D" type="Node2D" parent="ActionPawn/ActionPawn_CharacterBody2D/Sprites_Node2D" unique_id=267273842]
 unique_name_in_owner = true
 z_index = 50
-position = Vector2(0, 0.72)
 scale = Vector2(0.55, 0.726)
 
-[node name="Triangle_L_Sprite2D" type="Sprite2D" parent="ActionPawn/ActionPawn_CharacterBody2D/STRETCHED_Sprite_Node2D" unique_id=1270621747]
+[node name="Triangle_L_Sprite2D" type="Sprite2D" parent="ActionPawn/ActionPawn_CharacterBody2D/Sprites_Node2D/RotatorSprite_STRETCHED_Node2D" unique_id=1270621747]
 position = Vector2(-32, 0)
 texture = SubResource("GradientTexture2D_kqjpo")
 
-[node name="Triangle_R_Sprite2D2" type="Sprite2D" parent="ActionPawn/ActionPawn_CharacterBody2D/STRETCHED_Sprite_Node2D" unique_id=624362447]
+[node name="Triangle_R_Sprite2D2" type="Sprite2D" parent="ActionPawn/ActionPawn_CharacterBody2D/Sprites_Node2D/RotatorSprite_STRETCHED_Node2D" unique_id=624362447]
+position = Vector2(32, 0)
+scale = Vector2(-1, 1)
+texture = SubResource("GradientTexture2D_kqjpo")
+
+[node name="Vert_FlipperSprite_STRETCHED_Node2D" type="Node2D" parent="ActionPawn/ActionPawn_CharacterBody2D/Sprites_Node2D" unique_id=1458326715]
+unique_name_in_owner = true
+visible = false
+z_index = 50
+scale = Vector2(0.55, 0.726)
+
+[node name="Triangle_L_Sprite2D" type="Sprite2D" parent="ActionPawn/ActionPawn_CharacterBody2D/Sprites_Node2D/Vert_FlipperSprite_STRETCHED_Node2D" unique_id=266932138]
+position = Vector2(-32, 0)
+texture = SubResource("GradientTexture2D_kqjpo")
+
+[node name="Triangle_R_Sprite2D2" type="Sprite2D" parent="ActionPawn/ActionPawn_CharacterBody2D/Sprites_Node2D/Vert_FlipperSprite_STRETCHED_Node2D" unique_id=1882242361]
+position = Vector2(32, 0)
+scale = Vector2(-1, 1)
+texture = SubResource("GradientTexture2D_kqjpo")
+
+[node name="Horiz_FlipperSprite_STRETCHED_Node2D" type="Node2D" parent="ActionPawn/ActionPawn_CharacterBody2D/Sprites_Node2D" unique_id=1687370483]
+unique_name_in_owner = true
+visible = false
+z_index = 50
+rotation = 1.5707964
+scale = Vector2(0.55, 0.736)
+
+[node name="Triangle_L_Sprite2D" type="Sprite2D" parent="ActionPawn/ActionPawn_CharacterBody2D/Sprites_Node2D/Horiz_FlipperSprite_STRETCHED_Node2D" unique_id=2035982841]
+position = Vector2(-32, 0)
+texture = SubResource("GradientTexture2D_kqjpo")
+
+[node name="Triangle_R_Sprite2D2" type="Sprite2D" parent="ActionPawn/ActionPawn_CharacterBody2D/Sprites_Node2D/Horiz_FlipperSprite_STRETCHED_Node2D" unique_id=796573679]
 position = Vector2(32, 0)
 scale = Vector2(-1, 1)
 texture = SubResource("GradientTexture2D_kqjpo")
@@ -74,6 +370,34 @@ debug_use_custom = true
 debug_path_custom_color = Color(1, 0.98333335, 0, 1)
 debug_path_custom_point_size = 7.4
 debug_path_custom_line_width = 3.71
+
+[node name="RayCast_Back" type="RayCast2D" parent="ActionPawn/ActionPawn_CharacterBody2D" unique_id=57687166]
+unique_name_in_owner = true
+target_position = Vector2(0, 48)
+collision_mask = 6
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="RayCast_Forward" type="RayCast2D" parent="ActionPawn/ActionPawn_CharacterBody2D" unique_id=1362393394]
+unique_name_in_owner = true
+target_position = Vector2(0, -48)
+collision_mask = 6
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="RayCast_Left" type="RayCast2D" parent="ActionPawn/ActionPawn_CharacterBody2D" unique_id=68148836]
+unique_name_in_owner = true
+target_position = Vector2(-48, 0)
+collision_mask = 6
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="RayCast_Right" type="RayCast2D" parent="ActionPawn/ActionPawn_CharacterBody2D" unique_id=1574359994]
+unique_name_in_owner = true
+target_position = Vector2(48, 0)
+collision_mask = 6
+collide_with_areas = true
+collide_with_bodies = false
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=906136203]
 position = Vector2(120, 215)

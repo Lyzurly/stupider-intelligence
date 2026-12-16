@@ -15,6 +15,7 @@ enum HOVERING {
 	OPPONENT_MAZE,
 	PLAYER_MAZE,
 	ACTION_AREA_TILE,
+	WIN_AREA_TILE,
 	}
 
 var _is_locked: bool = false
@@ -82,7 +83,8 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 			change_approved = _check_opponent_maze()
 		HOVERING.PLAYER_MAZE:
 			change_approved = _check_player_maze()
-		HOVERING.ACTION_AREA_TILE:
+		HOVERING.ACTION_AREA_TILE, \
+		HOVERING.WIN_AREA_TILE:
 			change_approved = _check_action_area_tile()
 
 	if change_approved:
@@ -98,7 +100,8 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 				_on_opponent_maze()
 			HOVERING.PLAYER_MAZE:
 				_on_player_maze()
-			HOVERING.ACTION_AREA_TILE:
+			HOVERING.ACTION_AREA_TILE, \
+			HOVERING.WIN_AREA_TILE:
 				_on_action_area_tile(_currently_via)
 
 		_previously_hovering = _currently_hovering
@@ -115,7 +118,8 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 				_on_previously_opponent_maze()
 			HOVERING.PLAYER_MAZE:
 				_on_previously_player_maze()
-			HOVERING.ACTION_AREA_TILE:
+			HOVERING.ACTION_AREA_TILE, \
+			HOVERING.WIN_AREA_TILE:
 				_on_previously_action_area_tile(_previously_via)
 
 func set_hovered_item(to:Hoverable_CanvasItem) -> void:
@@ -195,9 +199,11 @@ func _on_previously_player_maze() -> void:
 
 func _check_action_area_tile() -> bool:
 	if is_hover_state(HOVERING.ACTION_AREA_TILE) \
-	and is_hovered_via(_currently_via):
-		##NOTE: Getting an error here? You might be destroying the maze before switching form Action Area state.
-		return false
+	or is_hover_state(HOVERING.WIN_AREA_TILE):
+		if is_hovered_via(_currently_via):
+			##NOTE: Getting an error here?
+			##NOTE: You might be destroying the maze before switching from Action Area state.
+			return false
 	return true
 func _on_action_area_tile(
 via:Hoverable_CanvasItem
@@ -212,12 +218,11 @@ via:Hoverable_CanvasItem
 	print("Action area tile UNHOVERED")
 	var action_area:Action_Area = via as Action_Area
 	action_area.highlight(false)
-	
-	
 
 #region State-specific public funcs ========
 func action_area_highlight(indeed:bool) -> void:
-	if not is_hover_state(HOVERING.ACTION_AREA_TILE):
+	if not is_hover_state(HOVERING.ACTION_AREA_TILE) or \
+	not is_hover_state(HOVERING.WIN_AREA_TILE):
 		return
 	if _currently_via is Action_Area:
 		_currently_via.highlight(indeed)

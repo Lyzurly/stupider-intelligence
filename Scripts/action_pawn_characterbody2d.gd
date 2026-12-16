@@ -1,14 +1,28 @@
 class_name ActionPawn extends CharacterBody2D
 
+@onready var _pawn_sprite_animation_player: AnimationPlayer = %PawnSprite_AnimationPlayer
+
+@onready var _ray_back: RayCast2D = %RayCast_Back
+@onready var _ray_forward: RayCast2D = %RayCast_Forward
+@onready var _ray_left: RayCast2D = %RayCast_Left
+@onready var _ray_right: RayCast2D = %RayCast_Right
+
 @onready var _boost_timer: Timer = %Boost_Timer
 @onready var _center_overlap_area: Area2D = %Center_Overlap_Area2D
 
-@onready var _sprite: Node2D = %STRETCHED_Sprite_Node2D
+@onready var _sprite: Node2D = %Sprites_Node2D
+@onready var _rotator_sprite: Node2D = %RotatorSprite_STRETCHED_Node2D
+@onready var _vert_flipper_sprite: Node2D = %Vert_FlipperSprite_STRETCHED_Node2D
+@onready var _horiz_flipper_sprite: Node2D = %Horiz_FlipperSprite_STRETCHED_Node2D
 
 @onready var _nav_agent: NavigationAgent2D = %NavigationAgent2D
+
+var _previous_direction: DIRECTIONS
+var _current_direction: DIRECTIONS = DIRECTIONS.UP
 enum DIRECTIONS {
 	UP,DOWN,LEFT,RIGHT
 }
+@onready var _debug_label: Label = %Debug_Label
 
 const _speed_boost_duration: float = 1.
 
@@ -18,19 +32,19 @@ var _speed = _SPEED
 
 var _opponent_ai_timer: Timer
 
-var _current_direction: DIRECTIONS = DIRECTIONS.UP
-
 const _JUMP_VELOCITY = -400.0
 
 var _who_controls_me: Battle_Maze_Container.WHO_CONTROLS = \
 	Battle_Maze_Container.WHO_CONTROLS.NONE
 	
+var _seen_action_area: Action_Area
 
 const _APPROX_TARGET_DISTANCE: float = .1
 var _is_wandering: bool = true
 var _current_target: Vector2 = Vector2.ZERO
 var _next_nav_pos: Vector2 = Vector2.ZERO
 
+var _is_atop_arrow:bool = false
 
 func _ready() -> void:
 	_ready_who_controls()
@@ -81,9 +95,17 @@ func get_who_controls_me() -> Battle_Maze_Container.WHO_CONTROLS:
 	return _who_controls_me
 
 func _set_current_direction(to:DIRECTIONS) -> void:
+	_previous_direction = _current_direction
 	_current_direction = to
-func _get_current_direction() -> DIRECTIONS:
+func get_current_direction() -> DIRECTIONS:
 	return _current_direction
+func _get_previous_direction() -> DIRECTIONS:
+	return _previous_direction
+	
+func _set_seen_action_area(to:Action_Area) -> void:
+	_seen_action_area = to
+func _get_seen_action_area() -> Action_Area:
+	return _seen_action_area
 
 func _boost_speed(indeed:bool,nocap:bool=false) -> void:
 	if indeed:
@@ -115,6 +137,142 @@ func _physics_process(delta: float) -> void:
 	#Manage_PlayerActionPawn.STATES.A_Star_Solver):
 		#_physics_process_player_nav(delta)
 		
+var _movement_tween: Tween
+var _navigate_ready:bool = true
+
+func _handle_movement(to:Vector2) -> void:
+	if not _navigate_ready:
+		return
+	_navigate_ready = false
+	print("nav")
+	
+	if _movement_tween:
+		_movement_tween.kill()
+		
+	var distance = global_position.distance_to(to)
+	var tween_time: float = distance / _speed
+	
+	_movement_tween = create_tween()
+	_on_movement_tween_started()
+	if not _movement_tween.finished.is_connected(_on_movement_tween_finished):
+		_movement_tween.finished.connect(_on_movement_tween_finished)
+	_movement_tween.tween_property(self,"global_position",to,tween_time)
+
+func _on_movement_tween_started() -> void:	
+	if get_who_controls_me() == Battle_Maze_Container.WHO_CONTROLS.PLAYER:
+		print("MOVDEBUG: move started going ",DIRECTIONS.find_key(get_current_direction()))
+		
+func _on_movement_tween_finished() -> void:
+	_navigate_ready = true
+	if get_who_controls_me() == Battle_Maze_Container.WHO_CONTROLS.PLAYER:
+		print("MOVDEBUG: move ended going ",DIRECTIONS.find_key(get_current_direction()))
+		if _get_seen_action_area() is Win_Area:
+			Manage_Battle.ref.change_state(
+				Manage_Battle.STATES.WON)
+		elif Manage_PlayerActionPawn.ref.is_state(
+		Manage_PlayerActionPawn.STATES.Navigate):
+			Manage_Ability_Navigate.ref.on_meter_walked()
+		
+	else:
+		if _get_seen_action_area() is Win_Area:
+			Manage_Battle.ref.change_state(
+				Manage_Battle.STATES.LOST)
+
+#var _current_sprite_facing: _SPRITE_FACINGS = _SPRITE_FACINGS.VERT_FLIPPER
+enum _SPRITE_FACINGS{
+	ROTATOR,
+	HORIZ_FLIPPER,
+	VERT_FLIPPER
+	}
+func _face_sprite(to: _SPRITE_FACINGS) -> void:
+	match to:
+		_SPRITE_FACINGS.ROTATOR:
+			_rotator_sprite.show()
+			_horiz_flipper_sprite.hide()
+			_vert_flipper_sprite.hide()
+		_SPRITE_FACINGS.HORIZ_FLIPPER:
+			_rotator_sprite.hide()
+			_horiz_flipper_sprite.show()
+			_vert_flipper_sprite.hide()
+		_SPRITE_FACINGS.VERT_FLIPPER:
+			_rotator_sprite.hide()
+			_horiz_flipper_sprite.hide()
+			_vert_flipper_sprite.show()
+			
+
+func _rotate_sprite(to:DIRECTIONS) -> void:
+	match to:
+		DIRECTIONS.UP:
+			match _get_previous_direction():
+				DIRECTIONS.LEFT:
+					_face_sprite(_SPRITE_FACINGS.ROTATOR)
+					_pawn_sprite_animation_player.play_backwards("up-to-left")
+				DIRECTIONS.RIGHT:
+					_face_sprite(_SPRITE_FACINGS.ROTATOR)
+					_pawn_sprite_animation_player.play_backwards("up-to-right")
+				DIRECTIONS.DOWN:
+					_face_sprite(_SPRITE_FACINGS.VERT_FLIPPER)
+					_pawn_sprite_animation_player.play_backwards("up-to-down")
+		DIRECTIONS.DOWN:
+			match _get_previous_direction():
+				DIRECTIONS.LEFT:
+					_face_sprite(_SPRITE_FACINGS.ROTATOR)
+					_pawn_sprite_animation_player.play("left-to-down")
+				DIRECTIONS.RIGHT:
+					_face_sprite(_SPRITE_FACINGS.ROTATOR)
+					_pawn_sprite_animation_player.play("right-to-down")
+				DIRECTIONS.UP:
+					_face_sprite(_SPRITE_FACINGS.VERT_FLIPPER)
+					_pawn_sprite_animation_player.play("up-to-down")
+		DIRECTIONS.LEFT:
+			match _get_previous_direction():
+				DIRECTIONS.RIGHT:
+					_face_sprite(_SPRITE_FACINGS.HORIZ_FLIPPER)
+					_pawn_sprite_animation_player.play("right-to-left")
+				DIRECTIONS.DOWN:
+					_face_sprite(_SPRITE_FACINGS.ROTATOR)
+					_pawn_sprite_animation_player.play_backwards("left-to-down")
+				DIRECTIONS.UP:
+					_face_sprite(_SPRITE_FACINGS.ROTATOR)
+					_pawn_sprite_animation_player.play("up-to-left")
+		DIRECTIONS.RIGHT:
+			match _get_previous_direction():
+				DIRECTIONS.LEFT:
+					_face_sprite(_SPRITE_FACINGS.HORIZ_FLIPPER)
+					_pawn_sprite_animation_player.play_backwards("right-to-left")
+				DIRECTIONS.DOWN:
+					_face_sprite(_SPRITE_FACINGS.ROTATOR)
+					_pawn_sprite_animation_player.play_backwards("right-to-down")
+				DIRECTIONS.UP:
+					_face_sprite(_SPRITE_FACINGS.ROTATOR)
+					_pawn_sprite_animation_player.play("up-to-right")
+					
+var _hitting_wall_up: bool = false
+var _hitting_wall_down: bool = false
+var _hitting_wall_left: bool = false
+var _hitting_wall_right: bool = false
+
+func _has_hit_wall() -> bool:
+	#if not _navigate_ready:
+		#return false
+	if is_atop_arrow():
+		if not is_atop_arrow().get_my_direction() == get_current_direction():
+			return false
+	#print("wall check")
+	_hitting_wall_up = \
+		get_current_direction() == DIRECTIONS.UP \
+		and not _ray_forward.is_colliding()
+	_hitting_wall_down = \
+		get_current_direction() == DIRECTIONS.DOWN \
+		and not _ray_back.is_colliding()
+	_hitting_wall_left = \
+		get_current_direction() == DIRECTIONS.LEFT \
+		and not _ray_left.is_colliding()
+	_hitting_wall_right = \
+		get_current_direction() == DIRECTIONS.RIGHT \
+		and not _ray_right.is_colliding()
+	return _hitting_wall_up or _hitting_wall_down or _hitting_wall_left or _hitting_wall_right
+
 func _physics_process_player_nav(delta: float) -> void:
 	#_nav_agent.target_position = global_position
 	# Add the gravity.
@@ -140,24 +298,125 @@ func _physics_process_player_nav(delta: float) -> void:
 			Manage_Input.ref.navigate(input_dir)
 			var managed_input_dir: Vector2 = \
 				Manage_Input.ref.get_managed_navigation_input_dir()
+				
 			direction = managed_input_dir
-			
+		
 		elif Manage_PlayerActionPawn.ref.is_state(
 		Manage_PlayerActionPawn.STATES.Auto_Navigate):
-			#print("autonavving")
-			if _get_current_direction() == DIRECTIONS.UP:
-				direction = Vector2(0,-1)
-			elif _get_current_direction() == DIRECTIONS.DOWN:
-				direction = Vector2(0,1)
-			elif _get_current_direction() == DIRECTIONS.LEFT:
-				direction = Vector2(-1,0)
-			elif _get_current_direction() == DIRECTIONS.RIGHT:
-				direction = Vector2(1,0)
+			if _has_hit_wall():
+				Manage_Ability_AutoNavigate.ref.on_wall_hit(true)
+				velocity = Vector2.ZERO
+				return
+			var wherego: DIRECTIONS
+			if is_atop_arrow():
+				#Log.pr("ATOP ARROW BABY [b]HELL YEAH")
+				wherego = is_atop_arrow().get_my_direction()
+				_rotate_sprite(wherego)
 			else:
-				_move_if_atop_an_arrow()
-			#_speed = _speed * 1.4
+				wherego = get_current_direction()
+				
+			if wherego == DIRECTIONS.UP:
+				direction = Vector2(0,-1)
+			elif wherego == DIRECTIONS.DOWN:
+				direction = Vector2(0,1)
+			elif wherego == DIRECTIONS.LEFT:
+				direction = Vector2(-1,0)
+			elif wherego == DIRECTIONS.RIGHT:
+				direction = Vector2(1,0)
+			#else:
+				#_move_if_atop_an_arrow()
+			
+		var area2d: Area2D
+		if not is_equal_approx(direction.x,0) \
+	 	and not is_equal_approx(direction.y,0):
+			_rotate_sprite(get_current_direction())
+			match get_current_direction():
+				DIRECTIONS.UP:
+					#_sprite.global_rotation = deg_to_rad(0.)
+					area2d = _ray_forward.get_collider()
+				DIRECTIONS.DOWN:
+					#_sprite.global_rotation = deg_to_rad(180.)
+					area2d = _ray_back.get_collider()
+				DIRECTIONS.LEFT:
+					#_sprite.global_rotation = deg_to_rad(-90.)
+					area2d = _ray_left.get_collider()
+				DIRECTIONS.RIGHT:
+					#_sprite.global_rotation = deg_to_rad(90.)
+					area2d = _ray_right.get_collider()
+					
+			if area2d:
+				_handle_movement(area2d.global_position)
+			velocity = Vector2.ZERO
+			return
+			
+		elif _ray_forward.is_colliding() \
+		and direction == Vector2(0,-1):
+			_set_current_direction(DIRECTIONS.UP)
+			_rotate_sprite(DIRECTIONS.UP)
+			#_sprite.global_rotation = deg_to_rad(0.)
+			area2d = _ray_forward.get_collider()
+		elif _ray_back.is_colliding() \
+		and direction == Vector2(0,1):
+			_set_current_direction(DIRECTIONS.DOWN) 
+			_rotate_sprite(DIRECTIONS.DOWN)
+			#_sprite.global_rotation = deg_to_rad(180.)
+			area2d = _ray_back.get_collider()
+		elif _ray_left.is_colliding() \
+		and direction == Vector2(-1,0):
+			_set_current_direction(DIRECTIONS.LEFT)
+			_rotate_sprite(DIRECTIONS.LEFT)
+			#_sprite.global_rotation = deg_to_rad(-90.)
+			area2d = _ray_left.get_collider()
+		elif _ray_right.is_colliding() \
+		and direction == Vector2(1,0):
+			_set_current_direction(DIRECTIONS.RIGHT)
+			_rotate_sprite(DIRECTIONS.RIGHT)
+			#_sprite.global_rotation = deg_to_rad(90.)
+			area2d = _ray_right.get_collider()
+		else:
+			#Log.pr("I hit wall")
+			pass
+			
+		
+		if area2d:
+			_set_seen_action_area(area2d.get_parent())
+			_handle_movement(area2d.global_position)
+		#if managed_input_dir:
+			#_move_timer += delta
+		#
+		#if not _move_timer >= _MOVE_TIME:
+			#velocity = Vector2.ZERO
+			#return
+		#if area2d:
+			#global_position = lerp(global_position,area2d.global_position,.5	)
+		#
+		#_move_timer = 0
+		
+			#global_position = area2d.global_position
+			#global_position = \
+				#global_position.move_toward(area2d.global_position,delta)
+		
+		#var aa: Action_Area = \
+			#Manage_Action_Areas.ref.get_nearest_global_area(global_position)
+		##aa.highlight(true)
+		#
+		#var aa_node: Node2D = aa.get_as_node()
+		#
+		#global_position = aa_node.global_position
+		#
+		#_debug_label.text = \
+			#"\npawn\ng: " + str(global_position) \
+			#+ "\nactiontile\ng: " + str(aa_node.global_position)
+			
+		velocity = Vector2.ZERO
+		return
+	
+		#_speed = _speed * 1.4
 		
 		#print("PlayerActionPawn moving: ",direction)
+	if not get_who_controls_me() \
+	== Battle_Maze_Container.WHO_CONTROLS.OPPONENT:
+		return
 	if direction:
 		velocity.x = direction.x * _speed
 		velocity.y = direction.y * _speed
@@ -173,28 +432,35 @@ func _physics_process_player_nav(delta: float) -> void:
 			_set_current_direction(DIRECTIONS.UP)
 		elif velocity.y > 0:
 			_sprite.global_rotation = deg_to_rad(180.)
-			_set_current_direction(DIRECTIONS.DOWN)
-		
+			_set_current_direction(DIRECTIONS.DOWN) 
+				
 	else:
 		velocity.x = move_toward(velocity.x, 0, _speed)
 		velocity.y = move_toward(velocity.y, 0, _speed)
 
 	move_and_slide()
-var _is_atop_arrow:bool = false
-func is_atop_arrow() -> bool:
-	return _is_atop_arrow
-func _move_if_atop_an_arrow() -> void:
-	var arrow_area: Area2D = null
-	for arrow in Manage_Ability_ProgramPath.ref.get_arrows():
-		arrow_area = arrow.get_my_area()
-		if _center_overlap_area.overlaps_area(
-		arrow_area):
-			break
-		else:
-			continue
-	if arrow_area:
-		_is_atop_arrow = true
-		_on_area_entered(arrow_area)
+	
+func is_atop_arrow() -> Programmed_Arrow:
+	var aa: Action_Area = \
+		Manage_Action_Areas.ref.get_nearest_global_area(global_position)
+	if aa.get_placeable():
+		if aa.get_placeable() is Programmed_Arrow:
+			var arrow: Programmed_Arrow = aa.get_placeable()
+			return arrow
+	return null
+	#return _is_atop_arrow
+#func _move_if_atop_an_arrow() -> void: 
+	#var arrow_area: Area2D = null
+	#for arrow in Manage_Ability_ProgramPath.ref.get_arrows():
+		#arrow_area = arrow.get_my_area()
+		#if _center_overlap_area.overlaps_area(
+		#arrow_area):
+			#break
+		#else:
+			#continue
+	#if arrow_area:
+		#_is_atop_arrow = true
+		#_on_area_entered(arrow_area)
 		
 
 func get_current_velocity() -> Vector2:

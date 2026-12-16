@@ -3,7 +3,12 @@ class_name Action_Area extends Hoverable_CanvasItem
 var _current_placeable:Placeable_MazeIcon = null
 
 func _ready_instance() -> void:
+	_ready_log()
 	_ready_visibility()
+	
+func _ready_log() -> void:
+	if _who_controls_me == Battle_Maze_Container.WHO_CONTROLS.PLAYER:
+		Manage_Action_Areas.ref.log_player_action_area(self)
 
 func _ready_visibility() -> void:
 	if not Engine.is_editor_hint():
@@ -26,13 +31,20 @@ func get_placeable() -> Placeable_MazeIcon:
 func set_placeable(to:Placeable_MazeIcon) -> void:
 	_current_placeable = to
 	
+func get_my_center() -> Sprite2D:
+	return %Rectangle_Sprite2D
+	
 func highlight(indeed:bool) -> void:
 	print(indeed,": highlighting an action area")
 	if indeed:
-		if Manage_Abilities.ref.get_current_manager() \
-		and Manage_Abilities.ref.get_current_manager().is_doing():
-			Log.pr("don't show")
-			return
+		if Manage_Abilities.ref.get_current_manager():
+			if false:
+				pass
+			#elif Manage_Ability_Navigate.ref.is_doing():
+				#pass
+			elif Manage_Abilities.ref.get_current_manager().is_doing():
+				#Log.pr("don't show")
+				return
 		modulate.a = .78
 	else:
 		modulate.a = 0.

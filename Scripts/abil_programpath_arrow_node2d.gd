@@ -92,7 +92,7 @@ func _physics_process_track_direction() -> void:
 	elif Manage_Input.ref.get_last_input_type() \
 	== Manage_Input.INPUTS.MOUSE:
 		var mouse_pos: Vector2 = get_global_mouse_position()
-		var me: Node2D = _get_as_node()
+		var me: Node2D = get_as_node()
 		me.look_at(mouse_pos)
 		var rot_wrapped: float = \
 			wrap(rad_to_deg(
@@ -127,7 +127,7 @@ func _face_dir(which:ActionPawn.DIRECTIONS) -> void:
 			_my_direction = \
 				ActionPawn.DIRECTIONS.DOWN
 			
-	var me: Node2D = _get_as_node()
+	var me: Node2D = get_as_node()
 	me.rotation = deg_to_rad(rot_snapped)
 	
 func _on_end_turn() -> void:

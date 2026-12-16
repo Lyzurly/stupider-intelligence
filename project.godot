@@ -118,7 +118,9 @@ Skip={
 3d_render/layer_3="NPC"
 2d_physics/layer_1="ActionPawn"
 3d_physics/layer_1="Ground N Walls"
+2d_physics/layer_2="ActionArea"
 3d_physics/layer_2="OW_Underworld"
+2d_physics/layer_3="WinArea"
 3d_physics/layer_3="Player"
 
 [log_gd]

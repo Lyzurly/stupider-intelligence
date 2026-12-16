@@ -100,10 +100,15 @@ func _on_none() -> void:
 func _after_none(previous:STATES) -> void:
 	if not previous == STATES.NONE:
 		push_error("HEY LYZ PUT THIS IN THE CLEANUP STATE LATER AND idk maybe try and add other stuff in cleanup. Should u do a setup phase? idk ily")
+		push_error("ALSO pls don't forget the stuff in Won and Lost namely the repeated code =p")
 		#Manage_Action_Areas.ref.set_currently_hovered(null)
 		#breakpoint
+		
+		Manage_BattleParty.ref.set_current_attacker(
+			Manage_Party.CHARACTERS.NONE)
 		Manage_Cursor.ref.change_hover_state(
 			Manage_Cursor.HOVERING.NOTHING,null)
+		Manage_Action_Areas.ref.reset_player_action_area_log()
 		#Manage_Cursor.ref.set_hovered_item(null)
 		Manage_BattleScene.ref.destroy_battle_canvaslayers()
 
@@ -134,8 +139,7 @@ func _after_cleanup() -> void:
 func _check_won() -> bool:
 	return true
 func _on_won() -> void:
-	Manage_BattleParty.ref.set_current_attacker(
-		Manage_Party.CHARACTERS.NONE)
+	Manage_Abilities.ref.get_current_manager().change_state(false)
 	battle_ended.emit()
 	Battle_Menu.ref.show_menu(STATES.WON)
 func _after_won() -> void:
@@ -145,8 +149,7 @@ func _after_won() -> void:
 func _check_lost() -> bool:
 	return true
 func _on_lost() -> void:
-	Manage_BattleParty.ref.set_current_attacker(
-		Manage_Party.CHARACTERS.NONE)
+	Manage_Abilities.ref.get_current_manager().change_state(false)
 	battle_ended.emit()
 	Battle_Menu.ref.show_menu(STATES.LOST)
 func _after_lost() -> void:

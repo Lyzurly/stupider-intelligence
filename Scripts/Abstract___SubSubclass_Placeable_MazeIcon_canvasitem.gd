@@ -68,7 +68,7 @@ func place_me(indeed:bool) -> void:
 			Manage_Action_Areas.ref.get_currently_hovered(
 				).set_placeable(self)
 			Manage_MazeActionIcons.ref.place_held_placeable(self,false)
-			Manage_Cursor.ref.lock(false,_get_as_node())
+			Manage_Cursor.ref.lock(false,get_as_node())
 			Manage_Abilities.ref.get_current_manager().update_limit(-1)
 			Manage_MazeActionIcons.ref.interactable_icon_on_stamp(self)
 		else: ## Action2
@@ -76,13 +76,13 @@ func place_me(indeed:bool) -> void:
 			_is_pre_placed = false
 			get_sprite().visible = false
 			Manage_MazeActionIcons.ref.held_icons_visibility(true)
-			Manage_Cursor.ref.lock(false,_get_as_node())
+			Manage_Cursor.ref.lock(false,get_as_node())
 			
 	else: ## Neither placed not pre-placed
 		if indeed:
 			print(name," is not pre-placed; Pre-Placing!")
 			_make_visible(true)
-			Manage_Cursor.ref.lock(true,_get_as_node())
+			Manage_Cursor.ref.lock(true,get_as_node())
 			_is_pre_placed = true
 			get_sprite().visible = true
 			Manage_MazeActionIcons.ref.held_icons_visibility(false)

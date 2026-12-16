@@ -5,6 +5,8 @@ func _init() -> void:
 	
 signal action_area_hovered(which:Action_Area)
 
+var _all_player_action_areas: Array[Action_Area] = []
+
 var _current_hovered: Action_Area
 var _previous_hovered: Action_Area
 
@@ -13,6 +15,45 @@ func _ready() -> void:
 
 func _ready_connections() -> void:
 	Manage_Cursor.ref.hoverable_unhovered.connect(_on_hoverable_unhovered)
+	
+func log_player_action_area(which:Action_Area,indeed:bool=true) -> void:
+	if indeed:
+		_all_player_action_areas.append(which)
+	else:
+		_all_player_action_areas.erase(which)
+func reset_player_action_area_log() -> void:
+	_all_player_action_areas.clear()
+	
+func get_nearest_global_area(to:Vector2) -> Action_Area:
+	var shortest_distance: float = 999999.
+	var nearest_aa: Action_Area
+	for aa in _all_player_action_areas:
+		if not aa:
+			continue
+		var node: Node2D = aa.get_as_node()
+		var distance: float = node.global_position.distance_to(to)
+		if distance < shortest_distance:
+			shortest_distance = distance
+			nearest_aa = aa
+		else:
+			continue
+	return nearest_aa
+	
+func get_nearest_local_area(to:Vector2) -> Action_Area:
+	var shortest_distance: float = 999999.
+	var nearest_aa: Action_Area
+	for aa in _all_player_action_areas:
+		if not aa:
+			continue
+		var node: Node2D = aa.get_as_node()
+		var distance: float = node.position.distance_to(to)
+		if distance < shortest_distance:
+			shortest_distance = distance
+			nearest_aa = aa
+		else:
+			continue
+	return nearest_aa
+	
 
 func get_currently_hovered() -> Action_Area:
 	return _current_hovered

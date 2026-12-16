@@ -24,11 +24,17 @@ func _ready_who_controls() -> void:
 		
 func _ready_get_who_controls_me() -> Battle_Maze_Container.WHO_CONTROLS:
 	var parent: Variant = get_parent().get_parent().get_parent().get_parent()
-	if not parent is TileMapLayer:
+	if self is Win_Area:
+		## Win Areas, while Action Areas, are stamped onto Template TileMapLayers and are therefore one level higher than typical Action Areas.
+		var altparent: Variant = get_parent().get_parent().get_parent()
+		if altparent is Battle_Maze_Container:
+			parent = altparent
+	elif not parent is TileMapLayer:
 		## Programmed Arrows are not children of Battle_Maze_Template unlike most Maze_Objects.
 		var altparent: Variant = get_parent()
 		if altparent is Battle_Maze_Container:
 			parent = altparent
+		
 	return parent.get_who_controls_me()
 		
 func _physics_process(delta: float) -> void:
@@ -58,7 +64,7 @@ to:Battle_Maze_Container.WHO_CONTROLS
 ) -> void:
 	_who_controls_me = to
 
-func _get_as_node() -> Node2D:
+func get_as_node() -> Node2D:
 	var me: Variant = self
 	var me_node: Node2D = me as Node2D
 	return me_node

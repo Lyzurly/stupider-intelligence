@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cevx82gkebuhn" path="res://Scenes/mazetile_bug_node2d.tscn" id="6_emsu7"]
 [ext_resource type="PackedScene" uid="uid://dspubit0vhjg" path="res://Scenes/mazetile_action_area_node2d.tscn" id="7_7qc7v"]
 [ext_resource type="Texture2D" uid="uid://hy8kafyialon" path="res://Images/bug-small.png" id="7_dak2e"]
+[ext_resource type="PackedScene" uid="uid://bcf0oindaynl8" path="res://Scenes/mazetile_win_area_node2d.tscn" id="8_4y71s"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_xn5wa"]
 resource_name = "Wall_Tiles"
@@ -18,6 +19,7 @@ scenes/4/scene = ExtResource("4_dak2e")
 scenes/5/scene = ExtResource("5_i82hl")
 scenes/6/scene = ExtResource("6_emsu7")
 scenes/7/scene = ExtResource("7_7qc7v")
+scenes/8/scene = ExtResource("8_4y71s")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7qc7v"]
 texture = ExtResource("7_dak2e")

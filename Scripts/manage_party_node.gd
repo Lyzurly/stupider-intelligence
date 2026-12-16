@@ -98,7 +98,7 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 	CLASSES.Frontend_Dev: {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Navigate:{
-				ABILITY_CONTENT.LIMIT: 6,
+				ABILITY_CONTENT.LIMIT: 8,
 				ABILITY_CONTENT.TEXT: "meters remaining"
 			},
 			Manage_Abilities.ABILITIES.Fight_Bug:{
@@ -112,7 +112,7 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 				ABILITY_CONTENT.LIMIT: 2,
 				ABILITY_CONTENT.TEXT: "arrows remaining"},
 			Manage_Abilities.ABILITIES.Navigate:{
-				ABILITY_CONTENT.LIMIT: 3,
+				ABILITY_CONTENT.LIMIT: 5,
 				ABILITY_CONTENT.TEXT: "meters remaining"
 				},
 			Manage_Abilities.ABILITIES.Auto_Navigate:{
@@ -222,6 +222,10 @@ func set_party_data_content(
 who:CHARACTERS,
 what:PARTY_CONTENT,
 to:Variant) -> void:
+	assert(
+		not who == CHARACTERS.NONE,
+		"Whoa lyz u tried setting party data on a NOTHING CHARACTER lmao"
+		)
 	_party_data[who][what] = to
 	_check_if_attacking_needs_reset()
 
