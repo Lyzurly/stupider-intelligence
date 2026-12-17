@@ -84,7 +84,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_yykfy"]
 resource_name = "down-to-up"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -100,7 +100,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_5dbh6"]
 resource_name = "left-to-down"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -116,7 +116,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_w5ura"]
 resource_name = "left-to-right"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = false
@@ -144,7 +144,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_ehc6g"]
 resource_name = "right-to-down"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -160,7 +160,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_d3re2"]
 resource_name = "left-to-right"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = false
@@ -188,7 +188,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_rcl08"]
 resource_name = "down-to-up"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = false
@@ -232,7 +232,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_iti76"]
 resource_name = "up-to-right"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

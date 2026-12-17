@@ -10,6 +10,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvct0"]
 
 [node name="PanelContainer" type="PanelContainer" unique_id=1096553046 node_paths=PackedStringArray("color_rect", "button_main", "button_close", "button_pin", "changes")]
+modulate = Color(1, 1, 1, 0.313666)
 offset_right = 49.0
 offset_bottom = 33.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_hvct0")

@@ -2,40 +2,12 @@
 
 [ext_resource type="Script" uid="uid://geblinxrdh4h" path="res://Scripts/maze_interactable_animation_node2d.gd" id="1_pe8b8"]
 
-[sub_resource type="Gradient" id="Gradient_gha5q"]
-resource_local_to_scene = true
-offsets = PackedFloat32Array(0.7992701, 1)
-colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_gha5q"]
-resource_local_to_scene = true
-gradient = SubResource("Gradient_gha5q")
-width = 48
-height = 48
-fill = 2
-fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="Gradient" id="Gradient_hwgrr"]
-resource_local_to_scene = true
+[sub_resource type="Gradient" id="Gradient_pe8b8"]
 offsets = PackedFloat32Array(0.6365248, 1)
-colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_hwgrr"]
-resource_local_to_scene = true
-gradient = SubResource("Gradient_hwgrr")
-width = 48
-height = 48
-fill = 2
-fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="Gradient" id="Gradient_t2qmy"]
-resource_local_to_scene = true
-offsets = PackedFloat32Array(0.8321168, 0.94160587)
-colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_58bqv"]
-resource_local_to_scene = true
-gradient = SubResource("Gradient_t2qmy")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nt4i3"]
+gradient = SubResource("Gradient_pe8b8")
 width = 12
 height = 12
 fill = 2
@@ -399,19 +371,19 @@ script = ExtResource("1_pe8b8")
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 z_index = 2000
-texture = SubResource("GradientTexture2D_gha5q")
+texture = SubResource("GradientTexture2D_nt4i3")
 
 [node name="Border2_Sprite2D" type="Sprite2D" parent="." unique_id=557521668]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 1.257658e-05)
 z_index = 2000
-texture = SubResource("GradientTexture2D_hwgrr")
+texture = SubResource("GradientTexture2D_nt4i3")
 
 [node name="Border3_Sprite2D" type="Sprite2D" parent="." unique_id=1216824554]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 z_index = 2000
-texture = SubResource("GradientTexture2D_58bqv")
+texture = SubResource("GradientTexture2D_nt4i3")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2046528981]
 unique_name_in_owner = true

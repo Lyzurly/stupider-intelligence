@@ -31,7 +31,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_67aew"]
 resource_name = "fade_out"
-length = 1.5050000000000001
+length = 1.505
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false

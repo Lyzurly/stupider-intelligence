@@ -5,5 +5,5 @@
 
 [node name="rock_large_mesh" unique_id=346551742 instance=ExtResource("1_7h25l")]
 
-[node name="Rock_Large Remeshed Remeshed Remeshed" parent="." index="0" unique_id=1164634460]
+[node name="Rock_Large Remeshed Remeshed Remeshed" parent="." index="0" unique_id=1991062756]
 surface_material_override/0 = ExtResource("2_wtnly")

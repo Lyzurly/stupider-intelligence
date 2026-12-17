@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://durrr0kjp0ib1" path="res://addons/script_splitter/core/ui/templates/component/popup.gd" id="1_27tn5"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_27tn5"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jxc2a"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.07888999, 0.07888999, 0.07888999, 1)
-corner_detail = 3
+bg_color = Color(0.16743301, 0.13744499, 0.24989998, 1)
+corner_detail = 4
 
 [node name="Popup" type="Popup" unique_id=2139257498 node_paths=PackedStringArray("tittle", "_ok", "_cancel")]
 oversampling_override = 1.0
@@ -27,7 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_27tn5")
+theme_override_styles/panel = SubResource("StyleBoxFlat_jxc2a")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=917867646]
 layout_mode = 2

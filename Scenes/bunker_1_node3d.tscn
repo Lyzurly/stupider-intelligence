@@ -54,14 +54,14 @@ uv1_offset = Vector3(0.026, -0.032, 0)
 
 [node name="bunker_1" unique_id=18292008 instance=ExtResource("1_suc6e")]
 
-[node name="Bunker-5" parent="." index="0" unique_id=2086046994]
+[node name="Bunker-5" parent="." index="0" unique_id=375570151]
 surface_material_override/0 = ExtResource("2_beeor")
 surface_material_override/1 = SubResource("StandardMaterial3D_cq40v")
 
-[node name="Door_L" parent="." index="2" unique_id=1732270731]
+[node name="Door_L" parent="." index="2" unique_id=1283035475]
 surface_material_override/0 = SubResource("StandardMaterial3D_24oix")
 surface_material_override/2 = SubResource("StandardMaterial3D_lmgb6")
 
-[node name="Door_R" parent="." index="3" unique_id=1268480742]
+[node name="Door_R" parent="." index="3" unique_id=1615598958]
 transform = Transform3D(0.68097365, 0, 0, 0, 0.52855366, 0.302487, 0, -0.38068074, 0.41998613, 0.62708837, 0.3533576, 0.56897867)
 surface_material_override/2 = SubResource("StandardMaterial3D_lmgb6")

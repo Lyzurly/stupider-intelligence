@@ -9,8 +9,8 @@ content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.07888999, 0.07888999, 0.07888999, 1)
-corner_detail = 3
+bg_color = Color(0.16743301, 0.13744499, 0.24989998, 1)
+corner_detail = 4
 
 [node name="Main" type="Popup" unique_id=1137398106 node_paths=PackedStringArray("scroll", "_file", "_name", "_color")]
 oversampling_override = 1.0

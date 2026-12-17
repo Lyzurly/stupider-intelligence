@@ -46,17 +46,17 @@ lightmap_size_hint = Vector2i(304, 501)
 material = SubResource("StandardMaterial3D_3kw6u")
 size = Vector3(1, 20, 59)
 
-[sub_resource type="Gradient" id="Gradient_np7v2"]
+[sub_resource type="Gradient" id="Gradient_134k3"]
 colors = PackedColorArray(0.82, 0.82, 0.82, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_5ebds"]
-gradient = SubResource("Gradient_np7v2")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yt0km"]
+gradient = SubResource("Gradient_134k3")
 fill_from = Vector2(1, 0)
 fill_to = Vector2(1, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yaafv"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sogvc"]
 transparency = 1
-albedo_texture = SubResource("GradientTexture2D_5ebds")
+albedo_texture = SubResource("GradientTexture2D_yt0km")
 uv1_scale = Vector3(1, -0.049, 0)
 uv1_offset = Vector3(0, 0.4986, -0.01)
 uv1_triplanar = true
@@ -64,25 +64,25 @@ uv1_triplanar = true
 [sub_resource type="BoxMesh" id="BoxMesh_8j606"]
 resource_local_to_scene = true
 lightmap_size_hint = Vector2i(304, 501)
-material = SubResource("StandardMaterial3D_yaafv")
+material = SubResource("StandardMaterial3D_sogvc")
 size = Vector3(1, 20, 59)
 
 [sub_resource type="BoxMesh" id="BoxMesh_nv1qr"]
 resource_local_to_scene = true
 lightmap_size_hint = Vector2i(304, 501)
-material = SubResource("StandardMaterial3D_yaafv")
+material = SubResource("StandardMaterial3D_sogvc")
 size = Vector3(1, 20, 59)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0p87u"]
 resource_local_to_scene = true
 lightmap_size_hint = Vector2i(304, 501)
-material = SubResource("StandardMaterial3D_yaafv")
+material = SubResource("StandardMaterial3D_sogvc")
 size = Vector3(1, 20, 59)
 
 [sub_resource type="BoxMesh" id="BoxMesh_qvmxc"]
 resource_local_to_scene = true
 lightmap_size_hint = Vector2i(304, 501)
-material = SubResource("StandardMaterial3D_yaafv")
+material = SubResource("StandardMaterial3D_sogvc")
 size = Vector3(1, 20, 59)
 
 [sub_resource type="FontVariation" id="FontVariation_hji70"]
