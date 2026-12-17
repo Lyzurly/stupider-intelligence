@@ -1,0 +1,32 @@
+- Fatigue
+	- A white wavy rising sea level below the maze that, after every full-party round, rises a set amount depending on the battle's difficulty.
+		- Same occurs to the opponent(s) when their round ends.
+	- Every ability used increaes the fatigue level a set amount (unless items/buffs negate it)
+	- As the level rises, it will cover the maze.
+		- The action pawn however will remain visible (it will need a darker contrasted color upon being covered)
+		- The player will have to navigate without being able to see. 
+			- Or, they can use the chatbot.
+				- Chatbot ability incurs almost no fatigue.
+			- Or, they can take a break (actual battle option) that will force the player to literally sit there while a timer goes down, and the level will decrease. The opponent will of course continue, and usually spam the chatbot. 
+			- Or, they can use an item to reduce fatigue.
+			- Or, they can give up (thus losing).
+		- Every tile will become an action tile (even where walls once were.
+			- Placed tile abilities, like Program Path, will spend their limit if the player guesses a spot that has a wall on it, until a valid spot is found.
+			- Moving abilities like Navigate or Auto Navigate will behave the same as pre-fatigue, but the player just won't be able to see the walls.
+
+- Bug battles
+	- Every class will now be able to fight bugs, although some classes will have advantages over others.
+		- Project Manager will always have the hardest version of the bug battle, and cannot ever level this up.
+		- Quality Assurance has it slightly easier than the Project Manager but can level up to be better.
+		- All coding classes have a baseline easier time than QA, and can get significant level ups in this area.
+	- The gameplay is...??
+		- Something I'd like to iterate on.
+		- Some kind of puzzle requiring an arrangement of things based on something else, then testing to see if the bug is fixed.
+			- If it is, the minibattle is one and the bug goes away.
+			- If it isn't, your turn ends; fatigue spent, nothing gained; although the same bug puzzle should be waiting when you get back so you can kind of learn from your mistakes.
+	- Fatigue should impact the battle somehow.
+		
+- Reveal bugs
+	- QA ability
+	- Every segment will have at least one bug disguised as a wall.
+		- Revealing this allows for a bug-fighting-confident team to solve the maze in that way more effectively.

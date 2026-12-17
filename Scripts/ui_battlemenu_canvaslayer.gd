@@ -142,7 +142,7 @@ func _on_lost(do_show:bool = true) -> void:
 	print("you lost")
 	print_stack()
 		
-func on_last_attacker_finished() -> void:
+func on_current_attacker_finished() -> void:
 	if not Manage_Battle.ref.is_state(
 	Manage_Battle.STATES.GAMEPLAY):
 		return
@@ -161,7 +161,6 @@ func on_last_attacker_finished() -> void:
 			return
 	
 	prepare_next_player_attacker()
-	
 	
 	_abilities_container.change_state(
 		AbilitiesContainer.STATES.CHOOSE)
@@ -182,6 +181,11 @@ func prepare_next_player_attacker() -> void:
 	if next_attacker == Manage_Party.CHARACTERS.NONE:
 		for party_character: Manage_Party.CHARACTERS \
 		in party_data:
+			var current_attacker_is_in_party: bool = \
+				party_data[party_character][
+				Manage_Party.PARTY_CONTENT.IN_PARTY]
+			if not current_attacker_is_in_party:
+				continue
 			var current_attacker_order: int = \
 				party_data[party_character][
 				Manage_Party.PARTY_CONTENT.ORDER]
@@ -199,7 +203,10 @@ func prepare_next_player_attacker() -> void:
 				continue
 				
 			next_attacker = party_character
-			
+		
+		if not next_attacker:
+			next_attacker
+		
 		next_attacker_name = \
 			party_data[next_attacker][
 			Manage_Party.PARTY_CONTENT.NAME]

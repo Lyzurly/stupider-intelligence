@@ -31,21 +31,25 @@ func change_state(to:STATES) -> bool:
 	#NOTE on the child-state-machines themselves.
 	#if _state == to:
 		#change_approved = false
-			
-	match to:
-		STATES.NONE:
-			change_approved = _check_none()
-		STATES.MENUS:
-			change_approved = _check_menus()
-		STATES.CINEMATIC:
-			change_approved = _check_cinematic()
-		STATES.WALKING:
-			change_approved = _check_walking()
-		STATES.BATTLE:
-			change_approved = _check_battle()
-
+	
+	change_approved = _check_any()
+	if change_approved:
+		match to:
+			STATES.NONE:
+				change_approved = _check_none()
+			STATES.MENUS:
+				change_approved = _check_menus()
+			STATES.CINEMATIC:
+				change_approved = _check_cinematic()
+			STATES.WALKING:
+				change_approved = _check_walking()
+			STATES.BATTLE:
+				change_approved = _check_battle()
+				
+	var previous_state: STATES = STATES.NONE
 	
 	if change_approved:
+		_before_any()
 		match to:
 			STATES.NONE:
 				_before_none()
@@ -57,38 +61,53 @@ func change_state(to:STATES) -> bool:
 				_before_walking()
 			STATES.BATTLE:
 				_before_battle()
-		_previous_state = _state
+		
+		previous_state = _state
 		_state = to
-		
-		match to:
-			STATES.NONE:
-				_after_none()
-			STATES.MENUS:
-				_after_menus()
-			STATES.CINEMATIC:
-				_after_cinematic()
-			STATES.WALKING:
-				_after_walking()
-			STATES.BATTLE:
-				_after_battle()
-		
-		match _previous_state:
-			STATES.NONE:
-				_on_previously_none()
-			STATES.MENUS:
-				_on_previously_menus()
-			STATES.CINEMATIC:
-				_on_previously_cinematic()
-			STATES.WALKING:
-				_on_previously_walking()
-			STATES.BATTLE:
-				_on_previously_battle()
-		
 		print("GAME STATE: ",STATES.find_key(_state))
 	else:
 		print("REJECTED: GAME STATE: ",STATES.find_key(_state))
+		return change_approved
+	
+	_previous_state = previous_state
+	print("PREVIOUS GAME STATE: ",STATES.find_key(_previous_state))
+	match _previous_state:
+		STATES.NONE:
+			_on_previously_none()
+		STATES.MENUS:
+			_on_previously_menus()
+		STATES.CINEMATIC:
+			_on_previously_cinematic()
+		STATES.WALKING:
+			_on_previously_walking()
+		STATES.BATTLE:
+			_on_previously_battle()
 		
+	_after_any()
+	match to:
+		STATES.NONE:
+			_after_none()
+		STATES.MENUS:
+			_after_menus()
+		STATES.CINEMATIC:
+			_after_cinematic()
+		STATES.WALKING:
+			_after_walking()
+		STATES.BATTLE:
+			_after_battle()
+				
 	return change_approved
+	
+func _check_any() -> bool:
+	return true
+func _before_any() -> void:
+	pass
+func _after_any() -> void:
+	if was_previously_state(STATES.NONE):
+		return
+	#if Manage_Cinematics.ref.is_blackedout():
+	#	Manage_Cinematics.ref.ultimate_blackout(false)
+
 		
 func _check_none() -> bool:
 	return true
@@ -121,6 +140,8 @@ func _after_cinematic() -> void:
 		Manage_Cinematics.CINEMATICS.CINEMATIC_1)
 	Level_Container.ref.show_if_needed()
 func _on_previously_cinematic() -> void:
+	Log.pr("_on_previously_cinematic just happened!")
+	#push_error("HI LYZ: _on_previously_cinematic ran; search it in output to see when coz I'm tryna debug it maybe not happening at the time I would think. Basically it should fire at the beginning after skipping and when the Walking overworld state has been approved...If that's not where it is... y tho") 
 	if Manage_Cinematics.ref.is_blackedout():
 		Manage_Cinematics.ref.ultimate_blackout(false)
 	Manage_Cinematics.ref.reset_skip_desirability()

@@ -45,6 +45,7 @@ enum PARTY_CONTENT { ## Content
 	ORDER, ## int
 	ATTACKED_THIS_ROUND, ## bool
 	ALIVE, ## bool
+	IN_PARTY, ## bool
 	NAME, ## String
 	CLASS, ## CLASSES
 	}
@@ -140,13 +141,15 @@ var _party_data: Dictionary[CHARACTERS,Dictionary] = {
 		PARTY_CONTENT.ORDER: 1,
 		PARTY_CONTENT.ATTACKED_THIS_ROUND: false,
 		PARTY_CONTENT.ALIVE: true,
+		PARTY_CONTENT.IN_PARTY: true,
 		PARTY_CONTENT.NAME: "",
-		PARTY_CONTENT.CLASS: CLASSES.NONE,
+		PARTY_CONTENT.CLASS: CLASSES.Automation_Dev,
 	},
 	CHARACTERS.CHARACTER2:{
 		PARTY_CONTENT.ORDER: 2,
 		PARTY_CONTENT.ATTACKED_THIS_ROUND: false,
 		PARTY_CONTENT.ALIVE: true,
+		PARTY_CONTENT.IN_PARTY: false,
 		PARTY_CONTENT.NAME: "",
 		PARTY_CONTENT.CLASS: CLASSES.NONE,
 	},
@@ -154,6 +157,7 @@ var _party_data: Dictionary[CHARACTERS,Dictionary] = {
 		PARTY_CONTENT.ORDER: 3,
 		PARTY_CONTENT.ATTACKED_THIS_ROUND: false,
 		PARTY_CONTENT.ALIVE: true,
+		PARTY_CONTENT.IN_PARTY: false,
 		PARTY_CONTENT.NAME: "",
 		PARTY_CONTENT.CLASS: CLASSES.NONE,
 	},
@@ -161,6 +165,7 @@ var _party_data: Dictionary[CHARACTERS,Dictionary] = {
 		PARTY_CONTENT.ORDER: 4,
 		PARTY_CONTENT.ATTACKED_THIS_ROUND: false,
 		PARTY_CONTENT.ALIVE: true,
+		PARTY_CONTENT.IN_PARTY: false,
 		PARTY_CONTENT.NAME: "",
 		PARTY_CONTENT.CLASS: CLASSES.NONE,
 	},
@@ -323,23 +328,37 @@ func all_classes_chosen() -> bool:
 	return chosen
 
 func _check_if_attacking_needs_reset() -> void:
+	var party_size: int = 0
 	var has_attacked_count: int = 0
 	for party_character: CHARACTERS in _party_data:
+		var is_in_party: bool = \
+			_party_data[
+				party_character][PARTY_CONTENT.IN_PARTY]
+		
+		if is_in_party:
+			party_size += 1
+		else:
+			continue
+				
 		var current_attacker_has_attacked: bool = \
 			_party_data[
 				party_character][PARTY_CONTENT.ATTACKED_THIS_ROUND]
 		
 		if current_attacker_has_attacked:
 			has_attacked_count += 1
-	
-	# Minus one to account for "NONE"
-	if has_attacked_count >= CHARACTERS.size() - 1:
+			
+	if has_attacked_count >= party_size:
 		for party_character: CHARACTERS in _party_data:
+			var is_in_party: bool = \
+				_party_data[
+					party_character][PARTY_CONTENT.IN_PARTY]
+			if not is_in_party:
+				continue
 			set_party_data_content(
 				party_character,
 				PARTY_CONTENT.ATTACKED_THIS_ROUND,
 				false
 				)
 				
-		print("Reset all attackers this round!")
+		print("Resetted all attackers this round!")
 	

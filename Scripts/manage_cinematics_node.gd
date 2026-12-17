@@ -16,6 +16,7 @@ enum CINEMATICS {
 var _current: CINEMATICS = CINEMATICS.NONE
 
 var _skip_desired: bool = false
+var _blacking_out: bool = false
 
 var _data: Dictionary[CINEMATICS,Dictionary] = {
 	CINEMATICS.NONE:{},
@@ -59,27 +60,38 @@ func switch(to:CINEMATICS) -> void:
 func get_blackout_speed() -> float:
 	return _BLACKOUT_FADE_SPEED
 func is_blackedout() -> bool:
-	return _blackout_ultimate.modulate.a == 1.
+	return _blackout_ultimate.modulate.a > 0.
 	
 func ultimate_blackout(indeed:bool) -> void:
+	if _blacking_out:
+		Log.pr("already blacking out, new",indeed,"request denied")
+		
 	Log.pr("blacking out ",indeed)
 	print_stack()
 	var target_alpha: float = 1. if indeed else 0.
 	var tween_ease: Tween.EaseType = \
 		 Tween.EaseType.EASE_OUT if indeed else Tween.EaseType.EASE_IN
-		
-	if not indeed \
-	and not is_blackedout():
-		_blackout_ultimate.modulate.a = 1.
 	
 	var tween: Tween = create_tween()
+	
+	if indeed:
+		_blacking_out = true
+	else:
+		if not is_blackedout():
+			_blackout_ultimate.modulate.a = 1.
+		if not tween.finished.is_connected(_on_blackout_finished):
+			tween.finished.connect(_on_blackout_finished,CONNECT_ONE_SHOT)
+	
 	tween.tween_property(
 		_blackout_ultimate,
 		"modulate:a",
 		target_alpha,
 		_BLACKOUT_FADE_SPEED
 		).set_ease(tween_ease)
-	
+
+func _on_blackout_finished() -> void:
+	_blacking_out = false
+
 func get_skip_label() -> Label:
 	return _label_skip
 		

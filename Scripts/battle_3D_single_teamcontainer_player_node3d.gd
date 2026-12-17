@@ -18,10 +18,12 @@ const _DEAD_POSX: float = 1.
 @onready var _slot3_name_label: Label3D = %Char3Name_Label3D
 @onready var _slot4_name_label: Label3D = %Char4Name_Label3D
 
+var _all_players: Array[Node3D] = []
+
 func _ready() -> void:
-	_ready_char_names()
+	_ready_players()
 	
-func _ready_char_names() -> void:
+func _ready_players() -> void:
 	#_slot1_name_label.text = \
 		#Manage_Party.ref.get_party_data(
 			#Manage_Party.CHARACTERS.CHARACTER1
@@ -30,22 +32,38 @@ func _ready_char_names() -> void:
 		Manage_Party.ref.get_party_data()
 		
 	for character in party_data.keys():
-		var charname: String = \
+		var is_in_party: bool = \
 			party_data[character][
-			Manage_Party.PARTY_CONTENT.NAME]
+			Manage_Party.PARTY_CONTENT.IN_PARTY]
 		var order: int = \
 			party_data[character][
 			Manage_Party.PARTY_CONTENT.ORDER]
 			
+		if not is_in_party:
+			match order:
+				1: assert(false,"whoalmao why der no player 1 in party")
+				2: _player2.hide()
+				3: _player3.hide()
+				4: _player4.hide()
+			continue
+
+		var charname: String = \
+			party_data[character][
+			Manage_Party.PARTY_CONTENT.NAME]
+			
 		match order:
-			1: _slot1_name_label.text = \
-				charname
-			2: _slot2_name_label.text = \
-				charname
-			3: _slot3_name_label.text = \
-				charname
-			4: _slot4_name_label.text = \
-				charname
+			1: 
+				_slot1_name_label.text = charname
+				_all_players.append(_player1)
+			2: 
+				_slot2_name_label.text = charname
+				_all_players.append(_player2)
+			3: 
+				_slot3_name_label.text = charname
+				_all_players.append(_player3)
+			4: 
+				_slot4_name_label.text = charname
+				_all_players.append(_player4)
 
 func set_current_attacker(
 to_char: Manage_Party.CHARACTERS,
@@ -64,10 +82,7 @@ to_char_of_order: int
 	
 	var party_data: Dictionary[Manage_Party.CHARACTERS,Dictionary] = \
 		Manage_Party.ref.get_party_data()
-	var all_players: Array[Node3D] = [
-		_player1,_player2,_player3,_player4
-		]
-	for player in all_players:
+	for player in _all_players:
 		var player_is_alive: int = \
 			party_data[to_char][
 			Manage_Party.PARTY_CONTENT.ALIVE]

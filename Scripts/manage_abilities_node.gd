@@ -125,4 +125,4 @@ func _on_ability_ended(_which:ABILITIES) -> void:
 	_current_limit = -1
 	_last_limit_label = null
 	
-	Battle_Menu.ref.on_last_attacker_finished()
+	Battle_Menu.ref.on_current_attacker_finished()
