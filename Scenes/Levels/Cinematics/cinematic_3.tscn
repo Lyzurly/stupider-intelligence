@@ -5,13 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bobvw23iyfqiu" path="res://Scenes/house_1_ow3.tscn" id="3_yjio2"]
 [ext_resource type="PackedScene" uid="uid://d2btq2yx3agns" path="res://Scenes/datacenter_1_ow3.tscn" id="4_4n2np"]
 
-[sub_resource type="Gradient" id="Gradient_8ot3o"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_kqjpo"]
-gradient = SubResource("Gradient_8ot3o")
-
 [sub_resource type="FontVariation" id="FontVariation_0gcre"]
 base_font = ExtResource("2_4n2np")
 variation_embolden = 0.13
@@ -31,19 +24,11 @@ stacked_shadow_0/outline_size = 18
 [node name="Cinematic_4" type="Node3D" unique_id=1677114923]
 script = ExtResource("1_wpmav")
 
-[node name="Blackout_TextureRect" type="TextureRect" parent="." unique_id=67167225]
-unique_name_in_owner = true
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_kqjpo")
-
 [node name="Cinematic_CanvasLayer" type="CanvasLayer" parent="." unique_id=209932159]
 unique_name_in_owner = true
 
 [node name="MarginContainer" type="MarginContainer" parent="Cinematic_CanvasLayer" unique_id=585764051]
+z_index = 4096
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

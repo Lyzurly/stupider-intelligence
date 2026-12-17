@@ -121,6 +121,8 @@ func _after_cinematic() -> void:
 		Manage_Cinematics.CINEMATICS.CINEMATIC_1)
 	Level_Container.ref.show_if_needed()
 func _on_previously_cinematic() -> void:
+	if Manage_Cinematics.ref.is_blackedout():
+		Manage_Cinematics.ref.ultimate_blackout(false)
 	Manage_Cinematics.ref.reset_skip_desirability()
 	
 func _check_walking() -> bool:

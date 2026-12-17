@@ -28,7 +28,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/log/plugin.cfg", "res://addons/script_splitter/plugin.cfg")
+enabled=PackedStringArray("res://addons/addons/script_splitter/plugin.cfg", "res://addons/log/plugin.cfg")
 
 [filesystem]
 
@@ -529,7 +529,6 @@ Skip={
 [log_gd]
 
 config/log_level=0
-config/show_log_level_selector=true
 
 [physics]
 

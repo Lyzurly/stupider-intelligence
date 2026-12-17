@@ -2,8 +2,12 @@ class_name Manage_Cinematics extends Manage_Level
 static var ref: Manage_Cinematics
 func _init() -> void:
 	ref = self
-	
+
+const _BLACKOUT_FADE_SPEED: float = 4.
+
 @onready var _label_skip: Label = %Label_Skip
+@onready var _blackout_ultimate: TextureRect = %Blackout_Ultimate_TextureRect
+	
 
 enum CINEMATICS {
 	NONE,
@@ -51,6 +55,30 @@ func switch(to:CINEMATICS) -> void:
 		_data[to][LEVEL_CONTENT.ENVIRONMENT],
 	)
 	_set_current(to)
+	
+func get_blackout_speed() -> float:
+	return _BLACKOUT_FADE_SPEED
+func is_blackedout() -> bool:
+	return _blackout_ultimate.modulate.a == 1.
+	
+func ultimate_blackout(indeed:bool) -> void:
+	Log.pr("blacking out ",indeed)
+	print_stack()
+	var target_alpha: float = 1. if indeed else 0.
+	var tween_ease: Tween.EaseType = \
+		 Tween.EaseType.EASE_OUT if indeed else Tween.EaseType.EASE_IN
+		
+	if not indeed \
+	and not is_blackedout():
+		_blackout_ultimate.modulate.a = 1.
+	
+	var tween: Tween = create_tween()
+	tween.tween_property(
+		_blackout_ultimate,
+		"modulate:a",
+		target_alpha,
+		_BLACKOUT_FADE_SPEED
+		).set_ease(tween_ease)
 	
 func get_skip_label() -> Label:
 	return _label_skip

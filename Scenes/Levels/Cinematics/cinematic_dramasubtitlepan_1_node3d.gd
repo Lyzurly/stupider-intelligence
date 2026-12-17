@@ -4,7 +4,7 @@ func _ready_instance() -> void:
 	pass
 	
 func _my_length() -> float:
-	return 14.
+	return -1.
 
 func _my_top_subtitle_text() -> String:
 	return "For thousands of years,"

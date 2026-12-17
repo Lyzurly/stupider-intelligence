@@ -40,7 +40,7 @@ func _ready_give_to_cursor() -> void:
 		return
 	#if not Manage_Cursor.ref.is_carrying():
 		#Manage_Cursor.ref.set_what_to_carry(true,self)
-
+		
 func get_my_area() -> Area2D:
 	return _pawn_seeker_area
 	

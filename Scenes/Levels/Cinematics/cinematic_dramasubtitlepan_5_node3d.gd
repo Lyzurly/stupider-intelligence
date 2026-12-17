@@ -6,7 +6,7 @@ func _ready_instance() -> void:
 	_bug_animations.play("swarm")
 	
 func _my_length() -> float:
-	return 14.
+	return -1.
 
 func _my_top_subtitle_text() -> String:
 	return "But now, they threaten everything"

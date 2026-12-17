@@ -13,7 +13,7 @@ func _ready_instance() -> void:
 	_alarm_timer.start(_ALARM_ON_LENGTH)
 
 func _my_length() -> float:
-	return 14.
+	return -1.
 
 func _my_top_subtitle_text() -> String:
 	return "And for a time,"

@@ -8,7 +8,7 @@ signal randomize_party
 @warning_ignore_restore("unused_signal")
 
 const _RANDOM_NAMES_LIST: Array[String] = [
-	"Jane","John","Bilal","Kelly","Yorsena","Falerin","Piloo","Zkeh","Qwi","Nova","Jess","Gonyus","Aieu","Blonik","Beebik","Tom","Tina","Demarius","Kiara","Shonda","Shane","Terrance","Tia","Tyler","Cecilia","Johnson","Simpson","Carver","Palak","Thakkar","Casey","Sam","Grant","Bella","J. Watson","K. Sanders","Joanne","Harry","Victoria","Renee","Paula","Jeff","Yoshida","Mario","Luigi","Robin","Robyn","R. Stefans","Stefano","Julianna","Juliano","Juan","Ymir","Mohammed","Abram","Stacey","Ron","Ron A.","Billie","Carpenter","Josh","Sylvia","Elizabeth","Gertrude","Kayla","Pippy","Maddie","Susie","Jeanette","Mark","Jake","Nathan","B. Hilton"
+	"Jane","John","Bilal","Kelly","Yorsena","Falerin","Piloo","Zkeh","Qwi","Nova","Jess","Gonyus","Aieu","Blonik","Beebik","Tom","Tina","Demarius","Kiara","Shonda","Shane","Terrance","Tia","Tyler","Cecilia","Johnson","Simpson","Carver","Palak","Thakkar","Casey","Sam","Grant","Bella","J. Watson","K. Sanders","Joanne","Harry","Victoria","Renee","Paula","Jeff","Yoshida","Mario","Luigi","Robin","Robyn","R. Stefans","Stefano","Julianna","Juliano","Juan","Ymir","Mohammed","Abram","Stacey","Ron","Ron A.","Billie","Carpenter","Josh","Sylvia","Elizabeth","Gertrude","Kayla","Pippy","Maddie","Susie","Jeanette","Mark","Jake","Nathan","B. Hilton","Freepal Istine"
 	]
 var _random_names_list: Array[String] = []
 func get_random_character_name() -> String:

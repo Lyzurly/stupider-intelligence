@@ -5,13 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://dt822qmifsund" path="res://Scenes/Environmnts/rock_formation_1_amalgamation_1_node3d.tscn" id="2_ctjte"]
 [ext_resource type="PackedScene" uid="uid://dlp2oc15yqmhe" path="res://Scenes/bunker_1_node3d.tscn" id="3_8ot3o"]
 
-[sub_resource type="Gradient" id="Gradient_8ot3o"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_kqjpo"]
-gradient = SubResource("Gradient_8ot3o")
-
 [sub_resource type="FontVariation" id="FontVariation_0gcre"]
 base_font = ExtResource("2_8ot3o")
 variation_embolden = 0.13
@@ -31,19 +24,11 @@ stacked_shadow_0/outline_size = 18
 [node name="Cinematic_1" type="Node3D" unique_id=1677114923]
 script = ExtResource("1_qmwsb")
 
-[node name="Blackout_TextureRect" type="TextureRect" parent="." unique_id=67167225]
-unique_name_in_owner = true
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_kqjpo")
-
 [node name="Cinematic_CanvasLayer" type="CanvasLayer" parent="." unique_id=209932159]
 unique_name_in_owner = true
 
 [node name="MarginContainer" type="MarginContainer" parent="Cinematic_CanvasLayer" unique_id=585764051]
+z_index = 4096
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

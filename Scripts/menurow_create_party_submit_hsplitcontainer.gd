@@ -12,7 +12,7 @@ func _ready_buttons() -> void:
 	
 func _ready_connections() -> void:
 	_button_randomize.pressed.connect(_on_randomize_pressed)
-	_button_start.pressed.connect(_on_start_pressed)
+	_button_start.pressed.connect(_on_start_game_pressed)
 	
 	Manage_MenuBehavior.ref.a_create_party_property_was_set.connect(
 		_on_a_create_party_property_set)
@@ -30,6 +30,6 @@ func _on_a_create_party_property_set() -> void:
 func _on_randomize_pressed() -> void:
 	Manage_Party.ref.randomize_party.emit()
 	
-func _on_start_pressed() -> void:
+func _on_start_game_pressed() -> void:
 	Manage_Game.ref.change_state(
 		Manage_Game.STATES.CINEMATIC)

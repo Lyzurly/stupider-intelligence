@@ -1,13 +1,11 @@
 @abstract class_name Cinematic_DramaSubtitlePan extends Cinematic
 
-const _DEFAULT_LENGTH: float = 4.
+const _DEFAULT_LENGTH: float = 12.
 const _BEGINNING_OF_END_DESCALAR: float = .45
 const _BLACKOUT_START_DESCALAR: float = .3
 
 const _SUBTITLE_OFFSET_OFFSET: float = 400
 const _SUBTITLE_FADE_IN_SPEED: float = 2.
-
-const _BLACKOUT_FADE_SPEED: float = 4.
 
 var _overall_length: float = _DEFAULT_LENGTH
 var _beginning_of_end_length: float = _DEFAULT_LENGTH * .45
@@ -20,7 +18,6 @@ var _blackout_start_time: float
 @onready var _timer_blackout_start: Timer = %Timer_BlackoutStart
 @onready var _subtitle_top: Label = %Label_Subtitle_Top
 @onready var _subtitle_bottom: Label = %Label_Subtitle_Bottom
-@onready var _blackout_texture: TextureRect = %Blackout_TextureRect
 
 @abstract func _my_length() -> float
 @abstract func _my_top_subtitle_text() -> String
@@ -60,12 +57,15 @@ func _ready_timers(init:bool=true) -> void:
 		_timer_blackout_start.stop()
 		return
 		
-	_overall_length = _my_length()
+	if _my_length() < 0:
+		_overall_length = _DEFAULT_LENGTH
+	else:
+		_overall_length = _my_length()
 	
-	_beginning_of_end_length = _my_length() * _BEGINNING_OF_END_DESCALAR
+	_beginning_of_end_length = _overall_length * _BEGINNING_OF_END_DESCALAR
 	_beginning_of_end_time = _overall_length - _beginning_of_end_length
 	
-	var blackout_start_length = _my_length() * _BLACKOUT_START_DESCALAR
+	var blackout_start_length = _overall_length * _BLACKOUT_START_DESCALAR
 	_blackout_start_time = _overall_length - blackout_start_length
 	
 func _on_skip_begun() -> void:
@@ -82,8 +82,10 @@ func _on_skip_confirmed() -> void:
 		_on_blackout_skip_timeout)
 	_blackout_skip_timer.one_shot = true
 	add_child(_blackout_skip_timer)
-	_blackout_visibility(true)
-	_blackout_skip_timer.start(_BLACKOUT_FADE_SPEED)
+	Manage_Cinematics.ref.ultimate_blackout(true)
+	_blackout_skip_timer.start(
+		Manage_Cinematics.ref.get_blackout_speed()
+		)
 
 func _on_skip_cancelled() -> void:
 	print("Skip cancelled during ", self)
@@ -95,8 +97,10 @@ func _on_blackout_skip_timeout() -> void:
 	
 
 func start() -> void:
+	if Manage_Cinematics.ref.get_skip_desirability():
+		return
 	Camera_Cinematic.ref.dramatic_pan(false)
-	_blackout_visibility(false)
+	Manage_Cinematics.ref.ultimate_blackout(false)
 	_canvas_layer.visible = true
 	_dramatic_subtitle_movement()
 	_subtitle_visibility(true)
@@ -106,19 +110,6 @@ func start() -> void:
 	_timer_overall_length.start(1)
 	_timer_beginning_of_end.start(_beginning_of_end_time)
 	_timer_blackout_start.start(_blackout_start_time)
-
-func _blackout_visibility(indeed:bool) -> void:
-	var target_alpha: float = 1. if indeed else 0.
-	var tween_ease: Tween.EaseType = \
-		 Tween.EaseType.EASE_OUT if indeed else Tween.EaseType.EASE_IN
-	
-	var tween: Tween = create_tween()
-	tween.tween_property(
-		_blackout_texture,
-		"modulate:a",
-		target_alpha,
-		_BLACKOUT_FADE_SPEED
-		).set_ease(tween_ease)
 	
 func _subtitle_visibility(indeed:bool) -> void:
 	var target_alpha: float = 1. if indeed else 0.
@@ -189,4 +180,4 @@ func _on_beginning_of_end_timeout() -> void:
 	_subtitle_visibility(false)
 
 func _on_blackout_start_timeout() -> void:
-	_blackout_visibility(true)
+	Manage_Cinematics.ref.ultimate_blackout(true)
