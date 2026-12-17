@@ -8,7 +8,7 @@
 script = ExtResource("1_31ysp")
 
 [node name="Battle_Positioner" type="Node3D" parent="." unique_id=869763594]
-transform = Transform3D(0.6946584, 0, 0.7193398, 0, 1, 0, -0.7193398, 0, 0.6946584, -0.754, 0.816, -0.306)
+transform = Transform3D(0.6946584, 0, 0.7193398, 0, 1, 0, -0.7193398, 0, 0.6946584, -0.754, 0.816, 0.606)
 
 [node name="Battle_PlayerTeam" parent="Battle_Positioner" unique_id=1274172338 instance=ExtResource("2_sq3uh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 0, -2.2)
