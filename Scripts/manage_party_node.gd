@@ -52,6 +52,7 @@ enum PARTY_CONTENT { ## Content
 
 enum ABILITY_CONTENT { ## Content
 	LIMIT, ## float
+	FATIGUE, ## float
 	TEXT, ## String
 	}
 
@@ -59,10 +60,12 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 	CLASSES.Legend: {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Navigate:{
-				ABILITY_CONTENT.LIMIT: 9999,
+				ABILITY_CONTENT.LIMIT: 9999.,
+				ABILITY_CONTENT.FATIGUE: -10.,
 				ABILITY_CONTENT.TEXT: "meters remaining"},
 			Manage_Abilities.ABILITIES.Fight_Bug:{
-				ABILITY_CONTENT.LIMIT: 9999,
+				ABILITY_CONTENT.LIMIT: 9999.,
+				ABILITY_CONTENT.FATIGUE: -10.,
 				ABILITY_CONTENT.TEXT: "attack points left"},
 		},
 	},
@@ -79,10 +82,12 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 	CLASSES.Automation_Dev: {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Program_Path:{
-				ABILITY_CONTENT.LIMIT: 6,
+				ABILITY_CONTENT.LIMIT: 6.,
+				ABILITY_CONTENT.FATIGUE: 30.,
 				ABILITY_CONTENT.TEXT: "arrows remaining"},
 			Manage_Abilities.ABILITIES.Auto_Navigate:{
-				ABILITY_CONTENT.LIMIT: -1,
+				ABILITY_CONTENT.LIMIT: -1.,
+				ABILITY_CONTENT.FATIGUE: 50.,
 				ABILITY_CONTENT.TEXT: "Navigating..."},
 		},
 	},
@@ -90,9 +95,11 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Program_Path:{
 				ABILITY_CONTENT.LIMIT: 4,
+				ABILITY_CONTENT.FATIGUE: 30.,
 				ABILITY_CONTENT.TEXT: "arrows remaining"},
 			Manage_Abilities.ABILITIES.Fight_Bug:{
 				ABILITY_CONTENT.LIMIT: 1,
+				ABILITY_CONTENT.FATIGUE: 100.,
 				ABILITY_CONTENT.TEXT: "attack point let"},
 		},
 	},
@@ -100,10 +107,12 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Navigate:{
 				ABILITY_CONTENT.LIMIT: 8,
+				ABILITY_CONTENT.FATIGUE: 50.,
 				ABILITY_CONTENT.TEXT: "meters remaining"
 			},
 			Manage_Abilities.ABILITIES.Fight_Bug:{
 				ABILITY_CONTENT.LIMIT: 1,
+				ABILITY_CONTENT.FATIGUE: 100.,
 				ABILITY_CONTENT.TEXT: "attack point left"},
 		},
 	},
@@ -111,16 +120,20 @@ const _CLASS_DATA: Dictionary[CLASSES,Dictionary] = {
 		CLASS_CONTENT.ABILITY_LIST: {
 			Manage_Abilities.ABILITIES.Program_Path:{
 				ABILITY_CONTENT.LIMIT: 2,
+				ABILITY_CONTENT.FATIGUE: 30.,
 				ABILITY_CONTENT.TEXT: "arrows remaining"},
 			Manage_Abilities.ABILITIES.Navigate:{
 				ABILITY_CONTENT.LIMIT: 5,
+				ABILITY_CONTENT.FATIGUE: 50.,
 				ABILITY_CONTENT.TEXT: "meters remaining"
 				},
 			Manage_Abilities.ABILITIES.Auto_Navigate:{
 				ABILITY_CONTENT.LIMIT: -1,
+				ABILITY_CONTENT.FATIGUE: 50.,
 				ABILITY_CONTENT.TEXT: "Navigating..."},
 			Manage_Abilities.ABILITIES.Fight_Bug:{
 				ABILITY_CONTENT.LIMIT: 1,
+				ABILITY_CONTENT.FATIGUE: 100.,
 				ABILITY_CONTENT.TEXT: "attack point left"},
 		},
 	},

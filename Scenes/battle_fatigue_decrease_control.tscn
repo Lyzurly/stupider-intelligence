@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://b7l24v55xn84y"]
+
+[ext_resource type="FontFile" uid="uid://jul0bknmmsm1" path="res://UI/Fonts/Lexend-VariableFont_wght.ttf" id="1_2ovsx"]
+[ext_resource type="Script" uid="uid://byyp02bkqx306" path="res://Scripts/battle_fatigue_update_amount_control.gd" id="1_20c52"]
+
+[sub_resource type="FontVariation" id="FontVariation_7lnry"]
+base_font = ExtResource("1_2ovsx")
+variation_embolden = 0.63
+variation_transform = Transform2D(1.15, -0.048, -0.007999999, 0.8419999, 0, 0)
+spacing_glyph = 12
+
+[sub_resource type="Animation" id="Animation_cphg3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FatigueUpdate_Label:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 100)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FatigueUpdate_Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rbkre"]
+resource_name = "increase"
+length = 3.5666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FatigueUpdate_Label:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.46666667),
+"transitions": PackedFloat32Array(0.5743491, 1.3660402, 1.3660406),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -20), Vector2(0, 0.708)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FatigueUpdate_Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 2.8331444, 3.4328158),
+"transitions": PackedFloat32Array(0.6830201, 1, 0.6372803, 0.6830201),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tqdrm"]
+_data = {
+&"RESET": SubResource("Animation_cphg3"),
+&"update": SubResource("Animation_rbkre")
+}
+
+[node name="FatigueDecrease_Control" type="Control" unique_id=640101451]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_20c52")
+
+[node name="FatigueUpdate_Label" type="Label" parent="." unique_id=277222007]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = -159.0
+offset_right = -36.0
+offset_bottom = 110.0
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 100)
+theme_override_colors/font_color = Color(0.28235295, 0.101960786, 0.16470589, 1)
+theme_override_fonts/font = SubResource("FontVariation_7lnry")
+theme_override_font_sizes/font_size = 81
+text = "-20"
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="FatigueUpdate_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1975305821]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_tqdrm")

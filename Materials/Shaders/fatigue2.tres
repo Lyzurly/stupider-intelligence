@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bmrcp6jvyxxvo"]
+
+[ext_resource type="Shader" uid="uid://c6aurql34t7sn" path="res://Shaders/liquid2.gdshader" id="1_hr33c"]
+
+[resource]
+shader = ExtResource("1_hr33c")
+shader_parameter/base_y = 0.054
+shader_parameter/waterColor = Color(0.28235295, 0.101960786, 0.16470589, 1)
+shader_parameter/colorCorection = 0.0
+shader_parameter/distortionForce = 0.026
+shader_parameter/WDBrightness = 0.386
+shader_parameter/WDFreq = 0.39
+shader_parameter/WDSize = 2.0
+shader_parameter/WDSpeed = 3.658
+shader_parameter/tiling = Vector2(1.164, 1)
+shader_parameter/offSetSpeed = Vector2(0.035, 0.01)
+shader_parameter/wave_frequency = 6.638
+shader_parameter/wave_amplitude = -0.009
+shader_parameter/wave_speed = 3.0

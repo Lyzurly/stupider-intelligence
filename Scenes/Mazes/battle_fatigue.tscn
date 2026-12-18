@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://ccrofxcy755e1"]
 
+[ext_resource type="Material" uid="uid://bmrcp6jvyxxvo" path="res://Materials/Shaders/fatigue2.tres" id="1_bwf2p"]
 [ext_resource type="Script" uid="uid://dogaujgujb0on" path="res://Scripts/battle_fatigue_node2d.gd" id="1_qcg63"]
 [ext_resource type="Shader" uid="uid://c6aurql34t7sn" path="res://Shaders/liquid2.gdshader" id="2_qcg63"]
+[ext_resource type="FontFile" uid="uid://jul0bknmmsm1" path="res://UI/Fonts/Lexend-VariableFont_wght.ttf" id="4_datqm"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ye8w"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rbkre"]
+resource_local_to_scene = true
 shader = ExtResource("2_qcg63")
-shader_parameter/base_y = 0.054
-shader_parameter/waterColor = Color(0.28235295, 0.101960786, 0.16470589, 1)
+shader_parameter/base_y = 0.052
+shader_parameter/waterColor = Color(0.63132036, 0.3499853, 0.44569874, 1)
 shader_parameter/colorCorection = 0.0
 shader_parameter/distortionForce = 0.026
 shader_parameter/WDBrightness = 0.386
@@ -27,14 +30,227 @@ colors = PackedColorArray(0.7607843, 0.4627451, 0.56078434, 1, 1, 1, 1, 1)
 gradient = SubResource("Gradient_7parq")
 fill_from = Vector2(1, 0.97863245)
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qcg63"]
+blend_mode = 2
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_wr82c"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="FontVariation" id="FontVariation_tqdrm"]
+base_font = ExtResource("4_datqm")
+variation_embolden = -0.57
+variation_transform = Transform2D(1.15, -0.048, -0.007999999, 0.8419999, 0, 0)
+spacing_glyph = 12
+
+[sub_resource type="Animation" id="Animation_datqm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/MarginContainer/VBoxContainer/FatigueTitle_Label:theme_override_fonts/font:variation_transform")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Transform2D(1.15, -0.048, -0.008, 0.842, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tlfcw"]
+resource_name = "fatigue-text-base"
+length = 16.166666
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/MarginContainer/VBoxContainer/FatigueTitle_Label:theme_override_fonts/font:variation_transform")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.033333335, 4.3, 9.066667, 12.866667),
+"transitions": PackedFloat32Array(1.3660403, 1.4640858, 0.73204285, 1.4640858),
+"update": 0,
+"values": [Transform2D(1.15, -0.048, -0.008, 0.842, 0, 0), Transform2D(1.15, 0.034, -0.0421, 0.9097, 0, 0), Transform2D(1.15, -0.048, 0.102, 0.842, 0, 0), Transform2D(1.15, -0.048, 0.0119, 0.8957, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cphg3"]
+_data = {
+&"RESET": SubResource("Animation_datqm"),
+&"fatigue-text-base": SubResource("Animation_tlfcw")
+}
+
+[sub_resource type="Animation" id="Animation_tqdrm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/MarginContainer/VBoxContainer/FatigueTitle_Label:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.63, 0.3465, 0.445725, 0.80784315)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/MarginContainer/VBoxContainer/FatigueTitle_Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fatigue_Polygon2D2:material:shader_parameter/waterColor")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.63132036, 0.3499853, 0.44569874, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hc4wa"]
+resource_name = "decrease"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fatigue_Polygon2D2:material:shader_parameter/waterColor")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.36666667, 0.87666667),
+"transitions": PackedFloat32Array(0.5176324, 1.5157167, 1),
+"update": 0,
+"values": [Color(0.63132036, 0.3499853, 0.44569874, 1), Color(1, 1, 1, 1), Color(0.63132036, 0.3499853, 0.44569874, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_a6l8r"]
+resource_name = "increase"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/MarginContainer/VBoxContainer/FatigueTitle_Label:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/MarginContainer/VBoxContainer/FatigueTitle_Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.53333336, 0.96666664),
+"transitions": PackedFloat32Array(0.59460354, 1.681793, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 1, 0.8666668, 1), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fatigue_Polygon2D2:material:shader_parameter/waterColor")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.13333334, 0.44666666, 0.8666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.63132036, 0.3499853, 0.44569874, 1), Color(1, 0, 0, 1), Color(0.63132036, 0.3499853, 0.44569874, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hc4wa"]
+_data = {
+&"RESET": SubResource("Animation_tqdrm"),
+&"decrease": SubResource("Animation_hc4wa"),
+&"increase": SubResource("Animation_a6l8r")
+}
+
 [node name="Fatigue_Node2D" type="Node2D" unique_id=2047537007]
 script = ExtResource("1_qcg63")
 
-[node name="Fatigue_Polygon2D" type="Polygon2D" parent="." unique_id=2145955141]
+[node name="Fatigue_Polygon2D2" type="Polygon2D" parent="." unique_id=1442235433]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_3ye8w")
+material = SubResource("ShaderMaterial_rbkre")
 position = Vector2(-336, -1670)
 antialiased = true
 texture = SubResource("GradientTexture2D_gmpcw")
 polygon = PackedVector2Array(0, 0, 0, 1902, 672, 1902, 672, 0)
 uv = PackedVector2Array(0, 0, 0, 64, 64, 64, 64, 0)
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=183489574]
+position = Vector2(-336, -1670)
+fit_margin = 0.0
+clear_margin = 0.0
+
+[node name="Fatigue_Polygon2D" type="Polygon2D" parent="CanvasGroup" unique_id=2145955141]
+unique_name_in_owner = true
+material = ExtResource("1_bwf2p")
+antialiased = true
+texture = SubResource("GradientTexture2D_gmpcw")
+polygon = PackedVector2Array(0, 0, 0, 1902, 672, 1902, 672, 0)
+uv = PackedVector2Array(0, 0, 0, 64, 64, 64, 64, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=398807443]
+material = SubResource("CanvasItemMaterial_qcg63")
+texture = SubResource("ViewportTexture_wr82c")
+centered = false
+offset = Vector2(0, 50)
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=381896168]
+transparent_bg = true
+size = Vector2i(672, 1902)
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewport" unique_id=1460356614]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewport/MarginContainer" unique_id=1677741634]
+layout_mode = 2
+theme_override_constants/separation = -52
+
+[node name="FatigueTitle_Label" type="Label" parent="SubViewport/MarginContainer/VBoxContainer" unique_id=390682941]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.63, 0.3465, 0.445725, 0.80784315)
+theme_override_fonts/font = SubResource("FontVariation_tqdrm")
+theme_override_font_sizes/font_size = 139
+text = "fatigue"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewport/MarginContainer/VBoxContainer" unique_id=1256875459]
+layout_mode = 2
+theme_override_constants/margin_right = 25
+
+[node name="FatigueUpdates_HFlowContainer" type="HFlowContainer" parent="SubViewport/MarginContainer/VBoxContainer/MarginContainer" unique_id=325631008]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 36
+theme_override_constants/v_separation = -52
+alignment = 2
+
+[node name="FatigueTitleIdle_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1682408969]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_cphg3")
+
+[node name="FatigueTitleUpdates_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=6473347]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_hc4wa")

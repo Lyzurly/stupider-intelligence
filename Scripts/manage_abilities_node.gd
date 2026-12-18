@@ -118,11 +118,32 @@ ability_limit_text:Label) -> void:
 	ability_limit_text.text = text
 	
 
-func _on_ability_ended(_which:ABILITIES) -> void:
-	print("ABIL ENDED ",ABILITIES.find_key(_which))
+func _on_ability_ended(which:ABILITIES) -> void:
+	_update_fatigue(which)
+	print("ABIL ENDED ",ABILITIES.find_key(which))
+	
 	_current = ABILITIES.NONE
 	_current_class = Manage_Party.CLASSES.NONE
 	_current_limit = -1
 	_last_limit_label = null
 	
 	Battle_Menu.ref.on_current_attacker_finished()
+
+func _update_fatigue(due_to:ABILITIES) -> void:
+	var attacker_class: Manage_Party.CLASSES = \
+	Manage_Party.ref.get_party_data_content(
+		Manage_BattleParty.ref.get_current_attacker(),
+		Manage_Party.PARTY_CONTENT.CLASS)
+		
+	var by: float = \
+	Manage_Party.ref.get_class_ability_data_content(
+		attacker_class,
+		due_to,
+		Manage_Party.ABILITY_CONTENT.FATIGUE
+	)
+	
+	if is_instance_valid(
+	Battle_Maze_Container_Player.ref):
+		var fatigue_node: Battle_Fatigue = \
+			Battle_Maze_Container_Player.ref.get_my_fatigue_node()
+		fatigue_node.update_fatigue(by)

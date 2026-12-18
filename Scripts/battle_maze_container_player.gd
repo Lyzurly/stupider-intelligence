@@ -1,4 +1,7 @@
 class_name Battle_Maze_Container_Player extends Battle_Maze_Container
+static var ref: Battle_Maze_Container_Player
+func _init() -> void:
+	ref = self
 
 func _ready_instance() -> void:
 	_ready_connections()
