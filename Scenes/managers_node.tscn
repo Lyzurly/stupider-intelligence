@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://wmganf5t80w0" path="res://Scripts/manage_abilities_node.gd" id="18_nthkh"]
 [ext_resource type="Script" uid="uid://c23svobgy2nm0" path="res://Scripts/manage_player_action_pawn_node.gd" id="19_lva0d"]
 [ext_resource type="Script" uid="uid://fm7inc0njtjm" path="res://Scripts/manage_maze_interactables.gd" id="20_feik5"]
+[ext_resource type="Script" uid="uid://5aaywwclmpjx" path="res://Scripts/manage_opponent_action_pawn.gd" id="20_we5ve"]
 [ext_resource type="Script" uid="uid://cand086xrxn8g" path="res://Scripts/manage_ability_programpath_node.gd" id="20_wyaxh"]
 [ext_resource type="Script" uid="uid://b6dt4diyxvmcr" path="res://Scripts/manage_events.gd" id="21_lkq5e"]
 [ext_resource type="Script" uid="uid://b282gssxm8rkx" path="res://Scripts/manage_ability_autonavigate.gd" id="21_rw1yv"]
@@ -141,6 +142,9 @@ script = ExtResource("17_6vi18")
 
 [node name="Manage_PlayerActionPawn" type="Node" parent="." unique_id=221958048]
 script = ExtResource("19_lva0d")
+
+[node name="Manage_OpponentActionPawn" type="Node" parent="." unique_id=1119355114]
+script = ExtResource("20_we5ve")
 
 [node name="Manage_Abilities" type="Node" parent="." unique_id=1860153587]
 script = ExtResource("18_nthkh")

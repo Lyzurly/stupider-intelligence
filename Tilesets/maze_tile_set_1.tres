@@ -1,6 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://cp42l26td7fs6"]
 
 [ext_resource type="PackedScene" uid="uid://cxcd1tdn6dknp" path="res://Scenes/mazetile_wall_l_node2d.tscn" id="1_6iacl"]
+[ext_resource type="PackedScene" uid="uid://dmmkwag6g5qht" path="res://Scenes/mazetile_camera_area_seg3_node2d.tscn" id="2_5kwj2"]
 [ext_resource type="PackedScene" uid="uid://dgxuafn31w1lb" path="res://Scenes/mazetile_wall_b_node2d.tscn" id="2_i82hl"]
 [ext_resource type="PackedScene" uid="uid://bg36h1moibve8" path="res://Scenes/mazetile_wall_r_node2d.tscn" id="3_emsu7"]
 [ext_resource type="PackedScene" uid="uid://celasoy5w5pbv" path="res://Scenes/mazetile_wall_t_node2d.tscn" id="4_dak2e"]
@@ -9,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dspubit0vhjg" path="res://Scenes/mazetile_action_area_node2d.tscn" id="7_7qc7v"]
 [ext_resource type="Texture2D" uid="uid://hy8kafyialon" path="res://Images/bug-small.png" id="7_dak2e"]
 [ext_resource type="PackedScene" uid="uid://bcf0oindaynl8" path="res://Scenes/mazetile_win_area_node2d.tscn" id="8_4y71s"]
+[ext_resource type="PackedScene" uid="uid://2dx1g4xw5ugg" path="res://Scenes/mazetile_camera_area_seg2_node2d.tscn" id="10_wmuui"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_xn5wa"]
 resource_name = "Wall_Tiles"
@@ -20,6 +22,8 @@ scenes/5/scene = ExtResource("5_i82hl")
 scenes/6/scene = ExtResource("6_emsu7")
 scenes/7/scene = ExtResource("7_7qc7v")
 scenes/8/scene = ExtResource("8_4y71s")
+scenes/9/scene = ExtResource("10_wmuui")
+scenes/10/scene = ExtResource("2_5kwj2")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7qc7v"]
 texture = ExtResource("7_dak2e")

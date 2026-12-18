@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dmmkwag6g5qht"]
+
+[ext_resource type="Script" uid="uid://buii2b7bd508i" path="res://Scripts/mazetile_camera_area_seg3_node2d.gd" id="1_e3f8p"]
+
+[sub_resource type="Gradient" id="Gradient_guhb5"]
+offsets = PackedFloat32Array(0.5041783)
+colors = PackedColorArray(0.83, 0.2988, 0.5998133, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3gywk"]
+gradient = SubResource("Gradient_guhb5")
+width = 48
+height = 48
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0.5)
+
+[node name="battle_maze_camera_area_seg3_Node2D" type="Node2D" unique_id=1710273929]
+script = ExtResource("1_e3f8p")
+
+[node name="Rectangle_Sprite2D" type="Sprite2D" parent="." unique_id=502251036]
+unique_name_in_owner = true
+texture = SubResource("GradientTexture2D_3gywk")

@@ -165,7 +165,10 @@ func _on_movement_tween_started() -> void:
 func _on_movement_tween_finished() -> void:
 	_navigate_ready = true
 	if get_who_controls_me() == Battle_Maze_Container.WHO_CONTROLS.PLAYER:
-		print("MOVDEBUG: move ended going ",DIRECTIONS.find_key(get_current_direction()))
+		Manage_PlayerActionPawn.ref.player_action_pawn_landed.emit(
+			global_position)
+		
+		#print("MOVDEBUG: move ended going ",DIRECTIONS.find_key(get_current_direction()))
 		if _get_seen_action_area() is Win_Area:
 			Manage_Battle.ref.change_state(
 				Manage_Battle.STATES.WON)
@@ -173,10 +176,14 @@ func _on_movement_tween_finished() -> void:
 		Manage_PlayerActionPawn.STATES.Navigate):
 			Manage_Ability_Navigate.ref.on_meter_walked()
 		
-	else:
+	else: ## Opponent
+		Manage_OpponentActionPawn.ref.opponent_action_pawn_landed.emit(
+			global_position)
+			
 		if _get_seen_action_area() is Win_Area:
 			Manage_Battle.ref.change_state(
 				Manage_Battle.STATES.LOST)
+	
 
 #var _current_sprite_facing: _SPRITE_FACINGS = _SPRITE_FACINGS.VERT_FLIPPER
 enum _SPRITE_FACINGS{
@@ -255,7 +262,12 @@ var _hitting_wall_right: bool = false
 func _has_hit_wall() -> bool:
 	#if not _navigate_ready:
 		#return false
+	#_hitting_wall_up = false
+	#_hitting_wall_down = false
+	#_hitting_wall_left = false
+	#_hitting_wall_right = false
 	if is_atop_arrow():
+		#Log.pr("Atop arrow!")
 		if not is_atop_arrow().get_my_direction() == get_current_direction():
 			return false
 	#print("wall check")

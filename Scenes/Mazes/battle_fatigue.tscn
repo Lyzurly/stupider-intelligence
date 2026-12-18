@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ccrofxcy755e1"]
+
+[ext_resource type="Script" uid="uid://dogaujgujb0on" path="res://Scripts/battle_fatigue_node2d.gd" id="1_qcg63"]
+[ext_resource type="Shader" uid="uid://c6aurql34t7sn" path="res://Shaders/liquid2.gdshader" id="2_qcg63"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ye8w"]
+shader = ExtResource("2_qcg63")
+shader_parameter/base_y = 0.054
+shader_parameter/waterColor = Color(0.28235295, 0.101960786, 0.16470589, 1)
+shader_parameter/colorCorection = 0.0
+shader_parameter/distortionForce = 0.026
+shader_parameter/WDBrightness = 0.386
+shader_parameter/WDFreq = 0.39
+shader_parameter/WDSize = 2.0
+shader_parameter/WDSpeed = 3.658
+shader_parameter/tiling = Vector2(1.164, 1)
+shader_parameter/offSetSpeed = Vector2(0.035, 0.01)
+shader_parameter/wave_frequency = 6.638
+shader_parameter/wave_amplitude = -0.009
+shader_parameter/wave_speed = 3.0
+
+[sub_resource type="Gradient" id="Gradient_7parq"]
+offsets = PackedFloat32Array(0.13084112, 0.87830687)
+colors = PackedColorArray(0.7607843, 0.4627451, 0.56078434, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gmpcw"]
+gradient = SubResource("Gradient_7parq")
+fill_from = Vector2(1, 0.97863245)
+
+[node name="Fatigue_Node2D" type="Node2D" unique_id=2047537007]
+script = ExtResource("1_qcg63")
+
+[node name="Fatigue_Polygon2D" type="Polygon2D" parent="." unique_id=2145955141]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_3ye8w")
+position = Vector2(-336, -1670)
+antialiased = true
+texture = SubResource("GradientTexture2D_gmpcw")
+polygon = PackedVector2Array(0, 0, 0, 1902, 672, 1902, 672, 0)
+uv = PackedVector2Array(0, 0, 0, 64, 64, 64, 64, 0)

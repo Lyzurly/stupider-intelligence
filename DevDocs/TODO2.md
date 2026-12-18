@@ -1,3 +1,5 @@
+- Smaller mazes
+	- Make templates for single and doublet-segment mazes instead of just triplets.
 - Fatigue
 	- A white wavy rising sea level below the maze that, after every full-party round, rises a set amount depending on the battle's difficulty.
 		- Same occurs to the opponent(s) when their round ends.

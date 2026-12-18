@@ -2,7 +2,12 @@ class_name Manage_PlayerActionPawn extends Node
 static var ref: Manage_PlayerActionPawn
 func _init() -> void:
 	ref = self
-	
+
+@warning_ignore_start("unused_signal")
+signal player_action_pawn_landed(at:Vector2)
+signal player_action_pawn_in_new_segment(segment_tier:int)
+@warning_ignore_restore("unused_signal")
+
 const _template1_entrance_pos: Vector2 = Vector2(-21,215.)
 const _template2_entrance_pos: Vector2 = Vector2(120.,215.)
 

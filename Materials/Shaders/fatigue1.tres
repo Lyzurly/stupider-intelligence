@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c3xwv0gkmvayu"]
+
+[ext_resource type="Shader" uid="uid://v6yhmueabw8y" path="res://Shaders/liquid.gdshader" id="1_a0470"]
+
+[resource]
+shader = ExtResource("1_a0470")
+shader_parameter/liquid_level = 0.954000045315
+shader_parameter/use_color = false
+shader_parameter/liquid_color = Color(1, 0.23921569, 0.39215687, 1)
+shader_parameter/foam_color = Color(0.30960003, 0.6490133, 0.86, 1)
+shader_parameter/wave_amplitude = 0.0190000009025
+shader_parameter/wave_frequency = 4.50000021375
+shader_parameter/wave_speed = 1.0
+shader_parameter/gravity_angle = 0.0
+shader_parameter/gravity_direction = Vector2(0, 1)
+shader_parameter/depth = 8.0000003325
+shader_parameter/foam_thickness = 0.02000000095
+shader_parameter/shine_intensity = 0.0
+shader_parameter/add_bubble = false
+shader_parameter/bubble_scale = 10.0
+shader_parameter/bubble_speed = 0.5
