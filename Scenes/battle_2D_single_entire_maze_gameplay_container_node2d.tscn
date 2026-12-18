@@ -405,4 +405,3 @@ position = Vector2(-48, -384)
 
 [node name="Fatigue_Node2D" parent="." unique_id=2047537007 instance=ExtResource("4_kvf2o")]
 unique_name_in_owner = true
-position = Vector2(0, 1880)

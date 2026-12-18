@@ -146,4 +146,6 @@ func _update_fatigue(due_to:ABILITIES) -> void:
 	Battle_Maze_Container_Player.ref):
 		var fatigue_node: Battle_Fatigue = \
 			Battle_Maze_Container_Player.ref.get_my_fatigue_node()
+		if not fatigue_node:
+			return
 		fatigue_node.update_fatigue(by)

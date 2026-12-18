@@ -15,8 +15,12 @@ const _FATIGUE_INCREASE_SCENE: PackedScene = preload("uid://d4bdjm66xrfmp")
 var _who_controls_me: Battle_Maze_Container.WHO_CONTROLS = Battle_Maze_Container.WHO_CONTROLS.NONE
 
 func _ready() -> void:
+	_ready_position()
 	_ready_animation()
 	_ready_who_controls()
+
+func _ready_position() -> void:
+	global_position.y = _BASE_FATIGUE_POS_Y
 
 func _ready_animation() -> void:
 	_title_idle_animation_player.play("fatigue-text-base")
@@ -44,6 +48,7 @@ func get_current_fatigue() -> float:
 	return rounded
 
 func update_fatigue(by:float) -> void:
+	Log.pr("updating fatigue by",by)
 	global_position.y -= by
 	var number_update: Battle_Fatigue_UpdateAmount
 	var animation_name: String
