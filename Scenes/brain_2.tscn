@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://p1l6lwqx2wmd"]
+
+[ext_resource type="PackedScene" uid="uid://b06vw2tqu7hdx" path="res://Scenes/brain_1.tscn" id="1_t2fhy"]
+[ext_resource type="Material" uid="uid://dsj7riuv2p522" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/glitch_shader.tres" id="2_ymx7t"]
+[ext_resource type="Script" uid="uid://dm6xuyqx5ua6w" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/waving.gd" id="3_l3k5h"]
+[ext_resource type="Material" uid="uid://7gcspaqxxqnc" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/particles_mat_glitch.tres" id="4_44koe"]
+[ext_resource type="Material" uid="uid://dvida2vimav8m" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/big_particles_mat_glitch.tres" id="5_4bmni"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_waord"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.63529414, 0.8117647, 0.8117647, 0.7058824)
+grow = true
+grow_amount = 0.229
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_btqws"]
+next_pass = SubResource("StandardMaterial3D_waord")
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(0.63529414, 0.8117647, 0.8117647, 0.7058824)
+stencil_outline_thickness = 0.229
+
+[sub_resource type="ParticleProcessMaterial" id="24"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 1, 0)
+spread = 0.0
+gravity = Vector3(0, 10, 0)
+
+[sub_resource type="QuadMesh" id="26"]
+size = Vector2(0.04, 0.3)
+
+[sub_resource type="ParticleProcessMaterial" id="30"]
+lifetime_randomness = 0.2
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="QuadMesh" id="33"]
+material = ExtResource("5_4bmni")
+size = Vector2(2, 0.5)
+
+[node name="brain2" type="Node3D" unique_id=1669708578]
+
+[node name="brain1" parent="." unique_id=1980096064 instance=ExtResource("1_t2fhy")]
+
+[node name="Brain_3_base-n-bottom-n-stem1_002" parent="brain1" index="2" unique_id=402401404]
+transform = Transform3D(0.0008814885, 0.008820879, 0.9999607, 0.099437766, 0.9950043, -0.008864814, -0.9950434, 0.09944167, -4.3709672e-08, 0, 0.017660057, 0)
+material_overlay = ExtResource("2_ymx7t")
+surface_material_override/0 = SubResource("StandardMaterial3D_btqws")
+script = ExtResource("3_l3k5h")
+
+[node name="SmallCut" type="GPUParticles3D" parent="brain1/Brain_3_base-n-bottom-n-stem1_002" index="0" unique_id=1115080536]
+transform = Transform3D(0.0049346853, -0.07561595, -0.997125, -0.064934514, 0.9950078, -0.075776845, 0.9978778, 0.0651217, -3.4587924e-08, 0, -0.09885907, 0)
+visible = false
+material_override = ExtResource("4_44koe")
+amount = 16
+lifetime = 0.2
+process_material = SubResource("24")
+draw_pass_1 = SubResource("26")
+
+[node name="BigCut" type="GPUParticles3D" parent="brain1/Brain_3_base-n-bottom-n-stem1_002" index="1" unique_id=1725724510]
+transform = Transform3D(0.0049346853, -0.07561595, -0.997125, -0.064934514, 0.9950078, -0.075776845, 0.9978778, 0.0651217, -3.4587924e-08, 0, -0.09885907, 0)
+visible = false
+amount = 2
+lifetime = 0.1
+process_material = SubResource("30")
+draw_pass_1 = SubResource("33")
+
+[editable path="brain1"]

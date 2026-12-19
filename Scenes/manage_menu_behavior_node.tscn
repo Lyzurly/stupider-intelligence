@@ -1,15 +1,36 @@
 [gd_scene format=3 uid="uid://crvsqxu11booc"]
 
 [ext_resource type="Script" uid="uid://bpo53ps4m1knm" path="res://Scripts/manage_menu_behavior_node.gd" id="1_xeffc"]
+[ext_resource type="Shader" uid="uid://dc1njv2p8ogdb" path="res://Shaders/tilebg.gdshader" id="2_7xsij"]
 [ext_resource type="Theme" uid="uid://l13dd6ib2ywk" path="res://UI/Themes/menu_theme.tres" id="2_egtmc"]
 [ext_resource type="Material" uid="uid://8f64jro13hwe" path="res://Shaders/mazebg_1.tres" id="3_eyguf"]
 [ext_resource type="StyleBox" uid="uid://dlm44dld6jpn6" path="res://UI/Themes/menu_panelcontainer.tres" id="3_xjlht"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_75wpg"]
+load_path = "res://.godot/imported/bg_maze_1.png-9689bdd315e3ed3e095fc05b436195f7.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pm0pv"]
+shader = ExtResource("2_7xsij")
+shader_parameter/pattern = SubResource("CompressedTexture2D_75wpg")
+shader_parameter/pattern_color = Color(1, 1, 1, 1)
+shader_parameter/tiling = 700.0
+shader_parameter/speed = Vector2(0.01, 0.01)
+shader_parameter/rotation = 0.5598148430173495
 
 [node name="Manage_MenuBehavior" type="Node" unique_id=1034232471]
 script = ExtResource("1_xeffc")
 
 [node name="Menus_CanvasLayer" type="CanvasLayer" parent="." unique_id=1440562583]
 unique_name_in_owner = true
+
+[node name="BG_PanelContainer" type="PanelContainer" parent="Menus_CanvasLayer" unique_id=1445088926]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_pm0pv")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="Menus_CanvasLayer" unique_id=24002072]
 anchors_preset = 15
@@ -18,10 +39,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_egtmc")
-theme_override_constants/margin_left = 35
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 35
-theme_override_constants/margin_bottom = 15
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 29
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 29
 
 [node name="Main_PanelContainer" type="PanelContainer" parent="Menus_CanvasLayer/MarginContainer" unique_id=483013504]
 unique_name_in_owner = true

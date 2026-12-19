@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://rb7q4ew8dgj6"]
 
-[ext_resource type="Shader" uid="uid://2m734afe6187" path="res://Sharders/glass.gdshader" id="1_axvh2"]
+[ext_resource type="Shader" uid="uid://2m734afe6187" path="res://Shaders/glass.gdshader" id="1_axvh2"]
 
 [resource]
 shader = ExtResource("1_axvh2")

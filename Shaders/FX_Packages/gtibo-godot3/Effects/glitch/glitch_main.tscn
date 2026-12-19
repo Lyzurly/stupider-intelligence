@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://45f5tpnay1in"]
+
+[ext_resource type="ArrayMesh" uid="uid://uk04krw7qbfj" path="res://Shaders/FX_Packages/gtibo-godot3/Meshs/suzy.obj" id="1"]
+[ext_resource type="Material" uid="uid://dsj7riuv2p522" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/glitch_shader.tres" id="4"]
+[ext_resource type="Script" uid="uid://dm6xuyqx5ua6w" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/waving.gd" id="5"]
+[ext_resource type="PackedScene" path="res://Shaders/FX_Packages/gtibo-godot3/components/CameraRig.tscn" id="6"]
+[ext_resource type="Material" uid="uid://7gcspaqxxqnc" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/particles_mat_glitch.tres" id="7"]
+[ext_resource type="Material" uid="uid://dvida2vimav8m" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/big_particles_mat_glitch.tres" id="8"]
+
+[sub_resource type="Sky" id="34"]
+
+[sub_resource type="Environment" id="5"]
+background_mode = 3
+sky = SubResource("34")
+ambient_light_sky_contribution = 0.5
+ambient_light_energy = 0.5
+tonemap_mode = 2
+tonemap_exposure = 0.8
+tonemap_white = 1.2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.01
+fog_enabled = true
+fog_depth_begin = 4.0
+fog_depth_end = 15.0
+
+[sub_resource type="StandardMaterial3D" id="29"]
+albedo_color = Color(0.964706, 0.694118, 0.313726, 1)
+metallic = 1.0
+roughness = 0.35
+
+[sub_resource type="ParticleProcessMaterial" id="24"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 1, 0)
+spread = 0.0
+gravity = Vector3(0, 10, 0)
+
+[sub_resource type="QuadMesh" id="26"]
+size = Vector2(0.04, 0.3)
+
+[sub_resource type="ParticleProcessMaterial" id="30"]
+lifetime_randomness = 0.2
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="QuadMesh" id="33"]
+material = ExtResource("8")
+size = Vector2(2, 0.5)
+
+[sub_resource type="PlaneMesh" id="22"]
+size = Vector2(30, 30)
+
+[node name="Glitchmain" type="Node" unique_id=45451928]
+
+[node name="World" type="Node3D" parent="." unique_id=1119605152]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=1572819715]
+environment = SubResource("5")
+
+[node name="DirectionalLight" type="DirectionalLight3D" parent="World" unique_id=1504627907]
+transform = Transform3D(0.9184466, -0.37945253, 0.11167887, 0, 0.2823416, 0.9593138, -0.3955456, -0.88107884, 0.25931543, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_blend_splits = true
+
+[node name="Anchor" type="Node3D" parent="World" unique_id=2014907548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="suzy" type="MeshInstance3D" parent="World/Anchor" unique_id=251423600]
+transform = Transform3D(0.9955501, 0.09423852, 8.786845e-09, -0.09418712, 0.99500537, 0.033049677, 0.0031145457, -0.032902572, 0.99945396, 0, 0.062394995, 0)
+material_override = SubResource("29")
+material_overlay = ExtResource("4")
+mesh = ExtResource("1")
+skeleton = NodePath("../../..")
+script = ExtResource("5")
+
+[node name="SmallCut2" type="GPUParticles3D" parent="World/Anchor/suzy" unique_id=824849766]
+transform = Transform3D(0.9974217, 0.07175293, -0.0011794816, -0.07085499, 0.98206604, -0.17471614, -0.011378072, 0.17434904, 0.9846182, -0.0005735643, -0.08496189, -0.008505225)
+material_override = ExtResource("7")
+amount = 16
+lifetime = 0.2
+process_material = SubResource("24")
+draw_pass_1 = SubResource("26")
+
+[node name="BigCut2" type="GPUParticles3D" parent="World/Anchor/suzy" unique_id=867839796]
+transform = Transform3D(0.9974217, 0.07175293, -0.0011794816, -0.07085499, 0.98206604, -0.17471614, -0.011378072, 0.17434904, 0.9846182, -0.0005735643, -0.08496189, -0.008505225)
+amount = 2
+lifetime = 0.1
+process_material = SubResource("30")
+draw_pass_1 = SubResource("33")
+
+[node name="Ground" type="MeshInstance3D" parent="World" unique_id=2011762040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("22")
+skeleton = NodePath("../..")
+
+[node name="CameraRig" parent="World" unique_id=933747441 instance=ExtResource("6")]
+transform = Transform3D(0.819152, 0.0798264, -0.567994, 0, 0.990268, 0.139173, 0.573577, -0.114004, 0.81118, 0, 1.5, 0)
+target = NodePath("../Anchor")

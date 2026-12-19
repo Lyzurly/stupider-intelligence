@@ -1,0 +1,70 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dsj7riuv2p522"]
+
+[sub_resource type="Shader" id="15"]
+code = "shader_type spatial;
+render_mode unshaded;
+
+uniform sampler2D color_gradient;
+uniform sampler2D noise;
+
+uniform float edge = 0.1;
+uniform float start = 0.5;
+
+// Random methods from : Patricio Gonzalez Vivo
+// https://gist.github.com/patriciogonzalezvivo/670c22f3966e662d2f83
+
+float rand(vec2 n) { 
+	return fract(sin(dot(n, vec2(2.9898, 4.1414))) * 43758.5453);
+}
+
+void fragment(){
+	
+	float n = rand(SCREEN_UV * TIME);
+	vec3 noise_color = vec3(smoothstep(0.2, 0.6, n / 0.6))*vec3(2,2,2);
+	
+	float noise_mask = smoothstep(start - edge, start + edge, texture(noise, UV).x);
+	float t = round(TIME * 12.0);
+
+	float checker_red = rand(floor(vec2(cos(SCREEN_UV.y), sin(SCREEN_UV.x + t)) * 40.0) * t);
+	vec3 red_color = texture(color_gradient, vec2(mod(TIME * checker_red, 1.0),0.0)).rgb * 1.0;
+	
+	ALBEDO.rgb = (noise_color * 0.15) + mix(vec3(0.0), red_color, 
+		
+		smoothstep(0.9, 1.0, checker_red * .98)
+		
+	);
+	
+	float checker_1 = rand(floor(SCREEN_UV * vec2(1.0, 1.6) * 80.0) * t);
+	float mask = step(((noise_mask * (1.0- noise_mask)) * checker_1) + noise_mask, 0.5); 
+	ALPHA = mask;
+	ALPHA_SCISSOR_THRESHOLD = 0.5;
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_bweyi"]
+offsets = PackedFloat32Array(0.009859155, 0.9915493)
+colors = PackedColorArray(0.30960003, 0.6490133, 0.86, 1, 1, 0.23921569, 0.39215687, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xi24p"]
+gradient = SubResource("Gradient_bweyi")
+
+[sub_resource type="Gradient" id="Gradient_h3f4x"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.026760563, 0.10140845, 0.2746479, 0.5450704)
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_btqws"]
+frequency = 0.006
+domain_warp_amplitude = 40.23
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7kre1"]
+noise = SubResource("FastNoiseLite_btqws")
+color_ramp = SubResource("Gradient_h3f4x")
+
+[resource]
+render_priority = 1
+shader = SubResource("15")
+shader_parameter/color_gradient = SubResource("GradientTexture2D_xi24p")
+shader_parameter/noise = SubResource("NoiseTexture2D_7kre1")
+shader_parameter/edge = 1.615
+shader_parameter/start = 0.0

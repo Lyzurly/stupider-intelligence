@@ -37,6 +37,7 @@ const _ROW_SCENE_DIALOGUE: PackedScene = preload("uid://bli5it2n6g023")
 	
 @onready var _canvas_layer: CanvasLayer = %Menus_CanvasLayer
 
+@onready var _bg_container: PanelContainer = %BG_PanelContainer
 @onready var _main_container: PanelContainer = %Main_PanelContainer
 @onready var _row1_container: PanelContainer = %Row1_PanelContainer
 @onready var _row2_container: PanelContainer = %Row2_PanelContainer
@@ -69,7 +70,8 @@ row4:ROW_SCENES=ROW_SCENES.NONE,
 		_main_container.material = _MAZE_BG_SHADER
 	else:
 		_main_container.material = null
-		
+	
+	_bg_container.visible = show_bg
 	_main_container.self_modulate.a = 1. if show_bg else 0.
 	
 	if not row1 == ROW_SCENES.NONE:

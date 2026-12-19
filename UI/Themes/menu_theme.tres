@@ -1,10 +1,12 @@
 [gd_resource type="Theme" format=3 uid="uid://l13dd6ib2ywk"]
 
+[ext_resource type="FontFile" uid="uid://c8um24rpckwq8" path="res://UI/Fonts/Sixtyfour[BLED,SCAN].ttf" id="1_g0ypl"]
 [ext_resource type="FontFile" uid="uid://jul0bknmmsm1" path="res://UI/Fonts/Lexend-VariableFont_wght.ttf" id="1_k8iwq"]
 
 [sub_resource type="FontVariation" id="FontVariation_kqjpo"]
-base_font = ExtResource("1_k8iwq")
-variation_embolden = 0.65
+base_font = ExtResource("1_g0ypl")
+variation_embolden = 0.09
+variation_transform = Transform2D(0.81, -0.01, -0.04, 0.925, 0, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkcf5"]
 bg_color = Color(0.30960003, 0.6490133, 0.86, 0)
@@ -32,6 +34,7 @@ content_margin_top = 7.0
 content_margin_right = 20.0
 content_margin_bottom = 7.0
 bg_color = Color(0.28, 0.10080001, 0.16352, 0.72156864)
+draw_center = false
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10

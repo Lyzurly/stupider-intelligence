@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dqk76mpfrchuu"]
 
-[ext_resource type="PackedScene" uid="uid://b06vw2tqu7hdx" path="res://Scenes/brain_1.tscn" id="1_ga6lf"]
+[ext_resource type="PackedScene" uid="uid://p1l6lwqx2wmd" path="res://Scenes/brain_2.tscn" id="1_ga6lf"]
 
 [node name="Player_MeshContainer" type="Node3D" unique_id=1898255909]
 
-[node name="brain_mesh" parent="." unique_id=1980096064 instance=ExtResource("1_ga6lf")]
+[node name="brain_mesh" parent="." unique_id=1669708578 instance=ExtResource("1_ga6lf")]
 unique_name_in_owner = true
 transform = Transform3D(0.746, 0, 0, 0, 0.74599993, 0, 0, 0, 0.74599993, 0, 0.866, 0)
 
