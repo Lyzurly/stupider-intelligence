@@ -48,8 +48,18 @@ func get_my_direction() -> ActionPawn.DIRECTIONS:
 	return _my_direction
 	
 func _physics_process_instance(_delta: float) -> void:
+	_physics_process_check_fatigued()
 	_physics_process_track_direction()
 	_physics_process_set_readiness()
+
+func _physics_process_check_fatigued() -> void:
+	var fatigue: Battle_Fatigue
+	if get_who_controls_me() == Battle_Maze_Container.WHO_CONTROLS.PLAYER:
+		fatigue = Battle_Maze_Container_Player.ref.get_my_fatigue_node()
+	elif get_who_controls_me() == Battle_Maze_Container.WHO_CONTROLS.OPPONENT:
+		fatigue = Battle_Maze_Container_Opponent.ref.get_my_fatigue_node()
+	if fatigue.does_overlap(get_as_node().global_position):
+		pass
 	
 
 func _physics_process_set_readiness() -> void:

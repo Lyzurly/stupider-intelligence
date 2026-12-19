@@ -5,7 +5,7 @@
 [resource]
 shader = ExtResource("1_hr33c")
 shader_parameter/base_y = 0.054
-shader_parameter/waterColor = Color(0.28235295, 0.101960786, 0.16470589, 1)
+shader_parameter/waterColor = Color(0.28, 0.10080001, 0.16352, 1)
 shader_parameter/colorCorection = 0.0
 shader_parameter/distortionForce = 0.026
 shader_parameter/WDBrightness = 0.386

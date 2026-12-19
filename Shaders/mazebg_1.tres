@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://8f64jro13hwe"]
+
+[ext_resource type="Shader" uid="uid://dc1njv2p8ogdb" path="res://Shaders/tilebg.gdshader" id="1_50s8m"]
+[ext_resource type="Texture2D" uid="uid://0k0roi5e842m" path="res://Images/bg_maze_1.png" id="2_b5q27"]
+
+[resource]
+shader = ExtResource("1_50s8m")
+shader_parameter/pattern = ExtResource("2_b5q27")
+shader_parameter/pattern_color = Color(1, 1, 1, 1)
+shader_parameter/tiling = 500.0
+shader_parameter/speed = Vector2(0.01, 0.01)
+shader_parameter/rotation = 0.5598148430173495

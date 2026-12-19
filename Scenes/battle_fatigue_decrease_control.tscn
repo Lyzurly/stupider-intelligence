@@ -58,10 +58,10 @@ tracks/1/path = NodePath("FatigueUpdate_Label:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.23333335, 2.8331444, 3.4328158),
+"times": PackedFloat32Array(0, 0.23333335, 1.4666667, 3.4328158),
 "transitions": PackedFloat32Array(0.6830201, 1, 0.6372803, 0.6830201),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(0.815, 0.63, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tqdrm"]
@@ -86,7 +86,7 @@ offset_bottom = 110.0
 size_flags_vertical = 0
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 100)
-theme_override_colors/font_color = Color(0.28235295, 0.101960786, 0.16470589, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = SubResource("FontVariation_7lnry")
 theme_override_font_sizes/font_size = 81
 text = "-20"

@@ -6,6 +6,8 @@ func _init() -> void:
 @warning_ignore_start("unused_signal")
 signal a_create_party_property_was_set
 @warning_ignore_restore("unused_signal")
+
+const _MAZE_BG_SHADER: ShaderMaterial = preload("uid://8f64jro13hwe")
 	
 ## To add new rows:
 ## Duplicate the generic menurow scene. Style it as desired.
@@ -55,6 +57,7 @@ var _row_scene_data: Dictionary[ROW_SCENES,PackedScene] = {
 var _current_row_nodes: Array[Control] = []
 
 func create_new_menu(
+show_bg:bool,
 row1:ROW_SCENES=ROW_SCENES.NONE,
 row2:ROW_SCENES=ROW_SCENES.NONE,
 row3:ROW_SCENES=ROW_SCENES.NONE,
@@ -62,11 +65,18 @@ row4:ROW_SCENES=ROW_SCENES.NONE,
 ) -> void:
 	destroy_menu()
 	
+	if show_bg:
+		_main_container.material = _MAZE_BG_SHADER
+	else:
+		_main_container.material = null
+		
+	_main_container.self_modulate.a = 1. if show_bg else 0.
+	
 	if not row1 == ROW_SCENES.NONE:
 		if row1 == ROW_SCENES.HIDDEN:
-			_main_container.self_modulate.a = 0.
-			_row1_container.modulate.a = 0
+			row_visibility(false,_row1_container)
 		else:
+			row_visibility(true,_row1_container)
 			var row1_node: Control = \
 				Manage_Instantiation.ref.instantiate_something(
 					_row_scene_data[row1])
@@ -75,9 +85,9 @@ row4:ROW_SCENES=ROW_SCENES.NONE,
 	
 	if not row2 == ROW_SCENES.NONE:
 		if row2 == ROW_SCENES.HIDDEN:
-			_main_container.self_modulate.a = 0.
-			_row2_container.modulate.a = 0
+			row_visibility(false,_row2_container)
 		else:
+			row_visibility(true,_row2_container)
 			var row2_node: Control = \
 				Manage_Instantiation.ref.instantiate_something(
 					_row_scene_data[row2])
@@ -86,9 +96,9 @@ row4:ROW_SCENES=ROW_SCENES.NONE,
 	
 	if not row3 == ROW_SCENES.NONE:
 		if row3 == ROW_SCENES.HIDDEN:
-			_main_container.self_modulate.a = 0.
-			_row3_container.modulate.a = 0
+			row_visibility(false,_row3_container)
 		else:
+			row_visibility(true,_row3_container)
 			var row3_node: Control = \
 				Manage_Instantiation.ref.instantiate_something(
 					_row_scene_data[row3])
@@ -97,14 +107,20 @@ row4:ROW_SCENES=ROW_SCENES.NONE,
 	
 	if not row4 == ROW_SCENES.NONE:
 		if row4 == ROW_SCENES.HIDDEN:
-			_main_container.self_modulate.a = 0.
-			_row4_container.modulate.a = 0
+			row_visibility(false,_row4_container)
 		else:
+			row_visibility(true,_row4_container)
 			var row4_node: Control = \
 				Manage_Instantiation.ref.instantiate_something(
 					_row_scene_data[row4])
 			_row4_container.add_child(row4_node)
 			_current_row_nodes.append(row4_node)
+
+func row_visibility(
+indeed:bool,
+row_container:PanelContainer
+) -> void:
+	row_container.modulate.a = 1. if indeed else 0.
 		
 func destroy_menu() -> void:
 	for row_node in _current_row_nodes:

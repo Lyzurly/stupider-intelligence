@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://d38bfydxwrlmc" path="res://Scripts/camera_walking_camera3d.gd" id="2_8624p"]
 [ext_resource type="Script" uid="uid://dfid243cu68nv" path="res://Scripts/level_container_node3d.gd" id="2_injwd"]
 [ext_resource type="Script" uid="uid://bjyctonjrvuxe" path="res://Scripts/camera_cinematic_camera3d.gd" id="2_y01mb"]
+[ext_resource type="Texture2D" uid="uid://b8qxd1dask8lg" path="res://DevDocs/TODO-immediate.png" id="6_y01mb"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_0gcre"]
 
@@ -55,7 +56,22 @@ collision_mask = 0
 shape = SubResource("WorldBoundaryShape3D_0gcre")
 
 [node name="_Center-Debug_CanvasLayer" type="CanvasLayer" parent="." unique_id=1375184163]
-visible = false
+
+[node name="TODOTEMP" type="TextureRect" parent="_Center-Debug_CanvasLayer" unique_id=1808226126]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -341.5
+offset_top = -286.5
+offset_right = 341.5
+offset_bottom = 286.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 3
+texture = ExtResource("6_y01mb")
 
 [node name="TextureRect" type="TextureRect" parent="_Center-Debug_CanvasLayer" unique_id=580725261]
 anchors_preset = 8

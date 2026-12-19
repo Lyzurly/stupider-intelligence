@@ -3,12 +3,45 @@
 [ext_resource type="Theme" uid="uid://l13dd6ib2ywk" path="res://UI/Themes/menu_theme.tres" id="1_q5gpp"]
 [ext_resource type="PackedScene" uid="uid://dm50xlyho7nsb" path="res://Scenes/ui_menus_box_margincontainer.tscn" id="1_qmse7"]
 [ext_resource type="Script" uid="uid://b4mxclstnmux7" path="res://Scripts/menurow_new_or_load_game_hsplitcontainer.gd" id="2_tts8k"]
+[ext_resource type="Script" uid="uid://dguas1flu7cf5" path="res://Scripts/button_menus1_margincontainer.gd" id="4_dbp37"]
+[ext_resource type="Shader" uid="uid://bryifi7o3v5pd" path="res://Shaders/glitch2.gdshader" id="4_ygvsi"]
+[ext_resource type="Shader" uid="uid://21wably2gpvo" path="res://Shaders/glitch1.gdshader" id="5_xrich"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ygvsi"]
+shader = ExtResource("4_ygvsi")
+shader_parameter/pixel_size = 3.0
+shader_parameter/vhs_intensity = 3.0
+shader_parameter/opacity = 0.5
+shader_parameter/double_vision_split = 0.01
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eyguf"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q6f4p"]
+shader = ExtResource("4_ygvsi")
+shader_parameter/pixel_size = 3.4830001179425
+shader_parameter/vhs_intensity = 2.6550001261125
+shader_parameter/opacity = 0.98000004655
+shader_parameter/double_vision_split = 0.0030000001425
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7xsij"]
 
-[node name="MenuRow_NewOrLoadGame_HSplitContainer" type="HSplitContainer" unique_id=417826448]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xux7n"]
+shader = ExtResource("5_xrich")
+shader_parameter/shake_power = 0.006
+shader_parameter/shake_rate = 0.106000005035
+shader_parameter/shake_speed = 3.0
+shader_parameter/shake_block_size = 4.0
+shader_parameter/shake_color_rate = 0.01
+
+[node name="MarginContainer" type="MarginContainer" unique_id=363838259]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuRow_NewOrLoadGame_HSplitContainer" type="HSplitContainer" parent="." unique_id=417826448]
+layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("1_q5gpp")
 theme_override_constants/separation = 37
@@ -16,43 +49,102 @@ dragging_enabled = false
 dragger_visibility = 1
 script = ExtResource("2_tts8k")
 
-[node name="MenuBox_Title" parent="." unique_id=724700207 instance=ExtResource("1_qmse7")]
+[node name="MenuBox_Title" parent="MenuRow_NewOrLoadGame_HSplitContainer" unique_id=724700207 instance=ExtResource("1_qmse7")]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_ygvsi")
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PanelContainer" parent="MenuBox_Title" index="0" unique_id=1201823463]
+[node name="PanelContainer" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Title" index="0" unique_id=1201823463]
 theme_override_styles/panel = SubResource("StyleBoxEmpty_eyguf")
 
-[node name="Label" parent="MenuBox_Title/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(724700207, 110614071) index="0" unique_id=433706068]
+[node name="Label" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Title/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(724700207, 110614071) index="0" unique_id=433706068]
 visible = false
 text = "New Game"
 
-[node name="NewGame_Button" type="Button" parent="MenuBox_Title/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(724700207, 110614071) index="1" unique_id=634375098]
+[node name="Button_MarginContainer" type="MarginContainer" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Title" unique_id=1033293739]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("4_dbp37")
+
+[node name="NewGame_Button" type="Button" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Title/Button_MarginContainer" unique_id=634375098]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_type_variation = &"Button_Menus1"
 text = "New Game"
 
-[node name="MenuBox_Info" parent="." unique_id=134378062 instance=ExtResource("1_qmse7")]
+[node name="Button_SubViewportContainer" type="SubViewportContainer" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Title/Button_MarginContainer" unique_id=1174464406]
+visible = false
+material = SubResource("ShaderMaterial_q6f4p")
+layout_mode = 2
+size_flags_horizontal = 17
+offset_transform_scale = Vector2(0.58, 0.58)
+mouse_filter = 2
+stretch = true
+
+[node name="Button_SubViewport" type="SubViewport" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Title/Button_MarginContainer/Button_SubViewportContainer" unique_id=647519903]
+handle_input_locally = false
+size = Vector2i(344, 84)
+render_target_update_mode = 0
+
+[node name="MenuBox_Info" parent="MenuRow_NewOrLoadGame_HSplitContainer" unique_id=134378062 instance=ExtResource("1_qmse7")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PanelContainer" parent="MenuBox_Info" index="0" unique_id=1201823463]
+[node name="PanelContainer" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Info" index="0" unique_id=1201823463]
 theme_override_styles/panel = SubResource("StyleBoxEmpty_7xsij")
 
-[node name="Label" parent="MenuBox_Info/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(134378062, 110614071) index="0" unique_id=433706068]
+[node name="Label" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Info/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(134378062, 110614071) index="0" unique_id=433706068]
 visible = false
 text = "Load Game"
 
-[node name="LoadGame_Button" type="Button" parent="MenuBox_Info/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(134378062, 110614071) index="1" unique_id=439713537]
+[node name="Button_MarginContainer" type="MarginContainer" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Info" unique_id=321746061]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("4_dbp37")
+
+[node name="LoadGame_Button" type="Button" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Info/Button_MarginContainer" unique_id=994987202]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_type_variation = &"Button_Menus1"
 text = "Load Game"
 
-[editable path="MenuBox_Title"]
-[editable path="MenuBox_Info"]
+[node name="Button_SubViewportContainer" type="SubViewportContainer" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Info/Button_MarginContainer" unique_id=1467117964]
+visible = false
+material = SubResource("ShaderMaterial_q6f4p")
+layout_mode = 2
+size_flags_horizontal = 17
+offset_transform_scale = Vector2(0.58, 0.58)
+mouse_filter = 2
+stretch = true
+
+[node name="Button_SubViewport" type="SubViewport" parent="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Info/Button_MarginContainer/Button_SubViewportContainer" unique_id=1884007379]
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(344, 84)
+render_target_update_mode = 0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1830255062]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_xux7n")
+layout_mode = 2
+size_flags_horizontal = 17
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1941232563]
+unique_name_in_owner = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+render_target_update_mode = 0
+
+[editable path="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Title"]
+[editable path="MenuRow_NewOrLoadGame_HSplitContainer/MenuBox_Info"]
