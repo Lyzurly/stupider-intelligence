@@ -5,6 +5,7 @@
 
 enum LEVEL_TYPES {
 	NONE,
+	MENU_CINEMATIC,
 	CINEMATIC,
 	OVERWORLD,
 	UNDERWORLD,
@@ -29,18 +30,16 @@ player_brain_light_color:Color=Color(),
 ) -> void:
 	var approved: bool = false
 	match _my_type():
+		LEVEL_TYPES.MENU_CINEMATIC:
+			approved = Manage_Menus.ref.is_state(Manage_Menus.STATES.MAIN)
 		LEVEL_TYPES.CINEMATIC:
-			approved = Manage_Game.ref.is_state(
-				Manage_Game.STATES.CINEMATIC)
+			approved = Manage_Game.ref.is_state(Manage_Game.STATES.CINEMATIC)
 		LEVEL_TYPES.OVERWORLD:
-			approved = Manage_Walking.ref.is_state(
-				Manage_Walking.STATES.OVERWORLD)
+			approved = Manage_Walking.ref.is_state(Manage_Walking.STATES.OVERWORLD)
 		LEVEL_TYPES.UNDERWORLD:
-			approved = Manage_Walking.ref.is_state(
-				Manage_Walking.STATES.UNDERWORLD)
+			approved = Manage_Walking.ref.is_state(Manage_Walking.STATES.UNDERWORLD)
 		LEVEL_TYPES.BATTLE_SCENE:
-			approved = Manage_Game.ref.is_state(
-				Manage_Game.STATES.BATTLE)
+			approved = Manage_Game.ref.is_state(Manage_Game.STATES.BATTLE)
 	
 	assert(
 		approved,

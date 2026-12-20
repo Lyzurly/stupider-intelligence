@@ -99,8 +99,7 @@ func _input(event: InputEvent) -> void:
 		or Manage_Walking.ref.is_state(
 		Manage_Walking.STATES.UNDERWORLD):
 			walking_action_pressed.emit()
-		elif Manage_Game.ref.is_state(
-		Manage_Game.STATES.BATTLE):
+		elif Manage_Game.ref.is_state(Manage_Game.STATES.BATTLE):
 			if _can_place_arrow():
 				_place_arrow(true)
 			elif Manage_Ability_FightBug.ref.is_hovering_a_bug():
@@ -111,14 +110,12 @@ func _input(event: InputEvent) -> void:
 		#elif some other action action
 		#elif some other action action
 	elif Input.is_action_just_pressed("Action2"):
-		if Manage_Game.ref.is_state(
-		Manage_Game.STATES.BATTLE):
+		if Manage_Game.ref.is_state(Manage_Game.STATES.BATTLE):
 			if _can_place_arrow():
 				_place_arrow(false)
 		
 	if Input.is_action_just_pressed("Skip") \
-	and Manage_Game.ref.is_state(
-	Manage_Game.STATES.CINEMATIC) \
+	and Manage_Game.ref.is_state(Manage_Game.STATES.CINEMATIC) \
 	and not _skip_confirmed:
 		print("Skip initiated!")
 		skip_begun.emit()

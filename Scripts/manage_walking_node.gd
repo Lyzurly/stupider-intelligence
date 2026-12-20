@@ -15,11 +15,11 @@ enum STATES{
 func _ready() -> void:
 	pass
 
-func _previous_is_state(which:STATES) -> bool:
+func _was_previously_state(which:STATES) -> bool:
 	return which == _previous_state
+
 func change_to_previous() -> void:
-	if Manage_Game.ref.is_state(
-	Manage_Game.STATES.BATTLE):
+	if Manage_Game.ref.is_state(Manage_Game.STATES.BATTLE):
 		match _previous_state:
 			STATES.OVERWORLD:
 				var which: Manage_Overworld.OVERWORLDS = \
@@ -38,34 +38,30 @@ func is_state(which:STATES) -> bool:
 	return which == _state
 
 func change_state(to:STATES, is_previous:bool=false) -> bool:
-	var change_approved: bool = false
-		
-	match to:
-		STATES.NONE:
-			change_approved = _check_none()
-		STATES.OVERWORLD:
-			change_approved = _check_overworld()
-		STATES.UNDERWORLD:
-			change_approved = _check_underworld()
-		STATES.CUTSCENE:
-			if _state == to:
-				change_approved = false
-			else:
-				change_approved = _check_cutscene()
+	var change_approved: bool = true
 	
-	# If so far so good...
-	# and we're not switching to NONE...
-	# and we're not already in the parent state...
-		# then we still good
-	if change_approved \
-	and not to == STATES.NONE \
-	and not Manage_Game.ref.is_state(
-	Manage_Game.STATES.WALKING
-	):
-		change_approved = Manage_Game.ref.change_state(
-							Manage_Game.STATES.WALKING)
+	change_approved = _check_any()
+	if change_approved:
+		match to:
+			STATES.NONE:
+				change_approved = _check_none()
+			STATES.OVERWORLD:
+				change_approved = _check_overworld()
+			STATES.UNDERWORLD:
+				change_approved = _check_underworld()
+			STATES.CUTSCENE:
+				if _state == to:
+					change_approved = false
+				else:
+					change_approved = _check_cutscene()
+	
+	var previous_state: STATES = STATES.NONE
 	
 	if change_approved:
+		change_approved = _try_change_to_parent(to)
+		
+	if change_approved:
+		_before_any()
 		match to:
 			STATES.NONE:
 				_before_none()
@@ -75,31 +71,65 @@ func change_state(to:STATES, is_previous:bool=false) -> bool:
 				_before_underworld()
 			STATES.CUTSCENE:
 				_before_cutscene()
-				
-		_previous_state = _state
+		
+		previous_state = _state
 		_state = to
-		
-		match to:
-			STATES.NONE:
-				_after_none()
-			STATES.OVERWORLD:
-				_after_overworld(is_previous)
-			STATES.UNDERWORLD:
-				_after_underworld(is_previous)
-			STATES.CUTSCENE:
-				_after_cutscene()
-		
 		print("WALKING STATE: ",STATES.find_key(_state))
 	else:
 		print("REJECTED: WALKING STATE: ",STATES.find_key(_state))
-
-	return change_approved	
+		return change_approved
 		
+	_previous_state = previous_state
+	print("PREVIOUS GAME STATE: ",STATES.find_key(_previous_state))
+	
+	match _previous_state:
+		STATES.NONE:
+			_on_previously_none()
+		STATES.OVERWORLD:
+			_on_previously_overworld()
+		STATES.UNDERWORLD:
+			_on_previously_underworld()
+		STATES.CUTSCENE:
+			_on_previously_cutscene()
+		
+	_after_any()
+	match to:
+		STATES.NONE:
+			_after_none()
+		STATES.OVERWORLD:
+			_after_overworld(is_previous)
+		STATES.UNDERWORLD:
+			_after_underworld(is_previous)
+		STATES.CUTSCENE:
+			_after_cutscene()
+		
+	return change_approved	
+
+func _try_change_to_parent(current_request:STATES) -> bool:
+	# If so far so good...
+	# and we're not switching to NONE...
+	# and we're not already in the parent state...
+		# then we still good
+	if not current_request == STATES.NONE \
+	and not Manage_Game.ref.is_state(Manage_Game.STATES.WALKING
+	):
+		return Manage_Game.ref.change_state(Manage_Game.STATES.MENUS)
+	return false
+
+func _check_any() -> bool:
+	return true
+func _before_any() -> void:
+	pass
+func _after_any() -> void:
+	pass
+
 func _check_none() -> bool:
 	return true
 func _before_none() -> void:
 	pass
 func _after_none() -> void:
+	pass
+func _on_previously_none() -> void:
 	pass
 
 func _check_overworld() -> bool:
@@ -112,10 +142,12 @@ func _before_overworld() -> void:
 func _after_overworld(is_previous:bool) -> void:
 	if is_previous:
 		## No need to switch back to anything; we're already there.
-		if _previous_is_state(STATES.CUTSCENE):
+		if _was_previously_state(STATES.CUTSCENE):
 			Manage_Input.ref.cutscene_end_delay()
 	else:
 		Manage_Overworld.ref.do_switch()
+func _on_previously_overworld() -> void:
+	pass
 
 func _check_underworld() -> bool:
 	return true
@@ -128,10 +160,14 @@ func _after_underworld(is_previous:bool) -> void:
 		pass ## No need to switch back to anything; we're already there.
 	else:
 		Manage_Underworld.ref.do_switch()
+func _on_previously_underworld() -> void:
+	pass
 		
 func _check_cutscene() -> bool:
 	return true
 func _before_cutscene() -> void:
 	Player.ref.lock_movement(true)
 func _after_cutscene() -> void:
+	pass
+func _on_previously_cutscene() -> void:
 	pass

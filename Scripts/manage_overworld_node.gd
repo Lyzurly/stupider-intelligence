@@ -60,8 +60,7 @@ func try_switch(to:OVERWORLDS) -> void:
 	if not _next == OVERWORLDS.NONE:
 		return
 	if _current == to \
-	and Manage_Game.ref.is_state(
-	Manage_Game.STATES.WALKING):
+	and Manage_Game.ref.is_state(Manage_Game.STATES.WALKING):
 		return
 	_set_next(to)
 	Manage_Walking.ref.change_state(

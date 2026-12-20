@@ -135,6 +135,7 @@ func _create_bg(which:BG_SCENES) -> void:
 			_main_container.material = null
 			_bg_container.visible = false
 			_main_container.self_modulate.a = 0.
+			#Manage_Cinematics.ref.
 
 func row_visibility(
 indeed:bool,

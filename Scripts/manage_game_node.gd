@@ -7,7 +7,7 @@ var _previous_state: STATES = STATES.NONE
 var _state: STATES = STATES.NONE
 enum STATES{
 	NONE,
-	MENUS, ## Create Character, Shops, Pause,
+	MENUS, ## Main, Create Party, Shops, Pause,
 	CINEMATIC,
 	WALKING, ## Overworld, Location, Cutscene
 	BATTLE, ## EXCLUSIVE: Intro, Gameplay, Win, Lost
@@ -15,8 +15,7 @@ enum STATES{
 	}
 	
 func _ready() -> void:
-	Manage_Menus.ref.change_state(
-		Manage_Menus.STATES.MAIN)
+	Manage_Menus.ref.change_state(Manage_Menus.STATES.MAIN)
 
 func is_state(which:STATES) -> bool:
 	return which == _state
@@ -133,11 +132,9 @@ func _check_cinematic() -> bool:
 	return true
 func _before_cinematic() -> void:
 	Manage_MenuBehavior.ref.hide_if_needed()
-	Manage_Camera.ref.switch(
-		Manage_Camera.CAMERAS.CINEMATIC)
+	Manage_Camera.ref.switch(Manage_Camera.CAMERAS.CINEMATIC)
 func _after_cinematic() -> void:
-	Manage_Cinematics.ref.switch(
-		Manage_Cinematics.CINEMATICS.CINEMATIC_1)
+	Manage_Cinematics.ref.switch(Manage_Cinematics.CINEMATICS.CINEMATIC_1)
 	Level_Container.ref.show_if_needed()
 func _on_previously_cinematic() -> void:
 	Log.pr("_on_previously_cinematic just happened!")

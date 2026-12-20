@@ -6,8 +6,7 @@ func _init() -> void:
 const _PLAYER_SCENE: PackedScene = preload("uid://ddj6t6pm1wpst")
 	
 var _current_level: Level = null
-#var _current_level_type: Manage_Level.LEVEL_TYPES = \
-	#Manage_Level.LEVEL_TYPES.NONE
+#var _current_level_type: Manage_Level.LEVEL_TYPES = Manage_Level.LEVEL_TYPES.NONE
 
 func show_if_needed() -> void:
 	if not visible:
@@ -64,9 +63,11 @@ player_brain_light_color:Color,
 	
 	#region Level-loaded actions =======================
 	match type:
-		Manage_Level.LEVEL_TYPES.CINEMATIC: 
+		Manage_Level.LEVEL_TYPES.CINEMATIC,Manage_Level.LEVEL_TYPES.MENU_CINEMATIC: 
 			if not new_level is Cinematic:
-				push_error("Uh oh tried to instantiate a cinematic that ain't a cinematic: ",new_level)
+				push_error(
+					"Uh oh tried to instantiate NOT a cinematic during cinematic timez: ",
+						new_level)
 				return
 				
 			var cinematic: Cinematic = new_level as Cinematic
