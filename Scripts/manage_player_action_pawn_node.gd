@@ -74,7 +74,10 @@ func change_state(to:STATES) -> bool:
 			#change_approved = _check_brute_force_solver()
 		#STATES.A_Star_Solver:
 			#change_approved = _check_a_star_solver()
-
+			
+	print("\n")
+	print_rich("\t\t[font_size=40][b]ACTION PAWN (PLAYER) STATE CHANGE ----->")
+	
 	if change_approved:
 		match to:
 			STATES.NONE:
@@ -88,11 +91,16 @@ func change_state(to:STATES) -> bool:
 			#STATES.A_Star_Solver:
 				#_on_a_star_solver()
 		_state = to
-		print("ACTION PAWN STATE: ",STATES.find_key(_state))
-	else:
-		print("REJECTED: ACTION PAWN STATE: ",STATES.find_key(_state))
+		
+		print_rich("\t\t\t[font_size=40][color=c7b456ff](CURRENT) : [b]",STATES.find_key(_state))
+		
+	if not change_approved:
+		print_rich("\t\t[font_size=40][color=de4545ff](REJECTED) : ",STATES.find_key(_state))
+	
+	print_rich("\t\t[font_size=40][b]<----- ACTION PAWN (PLAYER) STATE CHANGE")
+	print("\n")
 
-	return change_approved	
+	return change_approved
 		
 func _check_none() -> bool:
 	return true

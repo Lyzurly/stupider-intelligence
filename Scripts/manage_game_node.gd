@@ -47,6 +47,9 @@ func change_state(to:STATES) -> bool:
 				
 	var previous_state: STATES = STATES.NONE
 	
+	print("\n")
+	print_rich("[font_size=50][b]GAME STATE CHANGE ----->")
+	
 	if change_approved:
 		_before_any()
 		match to:
@@ -63,13 +66,22 @@ func change_state(to:STATES) -> bool:
 		
 		previous_state = _state
 		_state = to
-		print("GAME STATE: ",STATES.find_key(_state))
-	else:
-		print("REJECTED: GAME STATE: ",STATES.find_key(_state))
-		return change_approved
+		
+		print_rich("\t[font_size=50][color=686868ff](PREVIOUS) : ",STATES.find_key(previous_state))
+		
+	print_rich("\t\t[font_size=50][color=c7b456ff](CURRENT) : [b]",STATES.find_key(_state))
 	
+	if not change_approved:
+		print_rich("\t[font_size=50][color=de4545ff](REJECTED) : ",STATES.find_key(_state))
+		
+	print_rich("[font_size=50][b]<----- GAME STATE CHANGE")
+	print("\n")
+	
+	if not change_approved:
+		return change_approved
+		
 	_previous_state = previous_state
-	print("PREVIOUS GAME STATE: ",STATES.find_key(_previous_state))
+	
 	match _previous_state:
 		STATES.NONE:
 			_on_previously_none()
@@ -124,8 +136,7 @@ func _before_menus() -> void:
 func _after_menus() -> void:
 	pass
 func _on_previously_menus() -> void:
-	Manage_Menus.ref.change_state(
-		Manage_Menus.STATES.NONE)
+	Manage_Menus.ref.change_state(Manage_Menus.STATES.NONE)
 	
 func _check_cinematic() -> bool:
 	#TODO BLOCK IF COMING FROM PAUSE
@@ -152,8 +163,7 @@ func _before_walking() -> void:
 func _after_walking() -> void:
 	pass
 func _on_previously_walking() -> void:
-	Manage_Walking.ref.change_state(
-		Manage_Walking.STATES.NONE)
+	Manage_Walking.ref.change_state(Manage_Walking.STATES.NONE)
 		
 func _check_battle() -> bool:
 	return true
@@ -164,5 +174,4 @@ func _before_battle() -> void:
 func _after_battle() -> void:
 	Manage_BattleScene.ref.switch()
 func _on_previously_battle() -> void:
-	Manage_Battle.ref.change_state(
-		Manage_Battle.STATES.NONE)
+	Manage_Battle.ref.change_state(Manage_Battle.STATES.NONE)

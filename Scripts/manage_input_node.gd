@@ -104,8 +104,7 @@ func _input(event: InputEvent) -> void:
 				_place_arrow(true)
 			elif Manage_Ability_FightBug.ref.is_hovering_a_bug():
 				_fight_a_bug()
-		elif Manage_Walking.ref.is_state(
-		Manage_Walking.STATES.CUTSCENE):
+		elif Manage_Walking.ref.is_state(Manage_Walking.STATES.CUTSCENE):
 			_advance_stage_if_ready()
 		#elif some other action action
 		#elif some other action action
@@ -166,8 +165,7 @@ func _is_battle_gameplay() -> bool:
 func _handle_pause() -> void:
 	if _is_walking_overworld_underworld() \
 	or _is_paused():
-		Manage_Menus.ref.change_state(
-			Manage_Menus.STATES.PAUSE)
+		Manage_Menus.ref.change_state(Manage_Menus.STATES.PAUSE)
 #endregion -----------------------------------------
 
 #region Cinematics ========================

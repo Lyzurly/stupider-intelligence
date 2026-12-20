@@ -41,11 +41,15 @@ func change_state(to:STATES) -> bool:
 			STATES.SHOPPING:
 				change_approved = _check_shopping()
 	
-	var previous_state: STATES = STATES.NONE
-	
+	var previous_state: STATES = _previous_state
+
 	if change_approved:
 		change_approved = _try_change_to_parent(to)
 		
+		
+	print("\n")
+	print_rich("\t[font_size=50][b]MENU STATE CHANGE ----->")
+	
 	if change_approved:
 		_before_any()
 		match to:
@@ -62,13 +66,21 @@ func change_state(to:STATES) -> bool:
 				
 		previous_state = _state
 		_state = to
-		print("MENU STATE: ",STATES.find_key(_state))
-	else:
-		print("REJECTED: MENU STATE: ",STATES.find_key(_state))
+		
+		print_rich("\t\t[font_size=50][color=686868ff](PREVIOUS) : ",STATES.find_key(previous_state))
+		
+	print_rich("\t\t\t[font_size=50][color=c7b456ff](CURRENT) : [b]",STATES.find_key(_state))
+	
+	if not change_approved:
+		print_rich("\t\t[font_size=50][b][color=de4545ff](REJECTED) : ",STATES.find_key(_state))
+
+	print_rich("\t[font_size=50][b]<----- MENU STATE CHANGE")
+	print("\n")
+	
+	if not change_approved:
 		return change_approved
 		
 	_previous_state = previous_state
-	print("PREVIOUS GAME STATE: ",STATES.find_key(_previous_state))
 	
 	match _previous_state:
 		STATES.NONE:
@@ -98,15 +110,15 @@ func change_state(to:STATES) -> bool:
 	return change_approved
 	
 func _try_change_to_parent(current_request:STATES) -> bool:
-	# If so far so good...
-	# and we're not switching to NONE...
-	# and we're not already in the parent state...
-		# then we still good
-	if not current_request == STATES.NONE \
-	and not Manage_Game.ref.is_state(Manage_Game.STATES.MENUS
+	if current_request == STATES.NONE:
+		return true
+	
+	# If parent is not already managing this machine...
+	if not Manage_Game.ref.is_state(Manage_Game.STATES.MENUS
 	):
 		return Manage_Game.ref.change_state(Manage_Game.STATES.MENUS)
-	return false
+		
+	return true
 
 func _check_any() -> bool:
 	return true
@@ -152,8 +164,7 @@ func _check_create_party() -> bool:
 	return true
 func _before_create_party() -> void:
 	#NOTE This code is good for testing cinematics :)
-	#Manage_Game.ref.change_state(
-		#Manage_Game.STATES.CINEMATIC)
+	#Manage_Game.ref.change_state(Manage_Game.STATES.CINEMATIC)
 	#return
 	Manage_MenuBehavior.ref.create_new_menu(
 		Manage_MenuBehavior.BG_SCENES.GENERIC,

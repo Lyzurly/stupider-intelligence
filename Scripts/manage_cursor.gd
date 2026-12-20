@@ -86,8 +86,10 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 		HOVERING.ACTION_AREA_TILE, \
 		HOVERING.WIN_AREA_TILE:
 			change_approved = _check_action_area_tile()
-
+	
 	if change_approved:
+		print("\n")
+		print_rich("\t\t[font_size=40][b]CURSOR STATE CHANGE ----->")
 		_previously_via = _currently_via
 		set_hovered_item(via)
 		match to:
@@ -106,8 +108,13 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 
 		_previously_hovering = _currently_hovering
 		_currently_hovering = to
-		print("HOVER STATE: ",HOVERING.find_key(_currently_hovering),
-			" VIA ",_currently_via)
+		
+		print_rich("\t\t\t[font_size=40][color=c7b456ff](CURRENT) : [b]",HOVERING.find_key(_currently_hovering))
+		
+		print_rich("\t\t\t\t[font_size=40][i] VIA [b]",_currently_via)
+		
+		print_rich("\t\t[font_size=40][b]<----- CURSOR STATE CHANGE")
+		print("\n")
 		
 		match _previously_hovering:
 			HOVERING.NOTHING:

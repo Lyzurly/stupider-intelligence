@@ -31,5 +31,4 @@ func _on_randomize_pressed() -> void:
 	Manage_Party.ref.randomize_party.emit()
 	
 func _on_start_game_pressed() -> void:
-	Manage_Game.ref.change_state(
-		Manage_Game.STATES.CINEMATIC)
+	Manage_Game.ref.change_state(Manage_Game.STATES.CINEMATIC)

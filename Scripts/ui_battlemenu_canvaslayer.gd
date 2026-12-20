@@ -66,8 +66,7 @@ func _on_menu_timer_timeout() -> void:
 			_after_lost()
 
 func _after_intro() -> void:
-	Manage_Battle.ref.change_state(
-		Manage_Battle.STATES.GAMEPLAY)
+	Manage_Battle.ref.change_state(Manage_Battle.STATES.GAMEPLAY)
 	
 func _after_gameplay() -> void:
 	pass
@@ -112,8 +111,7 @@ func _on_gameplay(do_show:bool = true) -> void:
 	]
 	
 	if do_show:
-		_abilities_container.change_state(
-			AbilitiesContainer.STATES.CHOOSE)
+		_abilities_container.change_state(AbilitiesContainer.STATES.CHOOSE)
 	_handle_ui_visibility_if_needed(ui_array,do_show)
 
 func _on_won(do_show:bool = true) -> void:
@@ -162,8 +160,7 @@ func on_current_attacker_finished() -> void:
 	
 	prepare_next_player_attacker()
 	
-	_abilities_container.change_state(
-		AbilitiesContainer.STATES.CHOOSE)
+	_abilities_container.change_state(AbilitiesContainer.STATES.CHOOSE)
 
 func prepare_next_player_attacker() -> void:
 	var next_attacker_name: String
@@ -205,7 +202,9 @@ func prepare_next_player_attacker() -> void:
 			next_attacker = party_character
 		
 		if not next_attacker:
-			next_attacker
+			#next_attacker
+			pass
+			#WARNING: What is this lmao i forgot to finish this but... everthing works so?? trash this condition?
 		
 		next_attacker_name = \
 			party_data[next_attacker][

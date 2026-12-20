@@ -63,8 +63,7 @@ func try_switch(to:OVERWORLDS) -> void:
 	and Manage_Game.ref.is_state(Manage_Game.STATES.WALKING):
 		return
 	_set_next(to)
-	Manage_Walking.ref.change_state(
-		Manage_Walking.STATES.OVERWORLD)
+	Manage_Walking.ref.change_state(Manage_Walking.STATES.OVERWORLD)
 func do_switch() -> void:
 	_load_level(
 		_data[_next][LEVEL_CONTENT.SCENE],

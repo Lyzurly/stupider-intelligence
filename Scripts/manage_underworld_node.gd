@@ -37,8 +37,7 @@ func try_switch(to:UNDERWORLDS) -> void:
 	if _current == to:
 		return
 	_set_next(to)
-	Manage_Walking.ref.change_state(
-		Manage_Walking.STATES.UNDERWORLD)
+	Manage_Walking.ref.change_state(Manage_Walking.STATES.UNDERWORLD)
 func do_switch() -> void:
 	_load_level(
 		_data[_next][LEVEL_CONTENT.SCENE],

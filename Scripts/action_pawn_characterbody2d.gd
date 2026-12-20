@@ -22,7 +22,7 @@ var _current_direction: DIRECTIONS = DIRECTIONS.UP
 enum DIRECTIONS {
 	UP,DOWN,LEFT,RIGHT
 }
-@onready var _debug_label: Label = %Debug_Label
+#@onready var _debug_label: Label = %Debug_Label
 
 const _speed_boost_duration: float = 1.
 
@@ -170,8 +170,7 @@ func _on_movement_tween_finished() -> void:
 		
 		#print("MOVDEBUG: move ended going ",DIRECTIONS.find_key(get_current_direction()))
 		if _get_seen_action_area() is Win_Area:
-			Manage_Battle.ref.change_state(
-				Manage_Battle.STATES.WON)
+			Manage_Battle.ref.change_state(Manage_Battle.STATES.WON)
 		elif Manage_PlayerActionPawn.ref.is_state(
 		Manage_PlayerActionPawn.STATES.Navigate):
 			Manage_Ability_Navigate.ref.on_meter_walked()
@@ -181,8 +180,7 @@ func _on_movement_tween_finished() -> void:
 			global_position)
 			
 		if _get_seen_action_area() is Win_Area:
-			Manage_Battle.ref.change_state(
-				Manage_Battle.STATES.LOST)
+			Manage_Battle.ref.change_state(Manage_Battle.STATES.LOST)
 	
 
 #var _current_sprite_facing: _SPRITE_FACINGS = _SPRITE_FACINGS.VERT_FLIPPER
@@ -506,23 +504,18 @@ of_class:Manage_Party.CLASSES
 ) -> void:
 	match which:
 		Manage_Abilities.ABILITIES.Navigate:
-			Manage_PlayerActionPawn.ref.change_state(
-			Manage_PlayerActionPawn.STATES.Navigate)
+			Manage_PlayerActionPawn.ref.change_state(Manage_PlayerActionPawn.STATES.Navigate)
 			if of_class == Manage_Party.CLASSES.Legend:
 				_boost_speed(true,true)
 		Manage_Abilities.ABILITIES.Auto_Navigate:
-			Manage_PlayerActionPawn.ref.change_state(
-			Manage_PlayerActionPawn.STATES.Auto_Navigate)
+			Manage_PlayerActionPawn.ref.change_state(Manage_PlayerActionPawn.STATES.Auto_Navigate)
 		#Manage_Abilities.ABILITIES.Brute_Force_Solver:
-			#Manage_PlayerActionPawn.ref.change_state(
-			#Manage_PlayerActionPawn.STATES.Brute_Force_Solver)
+			#Manage_PlayerActionPawn.ref.change_state(Manage_PlayerActionPawn.STATES.Brute_Force_Solver)
 		#Manage_Abilities.ABILITIES.A_Star_Solver:
-			#Manage_PlayerActionPawn.ref.change_state(
-			#Manage_PlayerActionPawn.STATES.A_Star_Solver)
+			#Manage_PlayerActionPawn.ref.change_state(Manage_PlayerActionPawn.STATES.A_Star_Solver)
 			
 func _on_ability_ended(_which:Manage_Abilities.ABILITIES) -> void:
-		Manage_PlayerActionPawn.ref.change_state(
-			Manage_PlayerActionPawn.STATES.NONE)
+		Manage_PlayerActionPawn.ref.change_state(Manage_PlayerActionPawn.STATES.NONE)
 
 func _physics_process_auto_nav(_delta:float) -> void:
 	_follow_next_point()
