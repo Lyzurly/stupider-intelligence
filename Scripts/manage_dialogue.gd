@@ -16,7 +16,7 @@ func start_dialogue(who:String,what:Array[String]) -> void:
 	_current_dialogue = what
 	
 	Manage_MenuBehavior.ref.create_new_menu(
-		false,
+		Manage_MenuBehavior.BG_SCENES.HIDDEN,
 		Manage_MenuBehavior.ROW_SCENES.HIDDEN,
 		Manage_MenuBehavior.ROW_SCENES.HIDDEN,
 		Manage_MenuBehavior.ROW_SCENES.HIDDEN,

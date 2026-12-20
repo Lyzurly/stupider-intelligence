@@ -9,12 +9,18 @@ signal a_create_party_property_was_set
 
 const _MAZE_BG_SHADER: ShaderMaterial = preload("uid://8f64jro13hwe")
 	
+enum BG_SCENES {
+	NONE,
+	HIDDEN,
+	GENERIC,
+	CINEMATICS
+}
+
 ## To add new rows:
 ## Duplicate the generic menurow scene. Style it as desired.
 ## Add and name a new ROW_SCENE enum, and create a corresponding entry in the other places here that make sense.
 ## Copy the UID of the new menurow scene you made, and add it to the PackedScene constant.
 ## Wherever the menu is created (via the create_new_menu function), just add the new ROW_SCENES enum as the row to instantiate.
-
 enum ROW_SCENES {
 	NONE,
 	HIDDEN,
@@ -58,21 +64,14 @@ var _row_scene_data: Dictionary[ROW_SCENES,PackedScene] = {
 var _current_row_nodes: Array[Control] = []
 
 func create_new_menu(
-show_bg:bool,
+bg:BG_SCENES=BG_SCENES.GENERIC,
 row1:ROW_SCENES=ROW_SCENES.NONE,
 row2:ROW_SCENES=ROW_SCENES.NONE,
 row3:ROW_SCENES=ROW_SCENES.NONE,
 row4:ROW_SCENES=ROW_SCENES.NONE,
 ) -> void:
 	destroy_menu()
-	
-	if show_bg:
-		_main_container.material = _MAZE_BG_SHADER
-	else:
-		_main_container.material = null
-	
-	_bg_container.visible = show_bg
-	_main_container.self_modulate.a = 1. if show_bg else 0.
+	_create_bg(bg)
 	
 	if not row1 == ROW_SCENES.NONE:
 		if row1 == ROW_SCENES.HIDDEN:
@@ -117,6 +116,25 @@ row4:ROW_SCENES=ROW_SCENES.NONE,
 					_row_scene_data[row4])
 			_row4_container.add_child(row4_node)
 			_current_row_nodes.append(row4_node)
+
+func _create_bg(which:BG_SCENES) -> void:
+	match which:
+		BG_SCENES.NONE:
+			_main_container.material = null
+			_bg_container.visible = true
+			_main_container.self_modulate.a = 1.
+		BG_SCENES.HIDDEN:
+			_main_container.material = null
+			_bg_container.visible = false
+			_main_container.self_modulate.a = 0.
+		BG_SCENES.GENERIC:
+			_main_container.material = _MAZE_BG_SHADER
+			_main_container.self_modulate.a = 1.
+			_bg_container.visible = true
+		BG_SCENES.CINEMATICS:
+			_main_container.material = null
+			_bg_container.visible = false
+			_main_container.self_modulate.a = 0.
 
 func row_visibility(
 indeed:bool,

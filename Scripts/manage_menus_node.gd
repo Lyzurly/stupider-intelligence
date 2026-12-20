@@ -87,7 +87,7 @@ func _check_main() -> bool:
 	return approved
 func _on_main() -> void:
 	Manage_MenuBehavior.ref.create_new_menu(
-		true,
+		Manage_MenuBehavior.BG_SCENES.CINEMATICS,
 		Manage_MenuBehavior.ROW_SCENES.HIDDEN,
 		Manage_MenuBehavior.ROW_SCENES.NEW_OR_LOAD_GAME,
 		Manage_MenuBehavior.ROW_SCENES.HIDDEN,
@@ -102,7 +102,7 @@ func _on_create_party() -> void:
 		#Manage_Game.STATES.CINEMATIC)
 	#return
 	Manage_MenuBehavior.ref.create_new_menu(
-		true,
+		Manage_MenuBehavior.BG_SCENES.GENERIC,
 		Manage_MenuBehavior.ROW_SCENES.CREATE_PARTY_TITLE,
 		Manage_MenuBehavior.ROW_SCENES.CREATE_PARTY_ROW1,
 		Manage_MenuBehavior.ROW_SCENES.CREATE_PARTY_ROW2,

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://p1l6lwqx2wmd"]
 
 [ext_resource type="PackedScene" uid="uid://b06vw2tqu7hdx" path="res://Scenes/brain_1.tscn" id="1_t2fhy"]
-[ext_resource type="Material" uid="uid://dsj7riuv2p522" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/glitch_shader.tres" id="2_ymx7t"]
-[ext_resource type="Script" uid="uid://dm6xuyqx5ua6w" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/waving.gd" id="3_l3k5h"]
-[ext_resource type="Material" uid="uid://7gcspaqxxqnc" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/particles_mat_glitch.tres" id="4_44koe"]
-[ext_resource type="Material" uid="uid://dvida2vimav8m" path="res://Shaders/FX_Packages/gtibo-godot3/Effects/glitch/big_particles_mat_glitch.tres" id="5_4bmni"]
+[ext_resource type="Material" uid="uid://dsj7riuv2p522" path="res://Shaders/glitch/glitch_shader.tres" id="2_ymx7t"]
+[ext_resource type="Script" uid="uid://dm6xuyqx5ua6w" path="res://Shaders/glitch/waving.gd" id="3_l3k5h"]
+[ext_resource type="Material" uid="uid://7gcspaqxxqnc" path="res://Shaders/glitch/particles_mat_glitch.tres" id="4_44koe"]
+[ext_resource type="Material" uid="uid://dvida2vimav8m" path="res://Shaders/glitch/big_particles_mat_glitch.tres" id="5_4bmni"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_waord"]
 render_priority = 1
@@ -50,7 +50,7 @@ size = Vector2(2, 0.5)
 [node name="brain1" parent="." unique_id=1980096064 instance=ExtResource("1_t2fhy")]
 
 [node name="Brain_3_base-n-bottom-n-stem1_002" parent="brain1" index="2" unique_id=402401404]
-transform = Transform3D(0.0008814885, 0.008820879, 0.9999607, 0.099437766, 0.9950043, -0.008864814, -0.9950434, 0.09944167, -4.3709672e-08, 0, 0.017660057, 0)
+transform = Transform3D(-0.019749027, 0.13163371, 0.9911017, -0.14704905, 0.98013216, -0.13310695, -0.988932, -0.1483693, -4.332243e-08, 0, -0.09940587, 0)
 material_overlay = ExtResource("2_ymx7t")
 surface_material_override/0 = SubResource("StandardMaterial3D_btqws")
 script = ExtResource("3_l3k5h")
