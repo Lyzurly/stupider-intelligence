@@ -49,20 +49,26 @@ func _my_type() -> LEVEL_TYPES:
 	return LEVEL_TYPES.CINEMATIC
 
 func switch(to:CINEMATICS) -> void:
-	if _current == to:
+	if get_current() == to:
 		return
+	set_current(to)
 	_load_level(
 		_data[to][LEVEL_CONTENT.SCENE],
 		_data[to][LEVEL_CONTENT.ENVIRONMENT],
 	)
-	_set_current(to)
-	
+
+func get_data() -> Dictionary[CINEMATICS,Dictionary]:
+	return _data
+
 func get_blackout_speed() -> float:
 	return _BLACKOUT_FADE_SPEED
 func is_blackedout() -> bool:
 	return _blackout_ultimate.modulate.a > 0.
 	
-func ultimate_blackout(indeed:bool) -> void:
+func instant_blackout(show_blackout:bool) -> void:
+	_blackout_ultimate.modulate.a = 1. if show_blackout else 0.
+	
+func ultimate_blackout(indeed:bool,increase_speed_by_factor:float=1.) -> void:
 	if _blacking_out:
 		Log.pr("already blacking out, new",indeed,"request denied")
 		
@@ -82,11 +88,14 @@ func ultimate_blackout(indeed:bool) -> void:
 		if not tween.finished.is_connected(_on_blackout_finished):
 			tween.finished.connect(_on_blackout_finished,CONNECT_ONE_SHOT)
 	
+	var blackout_speed: float = _BLACKOUT_FADE_SPEED * increase_speed_by_factor
+	Log.pr("Cinematic blackout speed:",blackout_speed)
+	
 	tween.tween_property(
 		_blackout_ultimate,
 		"modulate:a",
 		target_alpha,
-		_BLACKOUT_FADE_SPEED
+		blackout_speed
 		).set_ease(tween_ease)
 
 func _on_blackout_finished() -> void:
@@ -98,7 +107,7 @@ func get_skip_label() -> Label:
 func get_current() -> CINEMATICS:
 	return _current
 
-func _set_current(to:CINEMATICS) -> void:
+func set_current(to:CINEMATICS) -> void:
 	_current = to
 	
 func get_skip_desirability() -> bool:

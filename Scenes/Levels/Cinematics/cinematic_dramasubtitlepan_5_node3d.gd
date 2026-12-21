@@ -13,6 +13,8 @@ func _my_top_subtitle_text() -> String:
 func _my_bottom_subtitle_text() -> String:
 	return "that we have accomplished..."
 
-func _on_cinematic_end() -> void:
-	Manage_Overworld.ref.try_switch(
-		Manage_Overworld.ref.OVERWORLDS.OW1)
+func _next_cinematic() -> Manage_Cinematics.CINEMATICS:
+	return Manage_Cinematics.CINEMATICS.NONE
+
+func _on_cinematic_instance_end() -> void:
+	pass

@@ -25,7 +25,9 @@ enum ROW_SCENES {
 	NONE,
 	HIDDEN,
 	GENERIC,
+	GAME_TITLE,
 	NEW_OR_LOAD_GAME,
+	PROMO_LINKS,
 	CREATE_PARTY_TITLE,
 	CREATE_PARTY_ROW1,
 	CREATE_PARTY_ROW2,
@@ -34,7 +36,9 @@ enum ROW_SCENES {
 	}
 
 const _ROW_SCENE_GENERIC: PackedScene = preload("uid://g61yy80letg6")
+const _ROW_SCENE_GAME_TITLE: PackedScene = preload("uid://dhx1qxrs00be4")
 const _ROW_SCENE_NEW_OR_LOAD_GAME: PackedScene = preload("uid://dl2uv1stbq2ss")
+const _ROW_SCENE_PROMO_LINKS: PackedScene = preload("uid://bi567i7nr4pns")
 const _ROW_SCENE_CREATE_PARTY_TITLE: PackedScene = preload("uid://cdkpycrb43jjr")
 const _ROW_SCENE_CREATE_PARTY_ROW1: PackedScene = preload("uid://datdbl873yss3")
 const _ROW_SCENE_CREATE_PARTY_ROW2: PackedScene = preload("uid://bgoigumxme0pk")
@@ -44,6 +48,8 @@ const _ROW_SCENE_DIALOGUE: PackedScene = preload("uid://bli5it2n6g023")
 @onready var _canvas_layer: CanvasLayer = %Menus_CanvasLayer
 
 @onready var _bg_container: PanelContainer = %BG_PanelContainer
+@onready var _bg_menu_cine_overlay_container: PanelContainer = %BG_MenuCineOverlay_PanelContainer
+
 @onready var _main_container: PanelContainer = %Main_PanelContainer
 @onready var _row1_container: PanelContainer = %Row1_PanelContainer
 @onready var _row2_container: PanelContainer = %Row2_PanelContainer
@@ -53,7 +59,9 @@ const _ROW_SCENE_DIALOGUE: PackedScene = preload("uid://bli5it2n6g023")
 var _row_scene_data: Dictionary[ROW_SCENES,PackedScene] = {
 	ROW_SCENES.NONE: null,
 	ROW_SCENES.GENERIC: _ROW_SCENE_GENERIC,
+	ROW_SCENES.GAME_TITLE: _ROW_SCENE_GAME_TITLE,
 	ROW_SCENES.NEW_OR_LOAD_GAME: _ROW_SCENE_NEW_OR_LOAD_GAME,
+	ROW_SCENES.PROMO_LINKS: _ROW_SCENE_PROMO_LINKS,
 	ROW_SCENES.CREATE_PARTY_TITLE: _ROW_SCENE_CREATE_PARTY_TITLE,
 	ROW_SCENES.CREATE_PARTY_ROW1: _ROW_SCENE_CREATE_PARTY_ROW1,
 	ROW_SCENES.CREATE_PARTY_ROW2: _ROW_SCENE_CREATE_PARTY_ROW2,
@@ -69,6 +77,10 @@ row1:ROW_SCENES=ROW_SCENES.NONE,
 row2:ROW_SCENES=ROW_SCENES.NONE,
 row3:ROW_SCENES=ROW_SCENES.NONE,
 row4:ROW_SCENES=ROW_SCENES.NONE,
+row1_bg:bool=true,
+row2_bg:bool=true,
+row3_bg:bool=true,
+row4_bg:bool=true,
 ) -> void:
 	destroy_menu()
 	_create_bg(bg)
@@ -83,6 +95,12 @@ row4:ROW_SCENES=ROW_SCENES.NONE,
 					_row_scene_data[row1])
 			_row1_container.add_child(row1_node)
 			_current_row_nodes.append(row1_node)
+			if row1_bg:
+				_row1_container.material = _MAZE_BG_SHADER
+				_row1_container.self_modulate.a = 1.
+			else:
+				_row1_container.material = null
+				_row1_container.self_modulate.a = 0.
 	
 	if not row2 == ROW_SCENES.NONE:
 		if row2 == ROW_SCENES.HIDDEN:
@@ -94,6 +112,13 @@ row4:ROW_SCENES=ROW_SCENES.NONE,
 					_row_scene_data[row2])
 			_row2_container.add_child(row2_node)
 			_current_row_nodes.append(row2_node)
+			if row2_bg:
+				_row2_container.material = _MAZE_BG_SHADER
+				_row2_container.self_modulate.a = 1.
+			else:
+				_row2_container.material = null
+				_row2_container.self_modulate.a = 0.
+				
 	
 	if not row3 == ROW_SCENES.NONE:
 		if row3 == ROW_SCENES.HIDDEN:
@@ -105,6 +130,12 @@ row4:ROW_SCENES=ROW_SCENES.NONE,
 					_row_scene_data[row3])
 			_row3_container.add_child(row3_node)
 			_current_row_nodes.append(row3_node)
+			if row3_bg:
+				_row3_container.material = _MAZE_BG_SHADER
+				_row3_container.self_modulate.a = 1.
+			else:
+				_row3_container.material = null
+				_row3_container.self_modulate.a = 0.
 	
 	if not row4 == ROW_SCENES.NONE:
 		if row4 == ROW_SCENES.HIDDEN:
@@ -116,6 +147,12 @@ row4:ROW_SCENES=ROW_SCENES.NONE,
 					_row_scene_data[row4])
 			_row4_container.add_child(row4_node)
 			_current_row_nodes.append(row4_node)
+			if row4_bg:
+				_row4_container.material = _MAZE_BG_SHADER
+				_row4_container.self_modulate.a = 1.
+			else:
+				_row4_container.material = null
+				_row4_container.self_modulate.a = 0.
 
 func _create_bg(which:BG_SCENES) -> void:
 	match which:
@@ -123,18 +160,22 @@ func _create_bg(which:BG_SCENES) -> void:
 			_main_container.material = null
 			_bg_container.visible = true
 			_main_container.self_modulate.a = 1.
+			_bg_menu_cine_overlay_container.visible = false
 		BG_SCENES.HIDDEN:
 			_main_container.material = null
 			_bg_container.visible = false
 			_main_container.self_modulate.a = 0.
+			_bg_menu_cine_overlay_container.visible = false
 		BG_SCENES.GENERIC:
 			_main_container.material = _MAZE_BG_SHADER
 			_main_container.self_modulate.a = 1.
 			_bg_container.visible = true
+			_bg_menu_cine_overlay_container.visible = false
 		BG_SCENES.CINEMATICS:
 			_main_container.material = null
 			_bg_container.visible = false
 			_main_container.self_modulate.a = 0.
+			_bg_menu_cine_overlay_container.visible = true
 			#Manage_Cinematics.ref.
 
 func row_visibility(

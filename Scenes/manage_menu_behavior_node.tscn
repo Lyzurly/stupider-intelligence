@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://dc1njv2p8ogdb" path="res://Shaders/tilebg.gdshader" id="2_7xsij"]
 [ext_resource type="Theme" uid="uid://l13dd6ib2ywk" path="res://UI/Themes/menu_theme.tres" id="2_egtmc"]
 [ext_resource type="Material" uid="uid://8f64jro13hwe" path="res://Shaders/mazebg_1.tres" id="3_eyguf"]
+[ext_resource type="StyleBox" uid="uid://c1bvf344gmn73" path="res://Materials/menu_cinematic_background_overlay.tres" id="3_kk176"]
 [ext_resource type="StyleBox" uid="uid://dlm44dld6jpn6" path="res://UI/Themes/menu_panelcontainer.tres" id="3_xjlht"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_75wpg"]
@@ -22,6 +23,7 @@ script = ExtResource("1_xeffc")
 
 [node name="Menus_CanvasLayer" type="CanvasLayer" parent="." unique_id=1440562583]
 unique_name_in_owner = true
+layer = 10
 
 [node name="BG_PanelContainer" type="PanelContainer" parent="Menus_CanvasLayer" unique_id=1445088926]
 unique_name_in_owner = true
@@ -31,6 +33,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="BG_MenuCineOverlay_PanelContainer" type="PanelContainer" parent="Menus_CanvasLayer" unique_id=871045742]
+unique_name_in_owner = true
+visible = false
+z_index = -133
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("3_kk176")
 
 [node name="MarginContainer" type="MarginContainer" parent="Menus_CanvasLayer" unique_id=24002072]
 anchors_preset = 15

@@ -56,10 +56,6 @@ player_brain_light_color:Color,
 	#################################################
 	#endregion --------------------------------------
 	
-	_current_level = new_level
-	add_child(new_level)
-	new_level.add_environment(new_enviro)
-	
 	
 	#region Level-loaded actions =======================
 	match type:
@@ -71,7 +67,11 @@ player_brain_light_color:Color,
 				return
 				
 			var cinematic: Cinematic = new_level as Cinematic
-			cinematic.start()
+			
+			if type == Manage_Level.LEVEL_TYPES.MENU_CINEMATIC:
+				cinematic.start_in_menu_when_ready()
+			else:
+				cinematic.start_when_ready(true)
 			
 		Manage_Level.LEVEL_TYPES.OVERWORLD:
 			pass
@@ -80,6 +80,10 @@ player_brain_light_color:Color,
 		Manage_Level.LEVEL_TYPES.BATTLE_SCENE:
 			pass
 		#endregion --------------------------------------
+	
+	_current_level = new_level
+	add_child(new_level)
+	new_level.add_environment(new_enviro)
 
 func destroy_level() -> void:
 	if not _current_level:

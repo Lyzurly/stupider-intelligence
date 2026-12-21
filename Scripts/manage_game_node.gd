@@ -15,6 +15,12 @@ enum STATES{
 	}
 	
 func _ready() -> void:
+	_ready_connections()
+
+func _ready_connections() -> void:
+	Managers.ref.managers_ready.connect(_on_managers_ready)
+	
+func _on_managers_ready() -> void:
 	Manage_Menus.ref.change_state(Manage_Menus.STATES.MAIN)
 
 func is_state(which:STATES) -> bool:
@@ -153,6 +159,7 @@ func _on_previously_cinematic() -> void:
 	if Manage_Cinematics.ref.is_blackedout():
 		Manage_Cinematics.ref.ultimate_blackout(false)
 	Manage_Cinematics.ref.reset_skip_desirability()
+	Manage_Cinematics.ref.set_current(Manage_Cinematics.CINEMATICS.NONE)
 	
 func _check_walking() -> bool:
 	return true

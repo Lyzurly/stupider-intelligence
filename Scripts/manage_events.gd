@@ -15,6 +15,9 @@ var _data: Dictionary[EVENTS,bool] = {
 	EVENTS.OW1_TALKED_TO_MANAGER:false
 }
 
+func _ready() -> void:
+	print("Events manager is ready!")
+
 func is_event_completed(which:EVENTS) -> bool:
 	return _data[which]
 func event_completed(which:EVENTS) -> void:

@@ -12,6 +12,7 @@ var _previous_hovered: Action_Area
 
 func _ready() -> void:
 	_ready_connections()
+	print("Action Areas manager is ready!")
 
 func _ready_connections() -> void:
 	Manage_Cursor.ref.hoverable_unhovered.connect(_on_hoverable_unhovered)

@@ -20,9 +20,15 @@ func _my_top_subtitle_text() -> String:
 func _my_bottom_subtitle_text() -> String:
 	return "the chatbots seemed harmless..."
 
-func _on_cinematic_end() -> void:
-	Manage_Cinematics.ref.switch(
-		Manage_Cinematics.CINEMATICS.CINEMATIC_5)
+func _next_cinematic() -> Manage_Cinematics.CINEMATICS:
+	if _is_in_menu():
+		return Manage_Cinematics.CINEMATICS.CINEMATIC_1
+	else:
+		return Manage_Cinematics.CINEMATICS.CINEMATIC_5
+
+func _on_cinematic_instance_end() -> void:
+	pass
+
 		
 func _on_alarm_timeout() -> void:
 	if _alarm_on: #Alarm is off

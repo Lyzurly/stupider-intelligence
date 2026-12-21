@@ -17,7 +17,7 @@ enum STATES{
 	}
 	
 func _ready() -> void:
-	pass
+	print("Battle manager is ready!")
 	
 func is_state(which:STATES) -> bool:
 	return which == _state

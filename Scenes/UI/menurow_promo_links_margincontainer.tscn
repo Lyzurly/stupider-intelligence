@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://bi567i7nr4pns"]
+
+[ext_resource type="Theme" uid="uid://l13dd6ib2ywk" path="res://UI/Themes/menu_theme.tres" id="1_cktfc"]
+[ext_resource type="Script" uid="uid://cb8d6iel2uwts" path="res://Scripts/menurow_promo_links_margincontainer.gd" id="2_cktfc"]
+[ext_resource type="PackedScene" uid="uid://dm50xlyho7nsb" path="res://Scenes/ui_menus_box_margincontainer.tscn" id="3_e23h5"]
+[ext_resource type="Script" uid="uid://dguas1flu7cf5" path="res://Scripts/button_menus1_margincontainer.gd" id="4_xp8xx"]
+[ext_resource type="Material" uid="uid://8f64jro13hwe" path="res://Shaders/mazebg_1.tres" id="5_6fmro"]
+[ext_resource type="Material" uid="uid://brtl07tn2iseb" path="res://Shaders/vhs_glitch.tres" id="6_r3t6m"]
+[ext_resource type="Shader" uid="uid://bryifi7o3v5pd" path="res://Shaders/glitch2.gdshader" id="7_npfvj"]
+[ext_resource type="FontFile" uid="uid://c8um24rpckwq8" path="res://UI/Fonts/Sixtyfour[BLED,SCAN].ttf" id="8_xlgd6"]
+[ext_resource type="Texture2D" uid="uid://diasj7c4oy4o5" path="res://Images/Promo/steam-textless-white.png" id="9_gvrqh"]
+[ext_resource type="Texture2D" uid="uid://lp4q7u1h0xub" path="res://Images/Promo/itchio-textless-white.svg" id="10_l840r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4jl3f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6f4p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ygvsi"]
+shader = ExtResource("7_npfvj")
+shader_parameter/pixel_size = 3.0
+shader_parameter/vhs_intensity = 3.0
+shader_parameter/opacity = 0.5
+shader_parameter/double_vision_split = 0.01
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yg3km"]
+
+[sub_resource type="FontVariation" id="FontVariation_yg3km"]
+base_font = ExtResource("8_xlgd6")
+variation_embolden = 0.09
+variation_transform = Transform2D(0.81, -0.01, -0.04, 0.925, 0, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nw3th"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=363838259]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme = ExtResource("1_cktfc")
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_right = 25
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1246428015]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_4jl3f")
+
+[node name="MenuRow_PromoLogos_HSplitContainer" type="HSplitContainer" parent="PanelContainer" unique_id=417826448]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_cktfc")
+theme_override_constants/separation = 37
+dragging_enabled = false
+dragger_visibility = 1
+script = ExtResource("2_cktfc")
+
+[node name="MenuBox_Info" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer" unique_id=1537765737 instance=ExtResource("3_e23h5")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuBox_Info" index="0" unique_id=1201823463]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_q6f4p")
+
+[node name="Label" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuBox_Info/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(1537765737, 110614071) index="0" unique_id=433706068]
+visible = false
+text = "Load Game"
+
+[node name="Button_MarginContainer2" type="MarginContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuBox_Info" unique_id=1645960833]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("4_xp8xx")
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuBox_Info/Button_MarginContainer2" unique_id=467528351]
+material = ExtResource("5_6fmro")
+layout_mode = 2
+theme_type_variation = &"PanelContainer_Menus1"
+
+[node name="LoadGame_Button" type="Button" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuBox_Info/Button_MarginContainer2/PanelContainer" unique_id=1063743066]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Button_Menus1"
+text = "Load Game"
+
+[node name="MenuButtons_MarginContainer" type="MarginContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer" unique_id=57103703]
+layout_mode = 2
+
+[node name="VSplitContainer" type="VSplitContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer" unique_id=924829395]
+layout_mode = 2
+split_offsets = PackedInt32Array(260)
+dragger_visibility = 2
+split_offset = 260
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer" unique_id=1361709044]
+z_index = 2
+material = ExtResource("6_r3t6m")
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MenuButtons_Inner_MarginContainer" type="MarginContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2" unique_id=2076541922]
+layout_mode = 2
+theme_override_constants/margin_left = 17
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 17
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer" unique_id=352503548]
+layout_mode = 2
+
+[node name="Buttons_HBoxContainer" type="HBoxContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer" unique_id=110757921]
+layout_mode = 2
+theme_override_constants/separation = 68
+alignment = 2
+
+[node name="MenuBox_Title" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer" unique_id=840516488 instance=ExtResource("3_e23h5")]
+material = SubResource("ShaderMaterial_ygvsi")
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Title" index="0" unique_id=1201823463]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_q6f4p")
+
+[node name="Label" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Title/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(840516488, 110614071) index="0" unique_id=433706068]
+visible = false
+text = "New Game"
+
+[node name="Button_MarginContainer" type="MarginContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Title" unique_id=644868340]
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("4_xp8xx")
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Title/Button_MarginContainer" unique_id=1669121304]
+z_index = -10
+layout_mode = 2
+theme_type_variation = &"PanelContainer_Menus1"
+theme_override_styles/panel = SubResource("StyleBoxEmpty_yg3km")
+
+[node name="Steam_Button" type="Button" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Title/Button_MarginContainer/PanelContainer" unique_id=663188042]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Button_Menus1"
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+icon = ExtResource("9_gvrqh")
+alignment = 0
+icon_alignment = 1
+expand_icon = true
+
+[node name="Shadow_Label" type="Label" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Title/Button_MarginContainer/PanelContainer/Steam_Button" unique_id=941756903]
+visible = false
+z_index = -1
+layout_mode = 0
+offset_top = 7.0
+offset_right = 544.0
+offset_bottom = 63.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(11.105, 8.24)
+theme_override_colors/font_color = Color(0.12156863, 0.02745098, 0.05882353, 0.5176471)
+theme_override_fonts/font = SubResource("FontVariation_yg3km")
+theme_override_font_sizes/font_size = 56
+
+[node name="MenuBox_Info" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer" unique_id=892445809 instance=ExtResource("3_e23h5")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Info" index="0" unique_id=1201823463]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_q6f4p")
+
+[node name="Label" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Info/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(892445809, 110614071) index="0" unique_id=433706068]
+visible = false
+text = "Load Game"
+
+[node name="Button_MarginContainer2" type="MarginContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Info" unique_id=2103214532]
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("4_xp8xx")
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Info/Button_MarginContainer2" unique_id=1735126428]
+z_index = -10
+layout_mode = 2
+theme_type_variation = &"PanelContainer_Menus1"
+theme_override_styles/panel = SubResource("StyleBoxEmpty_nw3th")
+
+[node name="itchio_Button" type="Button" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Info/Button_MarginContainer2/PanelContainer" unique_id=468259369]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(5, 77)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Button_Menus1"
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+icon = ExtResource("10_l840r")
+alignment = 0
+icon_alignment = 1
+expand_icon = true
+
+[node name="Shadow_Label" type="Label" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Info/Button_MarginContainer2/PanelContainer/itchio_Button" unique_id=2028088351]
+visible = false
+z_index = -1
+layout_mode = 0
+offset_top = 7.0
+offset_right = 544.0
+offset_bottom = 63.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(11.105, 8.24)
+theme_override_colors/font_color = Color(0.12156863, 0.02745098, 0.05882353, 0.5176471)
+theme_override_fonts/font = SubResource("FontVariation_yg3km")
+theme_override_font_sizes/font_size = 56
+text = "Load Game"
+
+[editable path="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuBox_Info"]
+[editable path="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Title"]
+[editable path="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Info"]

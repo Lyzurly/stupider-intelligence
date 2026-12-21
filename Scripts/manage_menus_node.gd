@@ -150,15 +150,18 @@ func _check_main() -> bool:
 func _before_main() -> void:
 	Manage_MenuBehavior.ref.create_new_menu(
 		Manage_MenuBehavior.BG_SCENES.CINEMATICS,
-		Manage_MenuBehavior.ROW_SCENES.HIDDEN,
+		Manage_MenuBehavior.ROW_SCENES.GAME_TITLE,
 		Manage_MenuBehavior.ROW_SCENES.NEW_OR_LOAD_GAME,
 		Manage_MenuBehavior.ROW_SCENES.HIDDEN,
-		Manage_MenuBehavior.ROW_SCENES.HIDDEN)
+		Manage_MenuBehavior.ROW_SCENES.PROMO_LINKS,
+		false,false,false,false
+		)
 	Manage_MenuBehavior.ref.show_if_needed()
 func _after_main() -> void:
-	pass
+	Manage_Menu_Cinematics.ref.switch(Manage_Cinematics.CINEMATICS.CINEMATIC_1)
+	Level_Container.ref.show_if_needed()
 func _on_previously_main() -> void:
-	pass
+	Manage_Menu_Cinematics.ref.set_current(Manage_Cinematics.CINEMATICS.NONE)
 
 func _check_create_party() -> bool:
 	return true
@@ -171,7 +174,8 @@ func _before_create_party() -> void:
 		Manage_MenuBehavior.ROW_SCENES.CREATE_PARTY_TITLE,
 		Manage_MenuBehavior.ROW_SCENES.CREATE_PARTY_ROW1,
 		Manage_MenuBehavior.ROW_SCENES.CREATE_PARTY_ROW2,
-		Manage_MenuBehavior.ROW_SCENES.CREATE_PARTY_SUBMIT)
+		Manage_MenuBehavior.ROW_SCENES.CREATE_PARTY_SUBMIT
+		)
 	Manage_MenuBehavior.ref.show_if_needed()
 func _after_create_party() -> void:
 	pass

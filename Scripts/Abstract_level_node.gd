@@ -29,7 +29,9 @@ player_main_spot_color:Color=Color(),
 player_brain_light_color:Color=Color(),
 ) -> void:
 	var approved: bool = false
-	match _my_type():
+	var type: Manage_Level.LEVEL_TYPES = _my_type()
+	
+	match type:
 		LEVEL_TYPES.MENU_CINEMATIC:
 			approved = Manage_Menus.ref.is_state(Manage_Menus.STATES.MAIN)
 		LEVEL_TYPES.CINEMATIC:
@@ -46,12 +48,12 @@ player_brain_light_color:Color=Color(),
 		"WHOA WHOA WHOA you are tryna to instantiate a level (" \
 			+ str(level_scene) \
 			+ ") BEFORE having switched to the state that corresponds to that levels' type (" \
-			+ LEVEL_TYPES.find_key(_my_type()) \
+			+ LEVEL_TYPES.find_key(type) \
 			+ ") Trust me, you don't wanna do that."
 		)
 		
 	Level_Container.ref.load_level(
-		_my_type(),
+		type,
 		level_scene,enviro_scene,
 		player_main_spot_color,
 		player_brain_light_color)

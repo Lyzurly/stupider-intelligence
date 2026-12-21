@@ -1,6 +1,7 @@
 @abstract class_name Cinematic_DramaSubtitlePan extends Cinematic
 
 const _DEFAULT_LENGTH: float = 12.
+const _MENU_LENGTH_FACTOR: float = 2.
 const _BEGINNING_OF_END_DESCALAR: float = .45
 const _BLACKOUT_START_DESCALAR: float = .3
 
@@ -8,6 +9,7 @@ const _SUBTITLE_OFFSET_OFFSET: float = 400
 const _SUBTITLE_FADE_IN_SPEED: float = 2.
 
 var _overall_length: float = _DEFAULT_LENGTH
+var _menu_length_offset : float = 0.
 var _beginning_of_end_length: float = _DEFAULT_LENGTH * .45
 var _beginning_of_end_time: float
 var _blackout_start_time: float
@@ -22,8 +24,13 @@ var _blackout_start_time: float
 @abstract func _my_length() -> float
 @abstract func _my_top_subtitle_text() -> String
 @abstract func _my_bottom_subtitle_text() -> String
-@abstract func _on_cinematic_end() -> void
+@abstract func _next_cinematic() -> Manage_Cinematics.CINEMATICS
+@abstract func _on_cinematic_instance_end() -> void
 @abstract func _ready_instance() -> void
+
+var _queued:bool = false
+var _skipping_allowed: bool = true
+var _in_menu:bool = false
 
 func _ready() -> void:
 	_ready_skip()
@@ -31,8 +38,15 @@ func _ready() -> void:
 	_ready_subtitles()
 	_ready_timers()
 	_ready_instance()
+	_ready_if_queued()
+
+func _ready_if_queued() -> void:
+	if _queued:
+		_start()
 	
 func _ready_skip() -> void:
+	if _is_in_menu():
+		return
 	if Manage_Cinematics.ref.get_skip_desirability():
 		_on_skip_confirmed()
 
@@ -47,6 +61,8 @@ func _ready_connections() -> void:
 	
 
 func _ready_subtitles() -> void:
+	_subtitle_top.visible = not _is_in_menu()
+	_subtitle_bottom.visible = not _is_in_menu()
 	_subtitle_top.modulate.a = 0.
 	_subtitle_bottom.modulate.a = 0.
 	
@@ -56,11 +72,16 @@ func _ready_timers(init:bool=true) -> void:
 		_timer_beginning_of_end.stop()
 		_timer_blackout_start.stop()
 		return
+	
 		
 	if _my_length() < 0:
-		_overall_length = _DEFAULT_LENGTH
+		if _in_menu:
+			_menu_length_offset = _DEFAULT_LENGTH * _MENU_LENGTH_FACTOR
+		_overall_length = _DEFAULT_LENGTH + _menu_length_offset
 	else:
-		_overall_length = _my_length()
+		if _in_menu:
+			_menu_length_offset = _my_length() * _MENU_LENGTH_FACTOR
+		_overall_length = _my_length() + _menu_length_offset
 	
 	_beginning_of_end_length = _overall_length * _BEGINNING_OF_END_DESCALAR
 	_beginning_of_end_time = _overall_length - _beginning_of_end_length
@@ -94,17 +115,36 @@ func _on_skip_cancelled() -> void:
 	
 func _on_blackout_skip_timeout() -> void:
 	_stop(true)
-	
 
-func start() -> void:
-	if Manage_Cinematics.ref.get_skip_desirability():
-		return
+func start_when_ready(allow_skipping:bool=true) -> void:
+	_skipping_allowed = allow_skipping
+	_queued = true
+
+func start_in_menu_when_ready() -> void:
+	_skipping_allowed = false
+	_in_menu = true
+	_queued = true
+	
+func _is_in_menu() -> bool:
+	return _in_menu
+
+func _start() -> void:
+	if _skipping_allowed:
+		if Manage_Cinematics.ref.get_skip_desirability():
+			return
 	Camera_Cinematic.ref.dramatic_pan(false)
-	Manage_Cinematics.ref.ultimate_blackout(false)
+	if _in_menu:
+		if Manage_Menu_Cinematics.ref.get_previous() == Manage_Cinematics.CINEMATICS.NONE:
+			Log.pr("Instant blackout happening coz last cinematic was none") 
+			Manage_Cinematics.ref.instant_blackout(false)
+		else:
+			Manage_Cinematics.ref.ultimate_blackout(false,_MENU_LENGTH_FACTOR + 1.)
+	else:
+		Manage_Cinematics.ref.ultimate_blackout(false)
 	_canvas_layer.visible = true
 	_dramatic_subtitle_movement()
 	_subtitle_visibility(true)
-	Camera_Cinematic.ref.dramatic_pan(true,_overall_length)
+	Camera_Cinematic.ref.dramatic_pan(true,_overall_length + _menu_length_offset)
 	_subtitle_top.text = _my_top_subtitle_text()
 	_subtitle_bottom.text = _my_bottom_subtitle_text()
 	_timer_overall_length.start(1)
@@ -164,6 +204,21 @@ func _stop(is_skip:bool = false) -> void:
 		_on_skip()
 	else:
 		_on_cinematic_end()
+		
+func _on_cinematic_end() -> void:
+	var next: Manage_Cinematics.CINEMATICS = _next_cinematic()
+	if next == Manage_Cinematics.CINEMATICS.NONE:
+		if _is_in_menu():
+			Manage_Menu_Cinematics.ref.switch(Manage_Cinematics.CINEMATICS.CINEMATIC_1)
+		else:
+			Manage_Overworld.ref.try_switch(Manage_Overworld.ref.OVERWORLDS.OW1)
+	else:
+		if _is_in_menu():
+			Manage_Menu_Cinematics.ref.switch(next)
+		else:
+			Manage_Cinematics.ref.switch(next)
+
+	_on_cinematic_instance_end()
 	
 func _on_skip() -> void:
 	Manage_Overworld.ref.try_switch(
@@ -180,4 +235,7 @@ func _on_beginning_of_end_timeout() -> void:
 	_subtitle_visibility(false)
 
 func _on_blackout_start_timeout() -> void:
-	Manage_Cinematics.ref.ultimate_blackout(true)
+	if _in_menu:
+		Manage_Cinematics.ref.ultimate_blackout(true,_MENU_LENGTH_FACTOR + 1.)
+	else:
+		Manage_Cinematics.ref.ultimate_blackout(true)
