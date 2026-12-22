@@ -16,15 +16,11 @@
 						- Random segments only appear on failed chatbot uses
 						- Basically maze gets harder if you fail to vibecode effectively
 			- It may succeed, solving an entire section automatically
-				- The downside is that the Player won't "unlock" that section
-					- Oh yeah so "unlocking" is an idea too.
-						- Maze segments are hidden at first; discovery is done by exploration;
-						full maze reveals when complete
-						- This permanently unlocks that segment so it doesn't have to be explored in the future
-							- You "learned" it
-							- You still have to navigate it but you can see the path forward
-					- The section is only unlocked during the current battle, since a separate battle is considered "outside the context window"
+				- Bugs fixed by the chatbot aren't learned for next time
+				- ??
 			- Whether the gamble fails or succeeds, the Character who uses the chatbot will begin to Cognitively Atrophy.
+				- Not using the chatbot and using an ability levels it, reducing the amount of fatigue it uses (to a certain point)
+					- But using the chatbot effectively delevels abilities, until they are basically unusuable (ie so much fatigue gained by using the ability)
 				- Cognitive Atrophy can only be healed by not using the chatbot for twice as many battles as its been used for.
 					- ie, a Character who used it once will need to not use it in 2 battles.
 						A character who used it twice will need to not use it in 4 battles.

@@ -38,22 +38,8 @@ func _ready_connections() -> void:
 	Manage_Action_Areas.ref.action_area_hovered.connect(_on_action_area_hovered)
 	Manage_Abilities.ref.end_turn.connect(_on_end_turn)
 
-func _on_action_area_hovered(which:Action_Area) -> void:
-	if not get_held_placeable():
-		return
-	if not get_held_placeable().is_placed():
-		if _held_icons.visible:
-			return
-		else:
-			pass
-			#held_icons_visibility(true,which)
-		return
-	if get_held_placeable().is_hover_ready():
-		return
-	if which.get_placeable():
-		held_icons_visibility(false,which)
-		return
-	get_held_placeable().set_hover_readiness(true)
+func _on_action_area_hovered(_which:Action_Area) -> void:
+	pass
 	
 func get_held_placeable() -> Placeable_MazeIcon:
 	return _current_placeable_icon

@@ -5,6 +5,7 @@ var _is_placeable: bool = true
 var _is_pre_placed: bool = false
 var _is_placed: bool = false
 var _hover_ready:bool = false
+var _interact_ready:bool = false
 
 func _ready_subsubclass() -> void:
 	_make_visible(false)
@@ -25,6 +26,9 @@ func _on_subclass_hovered(indeed:bool) -> void:
 func set_hover_readiness(indeed:bool) -> void:
 	if indeed: _hover_ready = true
 	else: _hover_ready = false
+func _set_interact_readiness(indeed:bool) -> void:
+	if indeed: _interact_ready = true
+	else: _interact_ready = false
 
 func place_me(indeed:bool) -> void:
 	if is_placed():
@@ -71,6 +75,7 @@ func place_me(indeed:bool) -> void:
 			Manage_Cursor.ref.lock(false,get_as_node())
 			Manage_Abilities.ref.get_current_manager().update_limit(-1)
 			Manage_MazeActionIcons.ref.interactable_icon_on_stamp(self)
+			set_hover_readiness(true)
 		else: ## Action2
 			print(name," is pre-placed; Un-Pre-Placing!")
 			_is_pre_placed = false
@@ -94,7 +99,7 @@ func place_me(indeed:bool) -> void:
 			pass
 			#Manage_Ability_ProgramPath.ref.remove_arrow()
 
-func lock_use(indeed:bool) -> void:
+func lock_and_hide_currently_held_placeable(indeed:bool) -> void:
 	if indeed:
 		_is_placeable = false
 		visible = false

@@ -46,7 +46,7 @@ func get_my_area() -> Area2D:
 	
 func get_my_direction() -> ActionPawn.DIRECTIONS:
 	return _my_direction
-	
+
 func _physics_process_instance(_delta: float) -> void:
 	_physics_process_check_fatigued()
 	_physics_process_track_direction()
@@ -60,7 +60,6 @@ func _physics_process_check_fatigued() -> void:
 		fatigue = Battle_Maze_Container_Opponent.ref.get_my_fatigue_node()
 	if fatigue.does_overlap(get_as_node().global_position):
 		pass
-	
 
 func _physics_process_set_readiness() -> void:
 	if Manage_Ability_ProgramPath.ref.get_current_arrow() == self \
@@ -151,7 +150,10 @@ func _on_end_turn() -> void:
 		false,self)
 	queue_free()
 
+## Whether or not we can interact with a placed arrow, and if so, how do we know its interactable?
 func _on_instance_hovered(indeed:bool) -> void:
+	if Manage_Ability_ProgramPath.ref.get_current_arrow().is_pre_placed():
+		return
 	if not is_placed():
 		return
 	if not _hover_ready:
@@ -162,10 +164,6 @@ func _on_instance_hovered(indeed:bool) -> void:
 	#TODO: NOTE that this is going to be a future skill upgrade
 	#NOTE: Being in preplacing could be more clear somehow! Maybe actual words esp at the bottom in the gameplay menu instead of arrow count for a sec?
 	
-	if indeed:
-		Manage_Ability_ProgramPath.ref.get_current_arrow().lock_use(true)
-	else:
-		Manage_Ability_ProgramPath.ref.get_current_arrow().lock_use(true)
-	
+	_set_interact_readiness(indeed)
 	Manage_MazeActionIcons.ref.zoom_hover(
-		true,self)
+			indeed,self)
