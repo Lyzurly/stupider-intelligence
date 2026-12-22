@@ -50,7 +50,7 @@ size = Vector2(2, 0.5)
 [node name="brain1" parent="." unique_id=1980096064 instance=ExtResource("1_t2fhy")]
 
 [node name="Brain_3_base-n-bottom-n-stem1_002" parent="brain1" index="2" unique_id=421289553]
-transform = Transform3D(-0.011437945, -0.18916571, 0.9818786, 0.05926104, 0.9800886, 0.1895112, -0.998177, 0.06035476, -4.2919275e-08, 0, -0.05757247, 0)
+transform = Transform3D(-0.015194173, -0.0828659, 0.9964449, 0.1797102, 0.9801054, 0.08424738, -0.9836022, 0.18035136, -4.355599e-08, 0, -0.07647929, 0)
 material_overlay = ExtResource("2_ymx7t")
 surface_material_override/0 = SubResource("StandardMaterial3D_btqws")
 script = ExtResource("3_l3k5h")

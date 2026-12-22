@@ -102,6 +102,10 @@ func _input(event: InputEvent) -> void:
 		elif Manage_Game.ref.is_state(Manage_Game.STATES.BATTLE):
 			if _can_place_arrow():
 				_place_arrow(true)
+			elif _can_interact_with_an_arrow():
+				_interact_with_arrow(true)
+			elif _can_uninteract_with_arrow():
+				_interact_with_arrow(false)
 			elif Manage_Ability_FightBug.ref.is_hovering_a_bug():
 				_fight_a_bug()
 		elif Manage_Walking.ref.is_state(Manage_Walking.STATES.CUTSCENE):
@@ -112,6 +116,8 @@ func _input(event: InputEvent) -> void:
 		if Manage_Game.ref.is_state(Manage_Game.STATES.BATTLE):
 			if _can_place_arrow():
 				_place_arrow(false)
+			elif _can_uninteract_with_arrow():
+				_interact_with_arrow(false)
 		
 	if Input.is_action_just_pressed("Skip") \
 	and Manage_Game.ref.is_state(Manage_Game.STATES.CINEMATIC) \
@@ -196,14 +202,55 @@ func _on_cutscene_end_delay_timeout(timer:Timer) -> void:
 #endregion --------------------------------
 
 #region Ability: Programming =======================
-func _can_place_arrow() -> bool:
-	if Manage_Ability_ProgramPath.ref.is_doing() \
+func _is_programming() -> bool:
+	var arrow: Programmed_Arrow = Manage_Ability_ProgramPath.ref.get_current_arrow()
+	if arrow \
+	and Manage_Ability_ProgramPath.ref.is_doing() \
 	and Manage_Ability_ProgramPath.ref.get_readiness() \
 	and _is_battle_gameplay():
-		Log.pr("can place arrow yes")
+		#Log.pr("INPUTARROW: is currently programming yes")
 		return true
-	Log.pr("can NOT place arrow no")
+	#Log.pr("INPUTARROW: is NOT currently programming no")
 	return false
+
+func _can_place_arrow() -> bool:
+	var held_arrow: Programmed_Arrow = Manage_Ability_ProgramPath.ref.get_current_arrow()
+	if _is_programming() and held_arrow.is_placeable() \
+	and not Manage_Maze_Interactables.ref.get_current_interactable():
+		#Log.pr("INPUTARROW: can place arrow yes")
+		return true
+	#Log.pr("INPUTARROW: can NOT place arrow no")
+	return false
+	
+func _can_interact_with_an_arrow() -> bool:
+	#Log.pr("INPUTARROW: Arrow interact intiated...")
+	var held_arrow: Programmed_Arrow = Manage_Ability_ProgramPath.ref.get_current_arrow()
+	var hovered_area: Action_Area = Manage_Action_Areas.ref.get_currently_hovered()
+	if not hovered_area:
+		return false
+	var hovered_arrow: Programmed_Arrow = hovered_area.get_placeable()
+	if not hovered_arrow:
+		return false
+	if _is_programming() and not held_arrow.is_placeable() and hovered_arrow.is_interact_ready():
+		#Log.pr("INPUTARROW: can interact with placed arrow yes")
+		return true
+	#Log.pr("INPUTARROW: can NOT interact with placed arrow no")
+	#Log.pr("INPUTARROW: Is interact ready?",hovered_arrow.is_interact_ready())
+	return false
+func _can_uninteract_with_arrow(is_action_2:bool=false) -> bool:
+	var hovered_arrow: Programmed_Arrow = Manage_Maze_Interactables.ref.get_current_interactable()
+	if not hovered_arrow:
+		return false
+	if _is_programming() and hovered_arrow.is_interacting():
+		if is_action_2 or not hovered_arrow.is_hovered():
+			return true
+	return false
+	
+
+func _interact_with_arrow(indeed:bool) -> void:
+	var arrow: Programmed_Arrow = \
+		Manage_Ability_ProgramPath.ref.get_current_arrow()
+	arrow.interact(indeed)
 	
 func _place_arrow(indeed:bool) -> void:
 	if not Manage_Cursor.ref.is_hover_state(

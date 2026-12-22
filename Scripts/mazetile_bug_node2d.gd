@@ -5,6 +5,8 @@ func _ready_subsubclass() -> void:
 	_ready_instance()
 func _on_subclass_hovered(indeed:bool) -> void:
 	_on_instance_hovered(indeed)
+func _on_subclass_interacted_with(indeed:bool) -> void:
+	_on_instance_interacted_with(indeed)
 #endregion ----------------------------------------------
 
 func _ready_instance() -> void:
@@ -28,3 +30,5 @@ func _on_instance_hovered(indeed:bool) -> void:
 		indeed,
 		Maze_Interactable_Animation.ANIMATIONS.hoverpulse)
 		
+func _on_instance_interacted_with(_indeed:bool) -> void:
+	pass

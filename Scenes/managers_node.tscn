@@ -171,6 +171,17 @@ script = ExtResource("25_kwimu")
 [node name="Manage_Maze_Interactables" type="Node" parent="." unique_id=664003950]
 script = ExtResource("20_feik5")
 
+[node name="InteractPopout_CanvasLayer" type="CanvasLayer" parent="Manage_Maze_Interactables" unique_id=42854857]
+unique_name_in_owner = true
+layer = 100
+
+[node name="IteractPopout_ItemList" type="ItemList" parent="Manage_Maze_Interactables/InteractPopout_CanvasLayer" unique_id=1213589490]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 200)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 40
+
 [node name="Manage_Events" type="Node" parent="." unique_id=1510515226]
 script = ExtResource("21_lkq5e")
 

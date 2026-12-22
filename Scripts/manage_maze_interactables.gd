@@ -2,23 +2,54 @@ class_name Manage_Maze_Interactables extends Node
 static var ref: Manage_Maze_Interactables
 func _init() -> void:
 	ref = self
+	
+const _BUG_SMALL: CompressedTexture2D = preload("uid://hy8kafyialon")
 
 enum LOGS {
 	BUGS,
 	ARROWS
 	}
+@onready var _popout_canvas: CanvasLayer = %InteractPopout_CanvasLayer
+@onready var _popout_list: ItemList = %IteractPopout_ItemList
+
 
 var _all_bugs: Array[Maze_Interactable] = []
 var _all_arrows: Array[Maze_Interactable] = []
 
 var _hovered_interactable: Maze_Interactable
+var _current_interactable: Maze_Interactable
 var _mouse_pos: Vector2  
 
 func _ready() -> void:
 	_ready_connections()
+	_ready_visibilities()
 
 func _ready_connections() -> void:
 	Manage_Battle.ref.battle_ended.connect(_on_battle_ended)
+
+func _ready_visibilities() -> void:
+	_popout_canvas.visible = false
+	
+func get_current_interactable() -> Maze_Interactable:
+	return _current_interactable
+func set_current_interactable(to:Maze_Interactable,indeed:bool) -> void:
+	if _current_interactable:
+		_current_interactable = null
+		open_interactable_popup(_current_interactable,false)
+	if indeed:
+		_current_interactable = to
+		open_interactable_popup(to,indeed)
+	
+func open_interactable_popup(on_what:Maze_Interactable,indeed:bool) -> void:
+	_popout_canvas.visible = indeed
+	var mouse_pos: Vector2 = _popout_list.get_global_mouse_position()
+	_popout_list.global_position = mouse_pos
+	if indeed:
+		if on_what is Programmed_Arrow:
+			_popout_list.add_item("Make a bug",_BUG_SMALL,true)
+			_popout_list.add_item("Cancel",null,true)
+	else:
+		_popout_list.clear()
 	
 func update_interactable_hover_state(of_type:LOGS) -> void:
 	var the_log: Array[Maze_Interactable] = get_log(of_type)

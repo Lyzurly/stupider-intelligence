@@ -152,7 +152,10 @@ func _on_end_turn() -> void:
 
 ## Whether or not we can interact with a placed arrow, and if so, how do we know its interactable?
 func _on_instance_hovered(indeed:bool) -> void:
-	if Manage_Ability_ProgramPath.ref.get_current_arrow().is_pre_placed():
+	var held_arrow:Programmed_Arrow = Manage_Ability_ProgramPath.ref.get_current_arrow()
+	if not held_arrow:
+		return
+	if held_arrow.is_pre_placed():
 		return
 	if not is_placed():
 		return
@@ -164,6 +167,12 @@ func _on_instance_hovered(indeed:bool) -> void:
 	#TODO: NOTE that this is going to be a future skill upgrade
 	#NOTE: Being in preplacing could be more clear somehow! Maybe actual words esp at the bottom in the gameplay menu instead of arrow count for a sec?
 	
+	var arrow: Programmed_Arrow = \
+		Manage_Ability_ProgramPath.ref.get_current_arrow()
+	arrow.lock_currently_held_placeable(indeed)
 	_set_interact_readiness(indeed)
 	Manage_MazeActionIcons.ref.zoom_hover(
 			indeed,self)
+		
+func _on_instance_interacted_with(indeed:bool) -> void:
+	Manage_Maze_Interactables.ref.set_current_interactable(self,indeed)

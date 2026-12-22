@@ -1,7 +1,7 @@
 @abstract class_name Placeable_MazeIcon extends Maze_Interactable
 ## Subclass of abstract [Maze_Interactable], which itself is a subclass of abstract [Maze_Object].
 
-var _is_placeable: bool = true
+var _placeable: bool = true
 var _is_pre_placed: bool = false
 var _is_placed: bool = false
 var _hover_ready:bool = false
@@ -12,6 +12,13 @@ func _ready_subsubclass() -> void:
 
 func is_hover_ready() -> bool:
 	return _hover_ready
+	
+#TODO: Consider making these exclusive states? Hover too idk?
+func is_interact_ready() -> bool:
+	return _interact_ready
+func is_placeable() -> bool:
+	return _placeable
+	
 func is_pre_placed() -> bool:
 	return _is_pre_placed
 func is_placed() -> bool:
@@ -23,10 +30,14 @@ func _on_subclass_hovered(indeed:bool) -> void:
 	#Log.pr(indeed, ": Hovering placed interactable ",self)
 	_on_instance_hovered(indeed)
 
+func _on_subclass_interacted_with(indeed:bool) -> void:
+	_on_instance_interacted_with(indeed)
+
 func set_hover_readiness(indeed:bool) -> void:
 	if indeed: _hover_ready = true
 	else: _hover_ready = false
 func _set_interact_readiness(indeed:bool) -> void:
+	Log.pr("Interact readiness of",self.name,"is",indeed,"!")
 	if indeed: _interact_ready = true
 	else: _interact_ready = false
 
@@ -34,7 +45,7 @@ func place_me(indeed:bool) -> void:
 	if is_placed():
 		return
 	print("Place initiated on ",self)
-	if not _is_placeable:
+	if not _placeable:
 		print("Place abandoned; Not placeable")
 		return
 	assert(
@@ -76,6 +87,7 @@ func place_me(indeed:bool) -> void:
 			Manage_Abilities.ref.get_current_manager().update_limit(-1)
 			Manage_MazeActionIcons.ref.interactable_icon_on_stamp(self)
 			set_hover_readiness(true)
+			_set_interact_readiness(true)
 		else: ## Action2
 			print(name," is pre-placed; Un-Pre-Placing!")
 			_is_pre_placed = false
@@ -99,13 +111,12 @@ func place_me(indeed:bool) -> void:
 			pass
 			#Manage_Ability_ProgramPath.ref.remove_arrow()
 
-func lock_and_hide_currently_held_placeable(indeed:bool) -> void:
+func lock_currently_held_placeable(indeed:bool) -> void:
+	#WARNING Hey lyz maybe don't handle hiding/showing here because the placeable will accidentally get hidden when rapidly clicked among interactable popouttery. Not saying it can't be fixed, but be ready to deal with that =p
 	if indeed:
-		_is_placeable = false
-		visible = false
+		_placeable = false
 	else:
-		_is_placeable = true
-		visible = true
+		_placeable = true
 		
 func _make_visible(indeed:bool) -> void:
 	if indeed:

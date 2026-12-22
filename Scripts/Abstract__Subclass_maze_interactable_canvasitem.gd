@@ -9,10 +9,13 @@
 @abstract func _my_size_sprite() -> Sprite2D
 @abstract func _on_subclass_hovered(indeed:bool) -> void
 @abstract func _on_instance_hovered(indeed:bool) -> void
+@abstract func _on_subclass_interacted_with(indeed:bool) -> void
+@abstract func _on_instance_interacted_with(indeed:bool) -> void
  
 @onready var _size_sprite: Sprite2D
 
 var _is_hovered: bool = false
+var _is_interacting: bool = false
  
 func _ready_subclass() -> void:
 	#_ready_debug()
@@ -57,6 +60,10 @@ func _on_hovered(indeed:bool) -> void:
 		return
 	#print(indeed, ": Hovering interactable ",self)
 	_on_subclass_hovered(indeed)
+	
+func interact(indeed:bool) -> void:
+	_is_interacting = indeed
+	_on_subclass_interacted_with(indeed)
 
 func get_sprite() -> Node2D:
 	return _my_sprite()
@@ -71,3 +78,5 @@ func set_as_hovered(indeed:bool) -> void:
 
 func is_hovered() -> bool:
 	return _is_hovered
+func is_interacting() -> bool:
+	return _is_interacting
