@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dl2uv1stbq2ss"]
 
 [ext_resource type="Theme" uid="uid://l13dd6ib2ywk" path="res://UI/Themes/menu_theme.tres" id="1_f5xwl"]
-[ext_resource type="Material" uid="uid://brtl07tn2iseb" path="res://Shaders/vhs_glitch.tres" id="2_f5xwl"]
 [ext_resource type="Script" uid="uid://b4mxclstnmux7" path="res://Scripts/menurow_new_or_load_game_margincontainer.gd" id="3_p10af"]
 [ext_resource type="PackedScene" uid="uid://dm50xlyho7nsb" path="res://Scenes/ui_menus_box_margincontainer.tscn" id="4_nx3b8"]
 [ext_resource type="Shader" uid="uid://bryifi7o3v5pd" path="res://Shaders/glitch2.gdshader" id="5_i4m5o"]
@@ -9,9 +8,19 @@
 [ext_resource type="Script" uid="uid://dguas1flu7cf5" path="res://Scripts/button_menus1_margincontainer.gd" id="6_xobiw"]
 [ext_resource type="FontFile" uid="uid://c8um24rpckwq8" path="res://UI/Fonts/Sixtyfour[BLED,SCAN].ttf" id="8_4jl3f"]
 
+[sub_resource type="Gradient" id="Gradient_4jl3f"]
+offsets = PackedFloat32Array(0.011299435, 1)
+colors = PackedColorArray(0.53, 0.34768, 0.07419999, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7emw5"]
+gradient = SubResource("Gradient_4jl3f")
+fill_from = Vector2(1, 0.11111111)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4jl3f"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6f4p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_shfay"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ygvsi"]
 shader = ExtResource("5_i4m5o")
@@ -22,12 +31,19 @@ shader_parameter/double_vision_split = 0.01
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yg3km"]
 
-[sub_resource type="FontVariation" id="FontVariation_yg3km"]
+[sub_resource type="FontVariation" id="FontVariation_g0ypl"]
 base_font = ExtResource("8_4jl3f")
 variation_embolden = 0.09
-variation_transform = Transform2D(0.81, -0.01, -0.04, 0.925, 0, 0)
+variation_transform = Transform2D(0.7, -0.03, -0.03, 1.03, 0, 0)
+spacing_glyph = -15
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nw3th"]
+
+[sub_resource type="FontVariation" id="FontVariation_nkcf5"]
+base_font = ExtResource("8_4jl3f")
+variation_embolden = 0.09
+variation_transform = Transform2D(0.7, -0.03, -0.03, 1.03, 0, 0)
+spacing_glyph = -15
 
 [node name="MarginContainer" type="MarginContainer" unique_id=363838259]
 anchors_preset = 15
@@ -39,6 +55,14 @@ size_flags_vertical = 3
 theme = ExtResource("1_f5xwl")
 theme_override_constants/margin_left = 60
 theme_override_constants/margin_right = 25
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1321434015]
+visible = false
+z_index = -83
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+texture = SubResource("GradientTexture2D_7emw5")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1246428015]
 layout_mode = 2
@@ -91,9 +115,9 @@ dragger_visibility = 2
 split_offset = -232
 
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MenuRow_NewOrLoadGame_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer" unique_id=1174165360]
-material = ExtResource("2_f5xwl")
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_shfay")
 
 [node name="MenuButtons_Inner_MarginContainer" type="MarginContainer" parent="PanelContainer/MenuRow_NewOrLoadGame_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer" unique_id=531245622]
 layout_mode = 2
@@ -102,6 +126,7 @@ theme_override_constants/margin_top = 34
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MenuRow_NewOrLoadGame_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer/MenuButtons_Inner_MarginContainer" unique_id=1449565971]
 layout_mode = 2
+theme_override_constants/separation = 15
 
 [node name="MenuBox_Title" parent="PanelContainer/MenuRow_NewOrLoadGame_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer/MenuButtons_Inner_MarginContainer/VBoxContainer" unique_id=724700207 instance=ExtResource("4_nx3b8")]
 unique_name_in_owner = true
@@ -128,19 +153,22 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_yg3km")
 
 [node name="NewGame_Button" type="Button" parent="PanelContainer/MenuRow_NewOrLoadGame_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer/MenuButtons_Inner_MarginContainer/VBoxContainer/MenuBox_Title/Button_MarginContainer/PanelContainer" unique_id=634375098]
 unique_name_in_owner = true
+z_index = 1
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"Button_Menus1"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 text = "  New Game"
 alignment = 0
 
 [node name="Shadow_Label" type="Label" parent="PanelContainer/MenuRow_NewOrLoadGame_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer/MenuButtons_Inner_MarginContainer/VBoxContainer/MenuBox_Title/Button_MarginContainer/PanelContainer" unique_id=1482160955]
-z_index = -2
+z_index = -5
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(8.985, 7.19)
-theme_override_colors/font_color = Color(0.12156863, 0.02745098, 0.05882353, 0.5176471)
-theme_override_fonts/font = SubResource("FontVariation_yg3km")
+offset_transform_position = Vector2(28.301, 7.19)
+theme_override_colors/font_color = Color(0, 0, 0, 0.54901963)
+theme_override_fonts/font = SubResource("FontVariation_g0ypl")
 theme_override_font_sizes/font_size = 56
 text = "  New Game"
 
@@ -168,19 +196,22 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_nw3th")
 
 [node name="LoadGame_Button" type="Button" parent="PanelContainer/MenuRow_NewOrLoadGame_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer/MenuButtons_Inner_MarginContainer/VBoxContainer/MenuBox_Info/Button_MarginContainer2/PanelContainer" unique_id=36805212]
 unique_name_in_owner = true
+z_index = 1
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"Button_Menus1"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 text = "  Load Game"
 alignment = 0
 
 [node name="Shadow_Label" type="Label" parent="PanelContainer/MenuRow_NewOrLoadGame_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer/MenuButtons_Inner_MarginContainer/VBoxContainer/MenuBox_Info/Button_MarginContainer2/PanelContainer" unique_id=874970503]
-z_index = -2
+z_index = -5
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(8.985, 7.19)
-theme_override_colors/font_color = Color(0.12156863, 0.02745098, 0.05882353, 0.5176471)
-theme_override_fonts/font = SubResource("FontVariation_yg3km")
+offset_transform_position = Vector2(28.301, 7.19)
+theme_override_colors/font_color = Color(0, 0, 0, 0.54901963)
+theme_override_fonts/font = SubResource("FontVariation_nkcf5")
 theme_override_font_sizes/font_size = 56
 text = "  Load Game"
 

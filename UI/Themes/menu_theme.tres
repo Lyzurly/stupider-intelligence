@@ -3,10 +3,11 @@
 [ext_resource type="FontFile" uid="uid://c8um24rpckwq8" path="res://UI/Fonts/Sixtyfour[BLED,SCAN].ttf" id="1_g0ypl"]
 [ext_resource type="FontFile" uid="uid://jul0bknmmsm1" path="res://UI/Fonts/Lexend-VariableFont_wght.ttf" id="1_k8iwq"]
 
-[sub_resource type="FontVariation" id="FontVariation_kqjpo"]
+[sub_resource type="FontVariation" id="FontVariation_nw3th"]
 base_font = ExtResource("1_g0ypl")
 variation_embolden = 0.09
-variation_transform = Transform2D(0.81, -0.01, -0.04, 0.925, 0, 0)
+variation_transform = Transform2D(0.7, -0.03, -0.03, 1.03, 0, 0)
+spacing_glyph = -15
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkcf5"]
 bg_color = Color(0.30960003, 0.6490133, 0.86, 0)
@@ -79,7 +80,7 @@ Button_Menus1/constants/h_separation = 0
 Button_Menus1/constants/icon_max_width = 0
 Button_Menus1/constants/outline_size = 0
 Button_Menus1/font_sizes/font_size = 56
-Button_Menus1/fonts/font = SubResource("FontVariation_kqjpo")
+Button_Menus1/fonts/font = SubResource("FontVariation_nw3th")
 Button_Menus1/styles/disabled = SubResource("StyleBoxFlat_nkcf5")
 Button_Menus1/styles/focus = SubResource("StyleBoxFlat_nkcf5")
 Button_Menus1/styles/hover = SubResource("StyleBoxFlat_k8iwq")

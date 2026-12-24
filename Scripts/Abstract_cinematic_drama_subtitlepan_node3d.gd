@@ -134,11 +134,12 @@ func _start() -> void:
 			return
 	Camera_Cinematic.ref.dramatic_pan(false)
 	if _in_menu:
-		if Manage_Menu_Cinematics.ref.get_previous() == Manage_Cinematics.CINEMATICS.NONE:
-			Log.pr("Instant blackout happening coz last cinematic was none") 
-			Manage_Cinematics.ref.instant_blackout(false)
-		else:
-			Manage_Cinematics.ref.ultimate_blackout(false,_MENU_LENGTH_FACTOR + 1.)
+		pass
+		#if Manage_Menu_Cinematics.ref.get_previous() == Manage_Cinematics.CINEMATICS.NONE:
+		#	Log.pr("Instant blackout happening coz last cinematic was none") 
+		#	Manage_Cinematics.ref.instant_blackout(false)
+		#else:
+		#	Manage_Cinematics.ref.ultimate_blackout(false,_MENU_LENGTH_FACTOR + 1.)
 	else:
 		Manage_Cinematics.ref.ultimate_blackout(false)
 	_canvas_layer.visible = true
@@ -236,6 +237,7 @@ func _on_beginning_of_end_timeout() -> void:
 
 func _on_blackout_start_timeout() -> void:
 	if _in_menu:
-		Manage_Cinematics.ref.ultimate_blackout(true,_MENU_LENGTH_FACTOR + 1.)
+		#Manage_Cinematics.ref.ultimate_blackout(true,_MENU_LENGTH_FACTOR + 1.)
+		pass
 	else:
 		Manage_Cinematics.ref.ultimate_blackout(true)

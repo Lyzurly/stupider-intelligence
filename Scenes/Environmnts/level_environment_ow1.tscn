@@ -24,6 +24,16 @@ size = Vector3(300, 0.001, 300)
 [node name="Level_Environment_1_Node3D" type="Node3D" unique_id=68497433]
 script = ExtResource("1_g41o1")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1222548940]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=103050503]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=583738365]
 environment = SubResource("Environment_k1c8l")
 

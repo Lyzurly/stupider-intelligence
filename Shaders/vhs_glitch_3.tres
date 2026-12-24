@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ru136qfhxuaa"]
+
+[ext_resource type="Shader" uid="uid://bwh8hjt6b1ta" path="res://Shaders/glitch4.gdshader" id="1_c4jr8"]
+
+[resource]
+shader = ExtResource("1_c4jr8")
+shader_parameter/intensity = 1.0
+shader_parameter/chroma_shift = 8.6110004090225
+shader_parameter/chroma_bleed = 1.0
+shader_parameter/saturation = 0.8
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/line_wobble = 1.3390000636025001
+shader_parameter/tracking_amount = 0.650000030875
+shader_parameter/tracking_speed = 2.3330001108175
+shader_parameter/tracking_height = 0.23900001065398
+shader_parameter/head_switch_height = 0.0
+shader_parameter/noise_amount = 0.0690000032775
+shader_parameter/static_lines = 0.14800000703
+shader_parameter/flicker = 0.1390000066025

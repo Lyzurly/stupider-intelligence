@@ -58,7 +58,8 @@ func _physics_process(delta: float) -> void:
 			if _button.icon:
 				_button.get_parent().z_index = 0.
 			else:
-				_button.z_index = 0
+				#_button.z_index = 0
+				pass
 			if not _shadow:
 				return
 			if _flash_timer < _FLASH_TIMER_LENGTH:

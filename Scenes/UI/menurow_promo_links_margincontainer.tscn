@@ -109,7 +109,7 @@ layout_mode = 2
 
 [node name="Buttons_HBoxContainer" type="HBoxContainer" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer" unique_id=110757921]
 layout_mode = 2
-theme_override_constants/separation = 68
+theme_override_constants/separation = 30
 alignment = 2
 
 [node name="MenuBox_Title" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer" unique_id=840516488 instance=ExtResource("3_e23h5")]
@@ -137,6 +137,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_yg3km")
 
 [node name="Steam_Button" type="Button" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Title/Button_MarginContainer/PanelContainer" unique_id=663188042]
 unique_name_in_owner = true
+modulate = Color(0.96476203, 0.89711535, 0.9155142, 1)
 custom_minimum_size = Vector2(50, 80)
 layout_mode = 2
 size_flags_vertical = 4
@@ -159,6 +160,18 @@ offset_transform_position = Vector2(11.105, 8.24)
 theme_override_colors/font_color = Color(0.12156863, 0.02745098, 0.05882353, 0.5176471)
 theme_override_fonts/font = SubResource("FontVariation_yg3km")
 theme_override_font_sizes/font_size = 56
+
+[node name="Shadow_Texture" type="TextureRect" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Title/Button_MarginContainer/PanelContainer" unique_id=2063734948]
+modulate = Color(0.12156863, 0.02745098, 0.05882353, 0.5176471)
+z_index = -32
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+offset_transform_pivot_ratio = Vector2(0.926, 0.832)
+mouse_filter = 2
+texture = ExtResource("9_gvrqh")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="MenuBox_Info" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer" unique_id=892445809 instance=ExtResource("3_e23h5")]
 layout_mode = 2
@@ -184,6 +197,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_nw3th")
 
 [node name="itchio_Button" type="Button" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Info/Button_MarginContainer2/PanelContainer" unique_id=468259369]
 unique_name_in_owner = true
+modulate = Color(0.96476203, 0.89711535, 0.9155142, 1)
 custom_minimum_size = Vector2(5, 77)
 layout_mode = 2
 size_flags_vertical = 4
@@ -207,6 +221,18 @@ theme_override_colors/font_color = Color(0.12156863, 0.02745098, 0.05882353, 0.5
 theme_override_fonts/font = SubResource("FontVariation_yg3km")
 theme_override_font_sizes/font_size = 56
 text = "Load Game"
+
+[node name="Shadow_Texture" type="TextureRect" parent="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Info/Button_MarginContainer2/PanelContainer" unique_id=1381340056]
+modulate = Color(0.12156863, 0.02745098, 0.05882353, 0.5176471)
+z_index = -32
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+offset_transform_pivot_ratio = Vector2(0.926, 0.832)
+mouse_filter = 2
+texture = ExtResource("10_l840r")
+expand_mode = 3
+stretch_mode = 5
 
 [editable path="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuBox_Info"]
 [editable path="PanelContainer/MenuRow_PromoLogos_HSplitContainer/MenuButtons_MarginContainer/VSplitContainer/PanelContainer2/MenuButtons_Inner_MarginContainer/VBoxContainer/Buttons_HBoxContainer/MenuBox_Title"]

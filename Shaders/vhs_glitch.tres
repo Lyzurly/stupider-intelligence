@@ -1,39 +1,13 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://brtl07tn2iseb"]
 
-[ext_resource type="Shader" uid="uid://bwh8hjt6b1ta" path="res://Shaders/glitch4.gdshader" id="1_7emw5"]
-
-[sub_resource type="Gradient" id="Gradient_b5q27"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0.6028169, 0.8464789)
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_q6f4p"]
-noise_type = 5
-frequency = 0.0423
-fractal_type = 3
-fractal_gain = 0.0
-fractal_ping_pong_strength = 1.11
-cellular_jitter = 0.0
-cellular_return_type = 0
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6l0tj"]
-noise = SubResource("FastNoiseLite_q6f4p")
-color_ramp = SubResource("Gradient_b5q27")
-seamless = true
-invert = true
+[ext_resource type="Shader" uid="uid://21wably2gpvo" path="res://Shaders/glitch1.gdshader" id="1_7emw5"]
 
 [resource]
 shader = ExtResource("1_7emw5")
-shader_parameter/curvature = 0.0
-shader_parameter/skip = 0.3999999910592
-shader_parameter/image_flicker = 0.56999998725936
-shader_parameter/vignette_flicker_speed = 1.0
-shader_parameter/vignette_strength = 0.0
-shader_parameter/small_scanlines_speed = 1.0
-shader_parameter/small_scanlines_proximity = 1.0
-shader_parameter/small_scanlines_opacity = 1.0
-shader_parameter/scanlines_opacity = 1.0
-shader_parameter/scanlines_speed = 0.92999997921264
-shader_parameter/scanline_thickness = 0.5
-shader_parameter/scanlines_spacing = 1.0
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_6l0tj")
+shader_parameter/shake_power = 0.03
+shader_parameter/shake_rate = 0.2
+shader_parameter/shake_speed = 2.89
+shader_parameter/shake_block_size = 50.0
+shader_parameter/shake_color_rate = 0.002000000095
+shader_parameter/alpha_threshold = 1.0
+shader_parameter/masking_color = Color(1, 1, 1, 1)

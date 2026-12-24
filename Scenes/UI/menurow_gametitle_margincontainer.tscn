@@ -4,8 +4,19 @@
 [ext_resource type="Material" uid="uid://brtl07tn2iseb" path="res://Shaders/vhs_glitch.tres" id="2_nw3th"]
 [ext_resource type="FontFile" uid="uid://c8um24rpckwq8" path="res://UI/Fonts/Sixtyfour[BLED,SCAN].ttf" id="2_yg3km"]
 
-[sub_resource type="FontVariation" id="FontVariation_4a5ij"]
+[sub_resource type="FontVariation" id="FontVariation_nw3th"]
 base_font = ExtResource("2_yg3km")
+variation_embolden = 0.09
+variation_transform = Transform2D(0.7, -0.03, -0.02, 1.03, 0, 0)
+spacing_glyph = -15
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7emw5"]
+
+[sub_resource type="FontVariation" id="FontVariation_shfay"]
+base_font = ExtResource("2_yg3km")
+variation_embolden = 0.09
+variation_transform = Transform2D(0.81, -0.01, -0.04, 0.925, 0, 0)
+spacing_glyph = -6
 
 [node name="MenuRow_MarginContainer" type="MarginContainer" unique_id=178778750]
 offset_left = 534.0
@@ -28,7 +39,7 @@ theme_override_constants/margin_top = 40
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Menu_HSplitContainer/MarginContainer" unique_id=10802532]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 21
 
 [node name="MarginContainer" type="MarginContainer" parent="Menu_HSplitContainer/MarginContainer/VBoxContainer" unique_id=1818086859]
 layout_mode = 2
@@ -36,17 +47,19 @@ layout_mode = 2
 [node name="Label" type="Label" parent="Menu_HSplitContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=1757385746]
 z_index = 2
 layout_mode = 2
-theme_override_colors/font_shadow_color = Color(0.12, 0.027600002, 0.058400016, 0)
+theme_override_colors/font_color = Color(0.96476203, 0.89711535, 0.9155142, 1)
+theme_override_colors/font_shadow_color = Color(0.12, 0.026400004, 0.057600014, 0.5176471)
 theme_override_constants/shadow_offset_x = 11
 theme_override_constants/shadow_offset_y = 10
-theme_override_fonts/font = SubResource("FontVariation_4a5ij")
+theme_override_fonts/font = SubResource("FontVariation_nw3th")
 theme_override_font_sizes/font_size = 75
 text = "stupider"
 
 [node name="PanelContainer2" type="PanelContainer" parent="Menu_HSplitContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=760069673]
+visible = false
 z_index = -2
-material = ExtResource("2_nw3th")
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7emw5")
 
 [node name="Shadow_Label" type="Label" parent="Menu_HSplitContainer/MarginContainer/VBoxContainer/MarginContainer/PanelContainer2" unique_id=1035494327]
 z_index = -3
@@ -55,7 +68,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 0)
 theme_override_colors/font_shadow_color = Color(0.12156863, 0.02745098, 0.05882353, 0.5176471)
 theme_override_constants/shadow_offset_x = 11
 theme_override_constants/shadow_offset_y = 10
-theme_override_fonts/font = SubResource("FontVariation_4a5ij")
+theme_override_fonts/font = SubResource("FontVariation_shfay")
 theme_override_font_sizes/font_size = 75
 text = "stupider"
 
@@ -63,13 +76,15 @@ text = "stupider"
 z_index = -4
 material = ExtResource("2_nw3th")
 layout_mode = 2
+size_flags_horizontal = 0
 
 [node name="Label2" type="Label" parent="Menu_HSplitContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=557751233]
 z_index = -5
 layout_mode = 2
+theme_override_colors/font_color = Color(0.96476203, 0.89711535, 0.9155142, 1)
 theme_override_colors/font_shadow_color = Color(0.12, 0.026400004, 0.057600014, 0.5176471)
 theme_override_constants/shadow_offset_x = 11
 theme_override_constants/shadow_offset_y = 9
-theme_override_fonts/font = SubResource("FontVariation_4a5ij")
+theme_override_fonts/font = SubResource("FontVariation_nw3th")
 theme_override_font_sizes/font_size = 99
 text = "INTELLIGENCE"

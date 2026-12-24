@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://7wq1ynucwryt"]
 
 [ext_resource type="Script" uid="uid://l1ax3jmynje0" path="res://Scripts/level_environment_ow1.gd" id="1_55808"]
+[ext_resource type="Shader" uid="uid://dqkm44dkjmvlp" path="res://Shaders/water-ortho.gdshader" id="2_ag5us"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4kqn6"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -23,7 +24,7 @@ size = Vector3(138.66504, 0.001, 130.77637)
 [sub_resource type="Gradient" id="Gradient_55808"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0.18456376, 0.66442955, 0.8087248, 0.86577183, 0.9362416, 1)
-colors = PackedColorArray(0.29475, 0.45, 0.2475, 1, 0.17343295, 0.27712458, 0.14180103, 1, 0.18039216, 0.1764706, 0.047058824, 1, 0.47, 0.36409333, 0.2256, 1, 0.3534, 0.5489067, 0.62, 1, 0.3, 0.40000007, 0.6, 1)
+colors = PackedColorArray(0.29475, 0.45, 0.2475, 1, 0.17343295, 0.27712458, 0.14180103, 1, 0.18039216, 0.1764706, 0.047058824, 1, 0.47, 0.36409333, 0.2256, 1, 0.3534, 0.5489067, 0.62, 0.6745098, 0.3, 0.40000007, 0.6, 0)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ag5us"]
 frequency = 0.0029
@@ -46,9 +47,66 @@ color_ramp = SubResource("Gradient_55808")
 seamless = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfxvn"]
+render_priority = -100
+transparency = 1
 albedo_texture = SubResource("NoiseTexture2D_joyum")
 uv1_scale = Vector3(1.346, 1.346, 1.346)
 uv1_offset = Vector3(-0.03, 0.458, 0)
+
+[sub_resource type="Gradient" id="Gradient_f4r1k"]
+offsets = PackedFloat32Array(0, 0.5951904)
+colors = PackedColorArray(0.012799997, 0.14528002, 0.16, 1, 0.09430001, 0.18900998, 0.41, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8skag"]
+noise_type = 2
+cellular_jitter = 0.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8skag"]
+noise = SubResource("FastNoiseLite_8skag")
+color_ramp = SubResource("Gradient_f4r1k")
+invert = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_joyum"]
+albedo_texture = SubResource("NoiseTexture2D_8skag")
+
+[sub_resource type="Gradient" id="Gradient_du2k3"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_joyum"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wfxvn"]
+noise = SubResource("FastNoiseLite_joyum")
+color_ramp = SubResource("Gradient_du2k3")
+
+[sub_resource type="Gradient" id="Gradient_mjmdy"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wfxvn"]
+frequency = 0.0022
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_e62we"]
+noise = SubResource("FastNoiseLite_wfxvn")
+color_ramp = SubResource("Gradient_mjmdy")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_akodr"]
+noise = SubResource("FastNoiseLite_wfxvn")
+color_ramp = SubResource("Gradient_mjmdy")
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_joyum"]
+render_priority = -128
+shader = ExtResource("2_ag5us")
+shader_parameter/tint_color = Color(0.3, 0.4, 0.45, 1)
+shader_parameter/caustics = SubResource("NoiseTexture2D_wfxvn")
+shader_parameter/slowdown = 2.80000004172336
+shader_parameter/time_caust = 0.48999998904751996
+shader_parameter/caust_form = 0.20999999530608
+shader_parameter/tile = 9.40000014007128
+shader_parameter/height_scale = -1.538
+shader_parameter/noise = SubResource("NoiseTexture2D_e62we")
+shader_parameter/normalmap = SubResource("NoiseTexture2D_akodr")
+shader_parameter/intersection_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
+shader_parameter/main_color = Color(0.23747784, 0.5054477, 0.69043446, 1)
+shader_parameter/intersection_max_threshold = 0.549
 
 [node name="Level_Environment_5_Node3D" type="Node3D" unique_id=68497433]
 script = ExtResource("1_55808")
@@ -63,7 +121,17 @@ light_energy = 4.046
 light_cull_mask = 4294966273
 shadow_enabled = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=682070093]
+[node name="Land_MeshInstance3D" type="MeshInstance3D" parent="." unique_id=682070093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_4p5n1")
 surface_material_override/0 = SubResource("StandardMaterial3D_wfxvn")
+
+[node name="Waterland_MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1419957332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+mesh = SubResource("BoxMesh_4p5n1")
+surface_material_override/0 = SubResource("StandardMaterial3D_joyum")
+
+[node name="Water_MeshInstance3D" type="MeshInstance3D" parent="." unique_id=801107258]
+transform = Transform3D(-0.06975648, 0, -0.9975641, 0, 1, 0, 0.9975641, 0, -0.06975648, -15.42, 0, -15.356)
+material_override = SubResource("ShaderMaterial_joyum")
+mesh = SubResource("BoxMesh_4p5n1")
