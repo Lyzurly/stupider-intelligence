@@ -162,9 +162,10 @@ func held_icons_visibility(indeed:bool,in_action_area:Action_Area=null) -> void:
 		and _held_icons.visible:
 			#if _held_icons.get_parent() == action_area_parent:
 				#_held_icons.reparent(self)
-			Log.pr("Hiding held icons. Stack:")
-			print_stack()
-			Log.pr("End stack")
+			Log.pr("Hiding held icons.")
+			#Log.pr("Stack:")
+			#print_stack()
+			#Log.pr("End stack")
 			_held_icons.visible = false
 
 func get_holdable_icon(which:HOLDABLE_ICONS) -> Holdable_Icon:
@@ -279,7 +280,7 @@ scale_to:Vector2,
 		#and is_equal_approx(_icon_box_sprite.modulate.a,0.):
 			#return
 		print("Icon visibility changing on ",which_icon," with a visibility of ",indeed,"\n\tSTACK TRACE:")
-		print_stack()
+		#print_stack()
 		print("\n")
 		if _tween_an_icon:
 			_tween_an_icon.kill()

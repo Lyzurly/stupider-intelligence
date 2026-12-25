@@ -1,15 +1,16 @@
 [gd_resource type="Theme" format=3 uid="uid://l13dd6ib2ywk"]
 
-[ext_resource type="FontFile" uid="uid://c8um24rpckwq8" path="res://UI/Fonts/Sixtyfour[BLED,SCAN].ttf" id="1_g0ypl"]
+[ext_resource type="FontVariation" uid="uid://cu6ahjlvl6d4q" path="res://UI/FontVariations/menutext.tres" id="1_g0ypl"]
 [ext_resource type="FontFile" uid="uid://jul0bknmmsm1" path="res://UI/Fonts/Lexend-VariableFont_wght.ttf" id="1_k8iwq"]
 
-[sub_resource type="FontVariation" id="FontVariation_nw3th"]
-base_font = ExtResource("1_g0ypl")
-variation_embolden = 0.09
-variation_transform = Transform2D(0.7, -0.03, -0.03, 1.03, 0, 0)
-spacing_glyph = -15
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ii46o"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkcf5"]
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
 bg_color = Color(0.30960003, 0.6490133, 0.86, 0)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
@@ -42,6 +43,10 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0ypl"]
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
 bg_color = Color(0.116502754, 0.026020369, 0.05651574, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgp1o"]
@@ -61,6 +66,13 @@ corner_radius_bottom_left = 10
 corner_detail = 20
 
 [resource]
+Battle_ItemList/base_type = &"ItemList"
+Battle_ItemList/colors/font_color = Color(0.9554325, 0.8700385, 0.8934954, 1)
+Battle_ItemList/constants/icon_margin = 23
+Battle_ItemList/constants/v_separation = 26
+Battle_ItemList/font_sizes/font_size = 39
+Battle_ItemList/fonts/font = ExtResource("1_g0ypl")
+Battle_ItemList/styles/panel = SubResource("StyleBoxFlat_ii46o")
 Button_Menus1/base_type = &"Button"
 Button_Menus1/colors/font_color = Color(0.85882354, 0.93333334, 0.9882353, 1)
 Button_Menus1/colors/font_disabled_color = Color(0.49747366, 0.49747366, 0.49747366, 1)
@@ -80,7 +92,7 @@ Button_Menus1/constants/h_separation = 0
 Button_Menus1/constants/icon_max_width = 0
 Button_Menus1/constants/outline_size = 0
 Button_Menus1/font_sizes/font_size = 56
-Button_Menus1/fonts/font = SubResource("FontVariation_nw3th")
+Button_Menus1/fonts/font = ExtResource("1_g0ypl")
 Button_Menus1/styles/disabled = SubResource("StyleBoxFlat_nkcf5")
 Button_Menus1/styles/focus = SubResource("StyleBoxFlat_nkcf5")
 Button_Menus1/styles/hover = SubResource("StyleBoxFlat_k8iwq")

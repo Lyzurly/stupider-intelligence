@@ -4,4 +4,4 @@
 
 [resource]
 shader = ExtResource("1_axvh2")
-shader_parameter/blur_lod = 1.74800008303
+shader_parameter/blur_lod = 2.3550001118625

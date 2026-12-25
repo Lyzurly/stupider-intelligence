@@ -52,7 +52,7 @@ func change_state(to:STATES) -> bool:
 		change_approved = _try_change_to_parent(to)
 
 	print("\n")
-	print_rich("\t[font_size=50][b]BATTLE STATE CHANGE ----->")
+	print_rich("\t[font_size=30][b]BATTLE STATE CHANGE ----->")
 	
 	if change_approved:
 		_before_any()
@@ -73,14 +73,14 @@ func change_state(to:STATES) -> bool:
 		previous_state = _state
 		_state = to
 		
-		print_rich("\t\t[font_size=50][color=686868ff](PREVIOUS) : ",STATES.find_key(previous_state))
+		print_rich("\t\t[font_size=30][color=686868ff](PREVIOUS) : ",STATES.find_key(previous_state))
 		
-	print_rich("\t\t\t[font_size=50][color=c7b456ff](CURRENT) : [b]",STATES.find_key(_state))
+	print_rich("\t\t\t[font_size=30][color=c7b456ff](CURRENT) : [b]",STATES.find_key(_state))
 	
 	if not change_approved:
-		print_rich("\t\t[font_size=50][b][color=de4545ff](REJECTED) : ",STATES.find_key(_state))
+		print_rich("\t\t[font_size=30][b][color=de4545ff](REJECTED) : ",STATES.find_key(_state))
 		
-	print_rich("\t[font_size=50][b]<----- BATTLE STATE CHANGE")
+	print_rich("\t[font_size=30][b]<----- BATTLE STATE CHANGE")
 	print("\n")
 	
 	if not change_approved:

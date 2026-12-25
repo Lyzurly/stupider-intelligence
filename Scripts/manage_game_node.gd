@@ -54,7 +54,7 @@ func change_state(to:STATES) -> bool:
 	var previous_state: STATES = STATES.NONE
 	
 	print("\n")
-	print_rich("[font_size=50][b]GAME STATE CHANGE ----->")
+	print_rich("[font_size=30][b]GAME STATE CHANGE ----->")
 	
 	if change_approved:
 		_before_any()
@@ -73,14 +73,14 @@ func change_state(to:STATES) -> bool:
 		previous_state = _state
 		_state = to
 		
-		print_rich("\t[font_size=50][color=686868ff](PREVIOUS) : ",STATES.find_key(previous_state))
+		print_rich("\t[font_size=30][color=686868ff](PREVIOUS) : ",STATES.find_key(previous_state))
 		
-	print_rich("\t\t[font_size=50][color=c7b456ff](CURRENT) : [b]",STATES.find_key(_state))
+	print_rich("\t\t[font_size=30][color=c7b456ff](CURRENT) : [b]",STATES.find_key(_state))
 	
 	if not change_approved:
-		print_rich("\t[font_size=50][color=de4545ff](REJECTED) : ",STATES.find_key(_state))
+		print_rich("\t[font_size=30][color=de4545ff](REJECTED) : ",STATES.find_key(_state))
 		
-	print_rich("[font_size=50][b]<----- GAME STATE CHANGE")
+	print_rich("[font_size=30][b]<----- GAME STATE CHANGE")
 	print("\n")
 	
 	if not change_approved:
@@ -151,7 +151,7 @@ func _before_cinematic() -> void:
 	Manage_MenuBehavior.ref.hide_if_needed()
 	Manage_Camera.ref.switch(Manage_Camera.CAMERAS.CINEMATIC)
 func _after_cinematic() -> void:
-	Manage_Cinematics.ref.switch(Manage_Cinematics.CINEMATICS.CINEMATIC_1)
+	Manage_Cinematics.ref.switch(Manage_Cinematics.CINEMATICS.CINEMATIC_5)
 	Level_Container.ref.show_if_needed()
 func _on_previously_cinematic() -> void:
 	Log.pr("_on_previously_cinematic just happened!")

@@ -36,7 +36,7 @@ var _rot_amount: float = 0. # dir represented by lerp b/n -1 to 1
 var _skip_confirmed: bool = false
 var _holding_skip: bool = false
 var _hold_skip_progress: float = 0.
-const _SKIP_HOLD_LENGTH: float = 3.
+const _SKIP_HOLD_LENGTH: float = 1.
 
 func _physics_process(delta: float) -> void:
 	if _holding_skip:
@@ -250,7 +250,8 @@ func _can_uninteract_with_arrow(is_action_2:bool=false) -> bool:
 func _interact_with_arrow(indeed:bool) -> void:
 	var arrow: Programmed_Arrow = \
 		Manage_Ability_ProgramPath.ref.get_current_arrow()
-	arrow.interact(indeed)
+	if arrow.is_placed():
+		arrow.interact(indeed)
 	
 func _place_arrow(indeed:bool) -> void:
 	if not Manage_Cursor.ref.is_hover_state(

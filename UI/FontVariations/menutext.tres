@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" format=3 uid="uid://cu6ahjlvl6d4q"]
+
+[ext_resource type="FontFile" uid="uid://c8um24rpckwq8" path="res://UI/Fonts/Sixtyfour[BLED,SCAN].ttf" id="1_54je3"]
+
+[resource]
+base_font = ExtResource("1_54je3")
+variation_embolden = 0.09
+variation_transform = Transform2D(0.7, -0.03, -0.03, 1.03, 0, 0)
+spacing_glyph = -15

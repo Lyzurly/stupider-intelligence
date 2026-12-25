@@ -9,9 +9,11 @@ func _my_length() -> float:
 	return -1.
 
 func _my_top_subtitle_text() -> String:
-	return "But now, they threaten everything"
+	return ""
+	#return "But now, they threaten everything"
 func _my_bottom_subtitle_text() -> String:
-	return "that we have accomplished..."
+	return ""
+	#return "that we have accomplished..."
 
 func _next_cinematic() -> Manage_Cinematics.CINEMATICS:
 	return Manage_Cinematics.CINEMATICS.NONE

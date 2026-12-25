@@ -156,14 +156,14 @@ script = ExtResource("20_we5ve")
 [node name="Manage_Abilities" type="Node" parent="." unique_id=1860153587]
 script = ExtResource("18_nthkh")
 
+[node name="Manage_Ability_Navigate" type="Node" parent="." unique_id=746703142]
+script = ExtResource("22_euk55")
+
 [node name="Manage_Ability_ProgramPath" type="Node" parent="." unique_id=1928688848]
 script = ExtResource("20_wyaxh")
 
 [node name="Manage_Ability_AutoNavigate" type="Node" parent="." unique_id=16602876]
 script = ExtResource("21_rw1yv")
-
-[node name="Manage_Ability_Navigate" type="Node" parent="." unique_id=746703142]
-script = ExtResource("22_euk55")
 
 [node name="Manage_Ability_FightBug" type="Node" parent="." unique_id=2138475712]
 script = ExtResource("25_kwimu")
@@ -174,13 +174,6 @@ script = ExtResource("20_feik5")
 [node name="InteractPopout_CanvasLayer" type="CanvasLayer" parent="Manage_Maze_Interactables" unique_id=42854857]
 unique_name_in_owner = true
 layer = 100
-
-[node name="IteractPopout_ItemList" type="ItemList" parent="Manage_Maze_Interactables/InteractPopout_CanvasLayer" unique_id=1213589490]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(400, 200)
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_font_sizes/font_size = 40
 
 [node name="Manage_Events" type="Node" parent="." unique_id=1510515226]
 script = ExtResource("21_lkq5e")

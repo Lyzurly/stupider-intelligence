@@ -89,7 +89,7 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 	
 	if change_approved:
 		print("\n")
-		print_rich("\t\t[font_size=40][b]CURSOR STATE CHANGE ----->")
+		print_rich("\t\t[font_size=20][b]CURSOR STATE CHANGE ----->")
 		_previously_via = _currently_via
 		set_hovered_item(via)
 		match to:
@@ -109,11 +109,11 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 		_previously_hovering = _currently_hovering
 		_currently_hovering = to
 		
-		print_rich("\t\t\t[font_size=40][color=c7b456ff](CURRENT) : [b]",HOVERING.find_key(_currently_hovering))
+		print_rich("\t\t\t[font_size=20][color=c7b456ff](CURRENT) : [b]",HOVERING.find_key(_currently_hovering))
 		
-		print_rich("\t\t\t\t[font_size=40][i] VIA [b]",_currently_via)
+		print_rich("\t\t\t\t[font_size=20][i] VIA [b]",_currently_via)
 		
-		print_rich("\t\t[font_size=40][b]<----- CURSOR STATE CHANGE")
+		print_rich("\t\t[font_size=20][b]<----- CURSOR STATE CHANGE")
 		print("\n")
 		
 		match _previously_hovering:

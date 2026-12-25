@@ -24,6 +24,7 @@ script = ExtResource("1_xeffc")
 [node name="Menus_CanvasLayer" type="CanvasLayer" parent="." unique_id=1440562583]
 unique_name_in_owner = true
 layer = 10
+visible = false
 
 [node name="BG_PanelContainer" type="PanelContainer" parent="Menus_CanvasLayer" unique_id=1445088926]
 unique_name_in_owner = true

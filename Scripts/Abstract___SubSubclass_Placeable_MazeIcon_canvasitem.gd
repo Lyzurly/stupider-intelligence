@@ -37,7 +37,7 @@ func set_hover_readiness(indeed:bool) -> void:
 	if indeed: _hover_ready = true
 	else: _hover_ready = false
 func _set_interact_readiness(indeed:bool) -> void:
-	Log.pr("Interact readiness of",self.name,"is",indeed,"!")
+	#Log.pr("Interact readiness of",self.name,"is",indeed,"!")
 	if indeed: _interact_ready = true
 	else: _interact_ready = false
 
