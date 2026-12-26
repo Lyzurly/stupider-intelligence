@@ -12,7 +12,6 @@ enum LOGS {
 	BUGS,
 	ARROWS
 	}
-	
 
 @onready var _popout_canvas: CanvasLayer = %InteractPopout_CanvasLayer
 
@@ -29,13 +28,9 @@ var _mouse_pos: Vector2
 
 func _ready() -> void:
 	_ready_connections()
-	_ready_visibilities()
-
+	
 func _ready_connections() -> void:
 	Manage_Battle.ref.battle_ended.connect(_on_battle_ended)
-
-func _ready_visibilities() -> void:
-	_popout_canvas.visible = false
 	
 
 func get_current_interactable() -> Maze_Interactable:
@@ -43,84 +38,51 @@ func get_current_interactable() -> Maze_Interactable:
 func set_current_interactable(to:Maze_Interactable,indeed:bool) -> void:
 	if indeed and _current_interactable == to:
 		return
-	#Log.pr("Popout will react to",to,"being set as the current interactable",indeed)
 	## Clear previous interactable
 	if _current_interactable:
 		_current_interactable = null
-		open_interactable_popup(_current_interactable,false)
-		Log.pr("New interactable",to,"set to",false)
+		Log.pr("Old interactable",to,"reverted to",false)
 	## Activate new interactable
 	if indeed:
 		_current_interactable = to
 		_last_interactable = _current_interactable
-		#if _current_interactable is Placeable_MazeIcon:
-		#	_current_interactable.set_hover_readiness(false)
-		Log.pr("New interactable",to,"set to",true)
-		Log.pr("Stack:")
-		print_stack()
-		Log.pr("End Stack.")
-		open_interactable_popup(to,true)
-	#else:
-	#	open_interactable_popup(to,false)
-	#	Log.pr("POPOUT DEBUG;",_current_interactable,"became current via",indeed)
-	#Log.pr("Popout knows the current interactable is now",_current_interactable,"!")
-func get_last_popout() -> Interactable_Popout:
-	return _last_popout
+		Log.pr("New interactable",to,"set to",true,", opening a popout...")
+		_open_new_popout(_current_interactable)
+
 func get_current_popout() -> Interactable_Popout:
 	return _current_popout
-func _set_current_popout(to:Interactable_Popout,indeed:bool) -> void:
-	if _current_popout == to:
-		if not indeed:
-			Log.pr("Setting current popout to",null)
-			_last_popout = _current_popout
-			_current_popout = null
-		return
-	Log.pr("Setting current popout to",to)
+func set_current_popout(to:Interactable_Popout) -> void:
 	_current_popout = to
-
-func open_interactable_popup(on_what:Maze_Interactable,indeed:bool) -> void:
-	var current_popout: Interactable_Popout = get_current_popout()
-	if current_popout:
-		if indeed:
-			pass
-			#Log.pr("Preventing a duplicate popout!")
-		else:
-			#Log.pr("Closing popout",current_popout(),"; stack:")
-			var interactable: Maze_Interactable = current_popout.get_on_what()
-			_set_current_popout(current_popout,false)
-			Log.pr("Stack:")
-			print_stack()
-			Log.pr("End Stack.")
-			interactable.set_as_hovered(false)
-			current_popout.reset(true)
-			set_current_interactable(interactable,false)
+	if _current_popout == null:
+		get_current_interactable().interact(false)
+		set_current_interactable(get_current_interactable(),false)
+	
+func has_opened_popout() -> bool:
+	return not get_current_popout() == null
+	
+func _open_new_popout(on:Maze_Interactable) -> void:
+	if get_current_popout():
 		return
+	Log.pr("New popout being created for",on)
 	var popout: Interactable_Popout = \
 		_POPOUT_SCENE.instantiate()
-	Log.pr("Creating a new popout",popout,"...")
-	Log.pr("Stack:")
-	print_stack()
-	Log.pr("End Stack.")
 	_popout_canvas.add_child(popout)
-	_popout_canvas.visible = indeed
-	_set_current_popout(popout,true)
-	#Log.pr("Popout canvas visibility is",_popout_canvas.visible,"for popout",popout)
-	var mouse_pos: Vector2 = popout.get_global_mouse_position()
+	var mouse_pos: Vector2 = popout.get_global_mouse_position() - Vector2(24,12)
 	popout.global_position = mouse_pos
-	popout.set_on_what(on_what,true)
-	if indeed:
-		var popout_list:ItemList = \
+	set_current_popout(popout)
+	popout.set_on_what(on)
+	var popout_list:ItemList = \
 			popout.get_item_list()
-		if on_what is Programmed_Arrow:
-			popout.update_items_array(
-				popout_list.add_item(
-					"Make a bug",_BUG_SMALL,true)
-				)
+	if on is Programmed_Arrow:
 		popout.update_items_array(
 			popout_list.add_item(
-				"Cancel",_X_SMALL,true)
+				"Report as bug",_BUG_SMALL,true)
 			)
-	
+	popout.update_items_array(
+		popout_list.add_item(
+			"Cancel",_X_SMALL,true)
+		)
+		
 func update_interactable_hover_state(of_type:LOGS) -> void:
 	var the_log: Array[Maze_Interactable] = get_log(of_type)
 	for interactable:Maze_Interactable in the_log:

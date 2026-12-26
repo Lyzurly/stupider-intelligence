@@ -38,6 +38,8 @@ func get_nearest_global_area(to:Vector2) -> Action_Area:
 			nearest_aa = aa
 		else:
 			continue
+	if nearest_aa:
+		nearest_aa.highlight(true)
 	return nearest_aa
 	
 func get_nearest_local_area(to:Vector2) -> Action_Area:
@@ -53,6 +55,8 @@ func get_nearest_local_area(to:Vector2) -> Action_Area:
 			nearest_aa = aa
 		else:
 			continue
+	if nearest_aa:
+		nearest_aa.highlight(true)
 	return nearest_aa
 	
 

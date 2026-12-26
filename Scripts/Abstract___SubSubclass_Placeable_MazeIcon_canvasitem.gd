@@ -5,7 +5,6 @@ var _placeable: bool = true
 var _is_pre_placed: bool = false
 var _is_placed: bool = false
 var _hover_ready:bool = false
-var _interact_ready:bool = false
 
 func _ready_subsubclass() -> void:
 	_make_visible(false)
@@ -13,9 +12,6 @@ func _ready_subsubclass() -> void:
 func is_hover_ready() -> bool:
 	return _hover_ready
 	
-#TODO: Consider making these exclusive states? Hover too idk?
-func is_interact_ready() -> bool:
-	return _interact_ready
 func is_placeable() -> bool:
 	return _placeable
 	
@@ -36,10 +32,6 @@ func _on_subclass_interacted_with(indeed:bool) -> void:
 func set_hover_readiness(indeed:bool) -> void:
 	if indeed: _hover_ready = true
 	else: _hover_ready = false
-func _set_interact_readiness(indeed:bool) -> void:
-	#Log.pr("Interact readiness of",self.name,"is",indeed,"!")
-	if indeed: _interact_ready = true
-	else: _interact_ready = false
 
 func place_me(indeed:bool) -> void:
 	if is_placed():

@@ -211,6 +211,10 @@ func _check_action_area_tile() -> bool:
 			##NOTE: Getting an error here?
 			##NOTE: You might be destroying the maze before switching from Action Area state.
 			return false
+	
+	if Manage_Maze_Interactables.ref.get_current_popout():
+		#Log.pr("Action Area hover DENIED due to popout")
+		return false
 	return true
 func _on_action_area_tile(
 via:Hoverable_CanvasItem

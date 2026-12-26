@@ -216,7 +216,7 @@ func _is_programming() -> bool:
 func _can_place_arrow() -> bool:
 	var held_arrow: Programmed_Arrow = Manage_Ability_ProgramPath.ref.get_current_arrow()
 	if _is_programming() and held_arrow.is_placeable() \
-	and not Manage_Maze_Interactables.ref.get_current_interactable():
+	and not Manage_Maze_Interactables.ref.has_opened_popout():
 		#Log.pr("INPUTARROW: can place arrow yes")
 		return true
 	#Log.pr("INPUTARROW: can NOT place arrow no")

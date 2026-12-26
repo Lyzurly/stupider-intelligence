@@ -16,6 +16,7 @@
 
 var _is_hovered: bool = false
 var _is_interacting: bool = false
+var _interact_ready:bool = false
  
 func _ready_subclass() -> void:
 	#_ready_debug()
@@ -53,8 +54,17 @@ func _physics_process_check_subclass_hoverstate() -> void:
 		if not _size_sprite.get_rect().has_point(mouse_pos):
 			_is_hovered = false
 			_on_hovered(false)
+			Manage_Maze_Interactables.ref.set_hovered_interactable(false,self)
 			print("Maze_Interactable ",self.name," is no longer hovered!")
-			
+
+#TODO: Consider making these exclusive states? Hover too idk?
+func is_interact_ready() -> bool:
+	return _interact_ready
+func _set_interact_readiness(indeed:bool) -> void:
+	#Log.pr("Interact readiness of",self.name,"is",indeed,"!")
+	if indeed: _interact_ready = true
+	else: _interact_ready = false
+	
 func _on_hovered(indeed:bool) -> void:
 	if not is_belonging_to_player():
 		return
@@ -72,6 +82,8 @@ func get_size_sprite() -> Sprite2D:
 	
 func set_as_hovered(indeed:bool) -> void:
 	if not is_belonging_to_player():
+		return
+	if Manage_Maze_Interactables.ref.get_current_popout():
 		return
 	_is_hovered = indeed
 	_on_hovered(indeed)

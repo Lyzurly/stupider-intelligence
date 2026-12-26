@@ -10,35 +10,53 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hlsre"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="Gradient" id="Gradient_kbadk"]
+offsets = PackedFloat32Array(0.9949495)
+colors = PackedColorArray(1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tlfcw"]
+gradient = SubResource("Gradient_kbadk")
+width = 96
+height = 96
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5xt4o"]
-draw_center = false
+bg_color = Color(0.6, 0, 0, 0)
 
 [node name="InteractPopout_PanelContainer" type="PanelContainer" unique_id=438273100]
-material = ExtResource("1_rx8xr")
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 447.0
+offset_bottom = 179.0
 size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_visual_only = false
 theme = ExtResource("2_kbadk")
 theme_type_variation = &"PanelContainer_Menus1"
 theme_override_styles/panel = SubResource("StyleBoxFlat_hlsre")
 script = ExtResource("3_kbadk")
 
-[node name="InteractPopoutHoverZone_PanelContainer" type="PanelContainer" parent="." unique_id=1278154823]
+[node name="MouseHover_TextureRect" type="TextureRect" parent="." unique_id=1799138328]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = SubResource("GradientTexture2D_tlfcw")
+
+[node name="InteractPopoutActual_PanelContainer" type="PanelContainer" parent="." unique_id=1278154823]
+unique_name_in_owner = true
+material = ExtResource("1_rx8xr")
+layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(-0.02, -0.04)
+offset_transform_position = Vector2(24, 24)
 offset_transform_visual_only = false
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5xt4o")
 
-[node name="InteractPopout_SubPanelContainer" type="PanelContainer" parent="." unique_id=734537060]
+[node name="InteractPopout_SubPanelContainer" type="PanelContainer" parent="InteractPopoutActual_PanelContainer" unique_id=734537060]
 z_index = -15
 material = ExtResource("3_dyk1r")
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="InteractPopout_MarginContainer" type="MarginContainer" parent="InteractPopout_SubPanelContainer" unique_id=1784445687]
+[node name="InteractPopout_MarginContainer" type="MarginContainer" parent="InteractPopoutActual_PanelContainer/InteractPopout_SubPanelContainer" unique_id=1784445687]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/margin_left = 25
@@ -46,7 +64,7 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 15
 
-[node name="InteractPopout_ItemList" type="ItemList" parent="InteractPopout_SubPanelContainer/InteractPopout_MarginContainer" unique_id=1338949115]
+[node name="InteractPopout_ItemList" type="ItemList" parent="InteractPopoutActual_PanelContainer/InteractPopout_SubPanelContainer/InteractPopout_MarginContainer" unique_id=1338949115]
 unique_name_in_owner = true
 z_index = 50
 layout_mode = 2

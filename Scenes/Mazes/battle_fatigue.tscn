@@ -169,6 +169,7 @@ _data = {
 }
 
 [node name="Fatigue_Node2D" type="Node2D" unique_id=2047537007]
+visible = false
 script = ExtResource("1_qcg63")
 
 [node name="Fatigue_Polygon2D2" type="Polygon2D" parent="." unique_id=1442235433]

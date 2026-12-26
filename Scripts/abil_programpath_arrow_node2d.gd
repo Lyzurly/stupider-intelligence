@@ -161,20 +161,6 @@ func _on_instance_hovered(indeed:bool) -> void:
 		return
 	if not _hover_ready:
 		return
-	var popout: Interactable_Popout = \
-		Manage_Maze_Interactables.ref.get_current_popout()
-	if popout:
-		var interactable: Maze_Interactable = \
-			popout.get_on_what()
-		if not indeed:
-			Log.pr("Considering blocking the",indeed,"hover on",self,"if the popout's from",interactable,"...")
-		if interactable == self:
-			if not indeed:
-				Log.pr("Blocking the",indeed,"hover on",self)
-			return
-		else:
-			Log.pr("Hover on",self,"via popout",popout,"is allowed during",indeed,"! That popout is on",Interactable_Popout)
-			Manage_Maze_Interactables.ref.open_interactable_popup(self,true)
 		
 	#TODO: I need you to make a hovered arrow be movable via arrow keys or clicking on the arrow while hovered
 	#TODO: That should also work when in the preplacing state
@@ -184,15 +170,13 @@ func _on_instance_hovered(indeed:bool) -> void:
 	var arrow: Programmed_Arrow = \
 		Manage_Ability_ProgramPath.ref.get_current_arrow()
 	arrow.lock_currently_held_placeable(indeed)
-	_set_interact_readiness(indeed)
+	_set_interact_readiness(true)
 	Manage_MazeActionIcons.ref.zoom_hover(
 			indeed,self)
-	if is_interact_ready():
-		_on_instance_interacted_with(true)
-	#else:
-	#	_on_instance_interacted_with(false)
+	if indeed:
+		interact(true)
+	#if is_interact_ready():
+	#	_on_instance_interacted_with(true)
 		
 func _on_instance_interacted_with(indeed:bool) -> void:
-	#Log.pr("POPOUT DEBUG; interacting with",self,"stack:")
-	#print_stack()
 	Manage_Maze_Interactables.ref.set_current_interactable(self,indeed)
