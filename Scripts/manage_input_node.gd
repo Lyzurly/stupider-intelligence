@@ -100,7 +100,9 @@ func _input(event: InputEvent) -> void:
 		Manage_Walking.STATES.UNDERWORLD):
 			walking_action_pressed.emit()
 		elif Manage_Game.ref.is_state(Manage_Game.STATES.BATTLE):
-			if _can_place_arrow():
+			if _can_select_popout_item():
+				_select_popout_item()
+			elif _can_place_arrow():
 				_place_arrow(true)
 			elif _can_interact_with_an_arrow():
 				_interact_with_arrow(true)
@@ -201,6 +203,16 @@ func _on_cutscene_end_delay_timeout(timer:Timer) -> void:
 	
 #endregion --------------------------------
 
+
+func _can_select_popout_item() -> bool:
+	return Manage_Maze_Interactables.ref.has_opened_popout()
+func _select_popout_item() -> void:
+	var array: Array[Interactable_PopoutItem] = Manage_Maze_Interactables.ref.get_current_popout().get_item_list().get_list()
+	
+	for item in array:
+		if item.is_hovered():
+			item.press_me()
+
 #region Ability: Programming =======================
 func _is_programming() -> bool:
 	var arrow: Programmed_Arrow = Manage_Ability_ProgramPath.ref.get_current_arrow()
@@ -221,6 +233,13 @@ func _can_place_arrow() -> bool:
 		return true
 	#Log.pr("INPUTARROW: can NOT place arrow no")
 	return false
+
+#func _can_cycle_through_arrows() -> bool:
+#	if _is_programming():
+#		if Manage_Ability_ProgramPath.ref.get_current_arrow(). 
+
+func _cycle_through_arrows() -> void:
+	pass
 	
 func _can_interact_with_an_arrow() -> bool:
 	#Log.pr("INPUTARROW: Arrow interact intiated...")
@@ -246,12 +265,12 @@ func _can_uninteract_with_arrow(is_action_2:bool=false) -> bool:
 			return true
 	return false
 	
-
 func _interact_with_arrow(indeed:bool) -> void:
 	var arrow: Programmed_Arrow = \
 		Manage_Ability_ProgramPath.ref.get_current_arrow()
 	if arrow.is_placed():
 		arrow.interact(indeed)
+		#arrow.set_as_hovered(indeed)
 	
 func _place_arrow(indeed:bool) -> void:
 	if not Manage_Cursor.ref.is_hover_state(

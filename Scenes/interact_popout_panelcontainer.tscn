@@ -4,8 +4,7 @@
 [ext_resource type="Theme" uid="uid://l13dd6ib2ywk" path="res://UI/Themes/menu_theme.tres" id="2_kbadk"]
 [ext_resource type="Material" uid="uid://8f64jro13hwe" path="res://Shaders/mazebg_1.tres" id="3_dyk1r"]
 [ext_resource type="Script" uid="uid://dsbqed7cjgfex" path="res://Scripts/interact_popout_panelcontainer.gd" id="3_kbadk"]
-[ext_resource type="Texture2D" uid="uid://hy8kafyialon" path="res://Images/bug-small.png" id="4_wmr11"]
-[ext_resource type="Texture2D" uid="uid://5ilf4avu0oxe" path="res://Images/x-small.png" id="5_6igae"]
+[ext_resource type="Script" uid="uid://btsahbafmvb6f" path="res://Scripts/popout_list_margincontainer.gd" id="7_wmr11"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hlsre"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -21,6 +20,9 @@ height = 96
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5xt4o"]
 bg_color = Color(0.6, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_po382"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="InteractPopout_PanelContainer" type="PanelContainer" unique_id=438273100]
 offset_right = 447.0
@@ -42,7 +44,6 @@ texture = SubResource("GradientTexture2D_tlfcw")
 
 [node name="InteractPopoutActual_PanelContainer" type="PanelContainer" parent="." unique_id=1278154823]
 unique_name_in_owner = true
-material = ExtResource("1_rx8xr")
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(24, 24)
@@ -50,13 +51,19 @@ offset_transform_visual_only = false
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5xt4o")
 
-[node name="InteractPopout_SubPanelContainer" type="PanelContainer" parent="InteractPopoutActual_PanelContainer" unique_id=734537060]
+[node name="PanelContainer" type="PanelContainer" parent="InteractPopoutActual_PanelContainer" unique_id=506000006]
+material = ExtResource("1_rx8xr")
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_po382")
+
+[node name="InteractPopout_SubPanelContainer" type="PanelContainer" parent="InteractPopoutActual_PanelContainer/PanelContainer" unique_id=734537060]
 z_index = -15
 material = ExtResource("3_dyk1r")
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="InteractPopout_MarginContainer" type="MarginContainer" parent="InteractPopoutActual_PanelContainer/InteractPopout_SubPanelContainer" unique_id=1784445687]
+[node name="InteractPopout_MarginContainer" type="MarginContainer" parent="InteractPopoutActual_PanelContainer/PanelContainer/InteractPopout_SubPanelContainer" unique_id=1784445687]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/margin_left = 25
@@ -64,17 +71,16 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 15
 
-[node name="InteractPopout_ItemList" type="ItemList" parent="InteractPopoutActual_PanelContainer/InteractPopout_SubPanelContainer/InteractPopout_MarginContainer" unique_id=1338949115]
+[node name="PopoutList_MarginContainer" type="MarginContainer" parent="InteractPopoutActual_PanelContainer/PanelContainer/InteractPopout_SubPanelContainer/InteractPopout_MarginContainer" unique_id=609977448]
 unique_name_in_owner = true
-z_index = 50
+z_index = 66
 layout_mode = 2
-size_flags_vertical = 4
-theme = ExtResource("2_kbadk")
-theme_type_variation = &"Battle_ItemList"
-auto_width = true
-auto_height = true
-item_count = 2
-item_0/text = "Report as bug"
-item_0/icon = ExtResource("4_wmr11")
-item_1/text = "Cancel"
-item_1/icon = ExtResource("5_6igae")
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_bottom = 7
+script = ExtResource("7_wmr11")
+
+[node name="PopoutList_VBoxContainer" type="VBoxContainer" parent="InteractPopoutActual_PanelContainer/PanelContainer/InteractPopout_SubPanelContainer/InteractPopout_MarginContainer/PopoutList_MarginContainer" unique_id=341061092]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 15

@@ -5,9 +5,15 @@ var _placeable: bool = true
 var _is_pre_placed: bool = false
 var _is_placed: bool = false
 var _hover_ready:bool = false
+var _my_action_area: Action_Area
 
 func _ready_subsubclass() -> void:
 	_make_visible(false)
+	
+func get_my_action_area() -> Action_Area:
+	return _my_action_area
+func _set_my_action_area(to:Action_Area) -> void:
+	_my_action_area = to
 
 func is_hover_ready() -> bool:
 	return _hover_ready
@@ -72,8 +78,10 @@ func place_me(indeed:bool) -> void:
 			
 			_is_pre_placed = false
 			_is_placed = true
-			Manage_Action_Areas.ref.get_currently_hovered(
-				).set_placeable(self)
+			_set_my_action_area(
+				Manage_Action_Areas.ref.get_currently_hovered()
+				)
+			get_my_action_area().set_placeable(self)
 			Manage_MazeActionIcons.ref.place_held_placeable(self,false)
 			Manage_Cursor.ref.lock(false,get_as_node())
 			Manage_Abilities.ref.get_current_manager().update_limit(-1)

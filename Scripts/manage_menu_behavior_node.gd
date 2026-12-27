@@ -8,6 +8,14 @@ signal a_create_party_property_was_set
 @warning_ignore_restore("unused_signal")
 
 const _MAZE_BG_SHADER: ShaderMaterial = preload("uid://8f64jro13hwe")
+
+const _MENU_PANEL_HOVERED: StyleBoxFlat = preload("uid://dqd7nxk1xpr6g")
+const _MENU_PANEL_SELECTED: StyleBoxFlat = preload("uid://dqd7nxk1xpr6g")
+
+enum MENU_STYLEBOXES {
+	PANEL_HOVERED,
+	PANEL_SELECTED
+}
 	
 enum BG_SCENES {
 	NONE,
@@ -70,6 +78,15 @@ var _row_scene_data: Dictionary[ROW_SCENES,PackedScene] = {
 	}
 
 var _current_row_nodes: Array[Control] = []
+
+func get_menu_stylebox(which:MENU_STYLEBOXES) -> StyleBox:
+	match which:
+		MENU_STYLEBOXES.PANEL_HOVERED:
+			return _MENU_PANEL_HOVERED
+		MENU_STYLEBOXES.PANEL_SELECTED:
+			return _MENU_PANEL_SELECTED
+		_:
+			return StyleBoxEmpty.new()
 
 func create_new_menu(
 bg:BG_SCENES=BG_SCENES.GENERIC,

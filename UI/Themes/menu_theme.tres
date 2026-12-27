@@ -2,9 +2,22 @@
 
 [ext_resource type="FontVariation" uid="uid://cu6ahjlvl6d4q" path="res://UI/FontVariations/menutext.tres" id="1_g0ypl"]
 [ext_resource type="FontFile" uid="uid://jul0bknmmsm1" path="res://UI/Fonts/Lexend-VariableFont_wght.ttf" id="1_k8iwq"]
+[ext_resource type="StyleBox" uid="uid://dqd7nxk1xpr6g" path="res://UI/Styleboxes/menu_panel_hovered.tres" id="2_nkcf5"]
+[ext_resource type="StyleBox" uid="uid://bk5h2ea3jhajb" path="res://UI/Styleboxes/menu_panel_selected.tres" id="3_g7u3j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_45fnk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ii46o"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7kjsf"]
+bg_color = Color(0.7607843, 0.4627451, 0.56078434, 0.6745098)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3p6sb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfgak"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wmr11"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkcf5"]
 content_margin_left = 20.0
@@ -68,11 +81,27 @@ corner_detail = 20
 [resource]
 Battle_ItemList/base_type = &"ItemList"
 Battle_ItemList/colors/font_color = Color(0.9554325, 0.8700385, 0.8934954, 1)
+Battle_ItemList/colors/font_disabled_color = Color(0.36078432, 0.32941177, 0.3372549, 1)
+Battle_ItemList/colors/font_disabled_hovered_color = Color(0.36078432, 0.32941177, 0.3372549, 1)
+Battle_ItemList/colors/font_hovered_color = Color(0.9554325, 0.8700385, 0.8934954, 1)
+Battle_ItemList/colors/font_hovered_selected_color = Color(0.9554325, 0.8700385, 0.8934954, 1)
+Battle_ItemList/colors/font_outline_color = Color(0.116502754, 0.026020369, 0.05651574, 1)
+Battle_ItemList/colors/font_selected_color = Color(0.9554325, 0.8700385, 0.8934954, 1)
 Battle_ItemList/constants/icon_margin = 23
+Battle_ItemList/constants/outline_size = 6
 Battle_ItemList/constants/v_separation = 26
 Battle_ItemList/font_sizes/font_size = 39
 Battle_ItemList/fonts/font = ExtResource("1_g0ypl")
-Battle_ItemList/styles/panel = SubResource("StyleBoxFlat_ii46o")
+Battle_ItemList/styles/cursor = ExtResource("2_nkcf5")
+Battle_ItemList/styles/disabled = SubResource("StyleBoxEmpty_45fnk")
+Battle_ItemList/styles/disabled_hovered = SubResource("StyleBoxFlat_ii46o")
+Battle_ItemList/styles/focus = null
+Battle_ItemList/styles/hovered = ExtResource("2_nkcf5")
+Battle_ItemList/styles/hovered_selected = SubResource("StyleBoxFlat_7kjsf")
+Battle_ItemList/styles/hovered_selected_focus = SubResource("StyleBoxEmpty_3p6sb")
+Battle_ItemList/styles/panel = SubResource("StyleBoxEmpty_kfgak")
+Battle_ItemList/styles/selected = ExtResource("3_g7u3j")
+Battle_ItemList/styles/selected_focus = SubResource("StyleBoxEmpty_wmr11")
 Button_Menus1/base_type = &"Button"
 Button_Menus1/colors/font_color = Color(0.85882354, 0.93333334, 0.9882353, 1)
 Button_Menus1/colors/font_disabled_color = Color(0.49747366, 0.49747366, 0.49747366, 1)

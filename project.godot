@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 NewAutoloadScript="*uid://du16dermgjgvx"
 
+[debug]
+
+gdscript/warnings/confusable_local_declaration=0
+
 [display]
 
 window/size/viewport_width=1920
@@ -28,7 +32,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/addons/script_splitter/plugin.cfg", "res://addons/log/plugin.cfg")
+enabled=PackedStringArray("res://addons/log/plugin.cfg")
 
 [filesystem]
 

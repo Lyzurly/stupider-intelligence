@@ -35,6 +35,11 @@ func fight_bug() -> void:
 	hovered_bug.queue_free()
 	update_limit(-1)
 	
+func create_new_bug() -> Bug:
+	var bug: Bug = \
+		load("uid://cevx82gkebuhn").instantiate() as Bug
+	return bug
+	
 func _update_instance_limit(_any_left:bool) -> void:
 	pass
 			

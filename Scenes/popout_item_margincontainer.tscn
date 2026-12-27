@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bsx4mheowgins"]
+
+[ext_resource type="Theme" uid="uid://l13dd6ib2ywk" path="res://UI/Themes/menu_theme.tres" id="1_po382"]
+[ext_resource type="Script" uid="uid://byutu08oxrrbt" path="res://Scripts/popout_item_margincontainer.gd" id="1_uo2pw"]
+[ext_resource type="FontVariation" uid="uid://cu6ahjlvl6d4q" path="res://UI/FontVariations/menutext.tres" id="2_po382"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wmr11"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mukjw"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dyk1r"]
+load_path = "res://.godot/imported/bug-small.png-5a14f93aeb775685784a00ef8842b78e.ctex"
+
+[node name="PopoutItem_MarginContainer" type="MarginContainer" unique_id=328036950]
+offset_right = 433.0
+offset_bottom = 40.0
+focus_mode = 2
+theme = ExtResource("1_po382")
+script = ExtResource("1_uo2pw")
+
+[node name="PopoutItem_PanelContainer" type="PanelContainer" parent="." unique_id=1691497778]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wmr11")
+
+[node name="PopoutItem_HBoxContainer" type="HBoxContainer" parent="PopoutItem_PanelContainer" unique_id=691247660]
+layout_mode = 2
+
+[node name="Cursor_Label" type="Label" parent="PopoutItem_PanelContainer/PopoutItem_HBoxContainer" unique_id=107492078]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_po382")
+theme_override_font_sizes/font_size = 39
+text = ">"
+horizontal_alignment = 2
+
+[node name="VSeparator" type="VSeparator" parent="PopoutItem_PanelContainer/PopoutItem_HBoxContainer" unique_id=1353113059]
+layout_mode = 2
+theme_override_constants/separation = 1
+theme_override_styles/separator = SubResource("StyleBoxEmpty_mukjw")
+
+[node name="PopoutItemIcon_TextureRect" type="TextureRect" parent="PopoutItem_PanelContainer/PopoutItem_HBoxContainer" unique_id=837492297]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.045, 1.045)
+texture = SubResource("CompressedTexture2D_dyk1r")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="VSeparator2" type="VSeparator" parent="PopoutItem_PanelContainer/PopoutItem_HBoxContainer" unique_id=1684806977]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxEmpty_mukjw")
+
+[node name="Text_Label" type="Label" parent="PopoutItem_PanelContainer/PopoutItem_HBoxContainer" unique_id=2119422317]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_po382")
+theme_override_font_sizes/font_size = 39
+text = "Report as bug"
+horizontal_alignment = 2

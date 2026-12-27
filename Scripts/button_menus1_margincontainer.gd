@@ -87,6 +87,3 @@ func _physics_process(delta: float) -> void:
 			else: # Just text
 				_button.text = _original_text
 				_shadow.text = _original_text
-
-#func _show_fx(indeed:bool) -> void:
-	

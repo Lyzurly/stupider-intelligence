@@ -42,24 +42,51 @@ func is_hovering_an_arrow() -> bool:
 		
 	return true if hovered_interactable is Programmed_Arrow else false
 	
-func remove_arrow() -> void:
-	var hovered_arrow: Programmed_Arrow = \
-		Manage_Maze_Interactables.ref.get_hovered_interactable()
-	if hovered_arrow.is_pre_placed():
-		return
-	print("REMOVING AN ARROW (",hovered_arrow,")")
-	Manage_Maze_Interactables.ref.set_hovered_interactable(false,hovered_arrow)
+func get_hovered_arrow() -> Programmed_Arrow:
+	if is_hovering_an_arrow():
+		var hovered_arrow: Programmed_Arrow = \
+			Manage_Maze_Interactables.ref.get_hovered_interactable()
+		if hovered_arrow.is_pre_placed():
+			return null
+		return hovered_arrow
+	else:
+		return null
+	
+func remove_arrow(
+which:Programmed_Arrow,
+place_bug:bool
+) -> void:
+	print("REMOVING AN ARROW (",which,")")
+	Manage_Maze_Interactables.ref.set_hovered_interactable(false,which)
 	Manage_Maze_Interactables.ref.log_interactable(
-		false,hovered_arrow,Manage_Maze_Interactables.LOGS.ARROWS)
-
-	hovered_arrow.queue_free()
+		false,which,Manage_Maze_Interactables.LOGS.ARROWS)
+	
+	var replacement: Maze_Object
+	if place_bug:
+		replacement = \
+		Manage_Ability_FightBug.ref.create_new_bug()
+	else:
+		replacement = \
+		Manage_Action_Areas.ref.create_new_action_area()
+		
+	var parent: Node2D = which.get_parent()
+	parent.add_child(replacement)
+	replacement.position = which.position
+	
+	which.set_as_hovered(false)
+	var held_arrow: Programmed_Arrow = \
+		Manage_Ability_ProgramPath.ref.get_current_arrow()
+	held_arrow.lock_currently_held_placeable(false)
+	
+	var old_aa: Action_Area = which.get_my_action_area()
+	Manage_Action_Areas.ref.log_player_action_area(
+		old_aa,false)
+	which.get_my_action_area().queue_free()
+	which.queue_free()
 	update_limit(1)
 
 func _update_instance_limit(_any_left:bool) -> void:
 	pass
-	#if any_left:
-		#print("Giving the player another arrow...")
-		#Manage_Ability_ProgramPath.ref.give_player_an_arrow()
 	
 func get_readiness() -> bool:
 	return _programming_ready
