@@ -93,6 +93,7 @@ func _open_new_popout(on:Maze_Interactable) -> void:
 		"Cancel",_X_SMALL,
 		popout.destroy_me
 		)
+	popout_list.get_list()[0].give_focus()
 	
 func update_interactable_hover_state(of_type:LOGS) -> void:
 	var the_log: Array[Maze_Interactable] = get_log(of_type)

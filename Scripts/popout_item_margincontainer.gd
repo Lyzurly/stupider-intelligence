@@ -53,6 +53,8 @@ func get_my_index() -> int:
 #		true)
 	
 func is_hovered() -> bool:
+	if has_focus():
+		return true
 	var my_rect: Rect2 = _panel.get_rect()
 	var mouse_pos: Vector2 = get_local_mouse_position()
 	var yup:bool = my_rect.has_point(mouse_pos)

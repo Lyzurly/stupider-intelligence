@@ -3,6 +3,9 @@ static var ref: Manage_Input
 func _init() -> void:
 	ref = self
 
+signal pressed_key(keycode:Key)
+signal moved_mouse()
+
 signal walking_action_pressed	
 
 signal skip_begun
@@ -136,13 +139,14 @@ func _input(event: InputEvent) -> void:
 		_holding_skip = false
 		_skip_label = null
 
-#region Handle debug keys ==========================
-signal pressed_key(keycode:Key)
-## Since all actual game controls will need to consider controllers, this should be used for debug purposes.
-func _input_pressed_key(event:InputEvent):
+#region Input device detection ==========================
+func _input_pressed_key(event:InputEvent) -> void:
 	if event is InputEventKey \
 	and not _doing_text_entry():
 		pressed_key.emit(event.keycode)
+func _input_moved_mouse(event:InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		moved_mouse.emit()
 #endregion -----------------------------------------
 
 #region State checkers =============================
