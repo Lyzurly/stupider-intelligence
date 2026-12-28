@@ -95,7 +95,6 @@ func change_hover_state(to:HOVERING,via:Hoverable_CanvasItem) -> void:
 		match to:
 			HOVERING.NOTHING:
 				_on_nothing()
-				set_hovered_item(null)
 			HOVERING.LOWER_BATTLE_MENU:
 				_on_lower_battle_menu()
 			HOVERING.OPPONENT_MAZE:
@@ -172,6 +171,7 @@ func _check_nothing() -> bool:
 		return false
 	return true
 func _on_nothing() -> void:
+	set_hovered_item(null)
 	Manage_MazeActionIcons.ref.held_icons_visibility(false)
 	hoverable_unhovered.emit(_previously_via)
 func _on_previously_nothing() -> void:
@@ -207,6 +207,11 @@ func _on_previously_player_maze() -> void:
 func _check_action_area_tile() -> bool:
 	if is_hover_state(HOVERING.ACTION_AREA_TILE) \
 	or is_hover_state(HOVERING.WIN_AREA_TILE):
+		
+		##WARNING: This is a bit of a copout when things aren't working
+		#if not _currently_via:
+		#	return false
+		
 		if is_hovered_via(_currently_via):
 			##NOTE: Getting an error here?
 			##NOTE: You might be destroying the maze before switching from Action Area state.

@@ -261,7 +261,7 @@ func _can_interact_with_an_arrow() -> bool:
 	#Log.pr("INPUTARROW: Is interact ready?",hovered_arrow.is_interact_ready())
 	return false
 func _can_uninteract_with_arrow(is_action_2:bool=false) -> bool:
-	var hovered_arrow: Programmed_Arrow = Manage_Maze_Interactables.ref.get_current_interactable()
+	var hovered_arrow: Variant = Manage_Maze_Interactables.ref.get_current_interactable()
 	if not hovered_arrow:
 		return false
 	if _is_programming() and hovered_arrow.is_interacting():
