@@ -2,6 +2,9 @@ extends Cinematic_DramaSubtitlePan
 
 @onready var _bug_animations: AnimationPlayer = %Bug_AnimationPlayer
 
+func _my_character_animation_event_triggers() -> Dictionary[Manage_Events.EVENTS,Dictionary]:
+	return {}
+	
 func _ready_instance() -> void:
 	_bug_animations.play("swarm")
 	

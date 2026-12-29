@@ -8,10 +8,9 @@ func _my_dialogue() -> Array[String]:
 		Manage_Party.ref.get_partymember_content_by_order(
 			1,Manage_Party.PARTY_CONTENT.NAME)
 			
+	Manage_Events.ref.event_completed(Manage_Events.EVENTS.OW1_TALKED_TO_MANAGER,true)
 	if not Manage_Events.ref.is_event_completed(
 	Manage_Events.EVENTS.OW1_TALKED_TO_MANAGER):
-		Manage_Events.ref.event_completed(
-		Manage_Events.EVENTS.OW1_TALKED_TO_MANAGER)
 		return [
 			"Hey " + player_name + ", big problem. Client portal's screwed up. Like bad.",
 			"Nate said Clod automatically deployed the website.",

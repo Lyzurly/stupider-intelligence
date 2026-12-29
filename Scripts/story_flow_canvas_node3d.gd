@@ -1,11 +1,22 @@
 class_name StoryFlow_Canvas extends Level
 
+#region NOTE Currently has no subsubclass ===============
+func _ready_subclass() -> void:
+	_ready_instance()
+#endregion ----------------------------------------------
+
 @onready var _hud: StoryFlow_HUD = %StoryFlow_HUD_CanvasLayer
 
 var _current_ow: Manage_Overworld.OVERWORLDS = Manage_Overworld.OVERWORLDS.NONE
 var _current_uw: Manage_Underworld.UNDERWORLDS = Manage_Underworld.UNDERWORLDS.NONE
 var _current_enviro: Level_Environment
 
+func _my_character_animation_event_triggers() -> Dictionary[Manage_Events.EVENTS,Dictionary]:
+	return {}
+	
+func _ready_instance() -> void:
+	pass
+	
 func unload_worlds() -> void:
 	_remove_environment_if_needed()
 	_current_ow = Manage_Overworld.OVERWORLDS.NONE

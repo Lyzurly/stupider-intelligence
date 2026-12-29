@@ -7,6 +7,17 @@
 [ext_resource type="PackedScene" uid="uid://dmv6aipcbf0gt" path="res://Scenes/area_gate_node3d.tscn" id="4_t4fuk"]
 [ext_resource type="PackedScene" uid="uid://bih2jgrvugnts" path="res://Scenes/npc_brain_rotted-junior-nate.tscn" id="6_1s04f"]
 
+[sub_resource type="Animation" id="Animation_e6je7"]
+resource_name = "approach_player"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_30nt8"]
+_data = {
+&"approach_player": SubResource("Animation_e6je7")
+}
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_30nt8"]
+graph_offset = Vector2(-309, 0)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_krwqu"]
 size = Vector3(11.071655, 8.337891, 9.1848755)
 
@@ -17,6 +28,74 @@ height = 12.509
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4fuk"]
 size = Vector3(12.964844, 16.47754, 9.636475)
+
+[sub_resource type="Animation" id="Animation_dp1nq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-41.526997, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:quaternion")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_30nt8"]
+resource_name = "block_player"
+
+[sub_resource type="Animation" id="Animation_1s04f"]
+resource_name = "run_around"
+length = 11.1
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1.0662516, 2.2333333, 2.5666666, 2.8, 3.1666667, 3.6, 3.9333336, 4.4666667, 5.566667, 5.933334, 6.3, 6.7100973, 7.0000005, 7.3, 7.7, 8.366667, 9.333334, 10.633334),
+"transitions": PackedFloat32Array(0.4506253, 0.4506253, 0.4506253, 1, 0.4506253, 0.4506253, 0.4506253, 1, 1, 1, 1, 0.49999997, 0.49999997, 0.49999997, 1, 1, 1, 0.49999997, 0.49999997, 1),
+"update": 0,
+"values": [Vector3(-41.526997, 0, 0), Vector3(-45.58634, 0, 8.271083), Vector3(-45.58634, 0, 8.271083), Vector3(-53.245564, 0, 11.984269), Vector3(-62.205097, 0, 8.6334715), Vector3(-62.9594, 0, 9.223024), Vector3(-62.9594, 0, 9.223024), Vector3(-61.15703, 0, 7.814317), Vector3(-62.62251, 0, 8.959716), Vector3(-62.62251, 0, 8.959716), Vector3(-62.62251, 0, 8.959716), Vector3(-62.62251, 0, 8.959716), Vector3(-54.807915, 0, 10.865376), Vector3(-54.807915, 0, 10.865376), Vector3(-51.170242, 0, 10.119007), Vector3(-47.153194, 0.01443766, 9.389229), Vector3(-47.153194, 0.01443766, 9.389229), Vector3(-44.169243, 0, 8.027864), Vector3(-44.169243, 0, 8.027864), Vector3(-43.024006, 0, 1.9523745)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:quaternion")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1.0662516, 2.2333333, 2.5666666, 2.8, 3.1666667, 3.6, 3.9333336, 4.5, 4.8333335, 4.9333334, 5.266667, 5.4, 5.566667, 5.933334, 6.3, 6.7100973, 7.4666667, 8.366667, 9.333334, 10.633334),
+"transitions": PackedFloat32Array(0.4506253, 0.4506253, 0.4506253, 1, 0.4506253, 0.4506253, 0.4506253, 1, 1, 1, 1, 1, 1, 1, 1, 0.49999997, 0.49999997, 0.49999997, 1, 0.49999997, 0.49999997, 1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1), Quaternion(0, -0.5167291, 0, 0.85614896), Quaternion(0, -0.5167291, 0, 0.85614896), Quaternion(0, -0.739665, 0, 0.67297536), Quaternion(0, 0.9320839, 0, -0.36224246), Quaternion(0, 0.94548833, 0, -0.32565597), Quaternion(0, 0.94548833, 0, -0.32565597), Quaternion(0, 0.94548833, 0, -0.32565597), Quaternion(0, 0.94548833, 0, -0.32565597), Quaternion(0, 0.94548833, 0, -0.32565597), Quaternion(0, 0.95021576, 0, 0.31159285), Quaternion(0, 0.95021576, 0, 0.31159285), Quaternion(0, -0.65665585, 0, 0.7541904), Quaternion(0, -0.65665585, 0, 0.7541904), Quaternion(0, 0.94548833, 0, -0.32565597), Quaternion(0, 0.94548833, 0, -0.32565597), Quaternion(0, -0.6873474, 0, 0.7263288), Quaternion(0, -0.6873474, 0, 0.7263288), Quaternion(-0.03735017, -0.6264236, -0.016151667, 0.7784199), Quaternion(0, -0.093022764, 0, 0.995664), Quaternion(0, -0.093022764, 0, 0.995664), Quaternion(0, 0.021635382, 0, 0.99976593)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e6je7"]
+_data = {
+&"RESET": SubResource("Animation_dp1nq"),
+&"block_player": SubResource("Animation_30nt8"),
+&"run_around": SubResource("Animation_1s04f")
+}
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_1s04f"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_8624p"]
 size = Vector3(10, 10, 10)
@@ -29,38 +108,62 @@ size = Vector2(20, 200)
 [node name="Level_OW_1" type="Node3D" unique_id=1955742991]
 script = ExtResource("1_d7wy6")
 
-[node name="Dungeon_UW_1" type="Node3D" parent="." unique_id=1152417249]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -54.20389, 0, 3.3834624)
+[node name="NPC_Manager" parent="." unique_id=1628966797 instance=ExtResource("4_pineu")]
+transform = Transform3D(-0.99596816, 0, -0.08970758, 0, 1, 0, 0.08970758, 0, -0.99596816, -16.909, 0, 0)
 
-[node name="Area3D" type="Area3D" parent="Dungeon_UW_1" unique_id=1716185829]
+[node name="RMan_AnimationPlayer" type="AnimationPlayer" parent="NPC_Manager" unique_id=1110767707]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_30nt8")
+
+[node name="RMan_AnimationTree" type="AnimationTree" parent="NPC_Manager" unique_id=1338023816]
+unique_name_in_owner = true
+root_node = NodePath("%RMan_AnimationTree/..")
+tree_root = SubResource("AnimationNodeBlendTree_30nt8")
+anim_player = NodePath("../RMan_AnimationPlayer")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1883344024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.3)
+
+[node name="Dungeon_UW_1" type="Node3D" parent="Node3D" unique_id=1152417249]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -54.2039, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="Node3D/Dungeon_UW_1" unique_id=1716185829]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("3_t4fuk")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Dungeon_UW_1/Area3D" unique_id=1434524031]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Dungeon_UW_1/Area3D" unique_id=1434524031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09893799, 0, -1.5585175)
 shape = SubResource("BoxShape3D_krwqu")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Dungeon_UW_1" unique_id=309482282]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Dungeon_UW_1" unique_id=309482282]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 visible = false
 mesh = SubResource("CylinderMesh_kqjpo")
 
-[node name="Dungeon-1_OW1" parent="Dungeon_UW_1" unique_id=293351050 instance=ExtResource("3_d7wy6")]
+[node name="Dungeon-1_OW1" parent="Node3D/Dungeon_UW_1" unique_id=293351050 instance=ExtResource("3_d7wy6")]
 transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 5.131503, 0.97080183, -0.5535164)
 
-[node name="AreaGate_Node3D" parent="Dungeon_UW_1" unique_id=626100294 instance=ExtResource("4_t4fuk")]
+[node name="AreaGate_Node3D" parent="Node3D/Dungeon_UW_1" unique_id=626100294 instance=ExtResource("4_t4fuk")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.38346, 0, 54.20389)
 
-[node name="CollisionShape3D" parent="Dungeon_UW_1/AreaGate_Node3D/Gate_StaticBody3D" parent_id_path=PackedInt32Array(626100294, 1796342561) index="0" unique_id=1364888617]
+[node name="CollisionShape3D" parent="Node3D/Dungeon_UW_1/AreaGate_Node3D/Gate_StaticBody3D" parent_id_path=PackedInt32Array(626100294, 1796342561) index="0" unique_id=1364888617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3736725, 0, -1.1948051)
 shape = SubResource("BoxShape3D_t4fuk")
 
-[node name="NPC_Manager" parent="." unique_id=1628966797 instance=ExtResource("4_pineu")]
-transform = Transform3D(-0.99596816, 0, -0.08970758, 0, 1, 0, 0.08970758, 0, -0.99596816, -16.909, 0, 0)
+[node name="NPC_Nate" parent="Node3D" unique_id=1684970578 instance=ExtResource("6_1s04f")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -41.526997, 0, 0)
+rotation_edit_mode = 1
 
-[node name="NPC_Nate" parent="." unique_id=1684970578 instance=ExtResource("6_1s04f")]
-transform = Transform3D(0.934577, 0, 0.35576087, 0, 1, 0, -0.35576087, 0, 0.934577, -42.65615, 0, -2.77077)
+[node name="Nate_AnimationPlayer" type="AnimationPlayer" parent="Node3D/NPC_Nate" unique_id=199454658]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_e6je7")
+
+[node name="Nate_AnimationTree" type="AnimationTree" parent="Node3D/NPC_Nate" unique_id=1116603077]
+unique_name_in_owner = true
+root_node = NodePath("%Nate_AnimationTree/..")
+tree_root = SubResource("AnimationNodeBlendTree_1s04f")
+anim_player = NodePath("../Nate_AnimationPlayer")
 
 [node name="Town_UW_2" type="Node3D" parent="." unique_id=183893227]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 7.9289, 0, 11.0811)
@@ -112,4 +215,4 @@ transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0
 visible = false
 mesh = SubResource("PlaneMesh_sgp1o")
 
-[editable path="Dungeon_UW_1/AreaGate_Node3D"]
+[editable path="Node3D/Dungeon_UW_1/AreaGate_Node3D"]

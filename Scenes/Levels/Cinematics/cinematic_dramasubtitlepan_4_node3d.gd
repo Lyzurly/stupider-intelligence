@@ -8,6 +8,9 @@ const _ALARM_OFF_LENGTH: float = 1.4
 
 var _alarm_on: bool = false
 
+func _my_character_animation_event_triggers() -> Dictionary[Manage_Events.EVENTS,Dictionary]:
+	return {}
+	
 func _ready_instance() -> void:
 	_alarm_timer.timeout.connect(_on_alarm_timeout)
 	_alarm_timer.start(_ALARM_ON_LENGTH)
